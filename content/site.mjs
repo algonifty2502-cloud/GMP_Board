@@ -1,0 +1,57 @@
+// About, Contact and Privacy. The marks are explained in guides.mjs.
+export const site = {
+  guides: 'Short, plain explanations of how IPOs work in India: applying, allotment, listing, and what the numbers on the way really mean.',
+  pages: [
+    { slug: 'about', title: 'About GMP Board', lead: 'A small, free tool that shows IPOs in India and admits what it does not know.', text: `
+GMP Board began with an annoyance: three websites, three different figures for the same IPO, and none of them said how sure it was. So this app compares sources before it shows a number, and writes "Data not available" where they cannot confirm it. How that works is described in [how we check our figures](/guide/how-gmp-board-checks-its-figures).
+## What you find here
+- Open, closed, allotted, listed and upcoming IPOs, mainboard and SME, with dates, price and subscription
+- An allotment check for several PANs at once
+- A calendar with IPO dates and market holidays, and notifications for your phone
+- [Guides](/guide) that we write ourselves
+## Who is behind it
+GMP Board is an independent personal project. It does not belong to a broker, a registrar, an exchange or a company that sells shares, and it is not registered with SEBI. Nobody pays to appear in it.
+## What it is not
+It is not investment advice, and we recommend no IPO. The grey market premium in particular is an unofficial figure without any guarantee; please read [what GMP is](/guide/what-is-gmp) before you give it any weight.
+## Mistakes
+They happen. If a figure or an explanation is wrong, [tell us](/contact), best with a link to the right one.` },
+    { slug: 'contact', title: 'Contact', lead: 'A wrong figure, an idea, a question about the app? Write to us.', text: `
+Please do not send PANs, passwords, bank details or application numbers. We cannot see or change an allotment: for that, the registrar of the IPO is the right address. It is listed under More Info.`,
+      extra: `
+<form id="f" novalidate><label>Message<textarea id="m" maxlength="3000" required></textarea></label>
+<label>Email <small>(only if you want an answer)</small><input id="e" type="email" maxlength="200" autocomplete="email"></label>
+<label class="trap" aria-hidden="true">Leave this empty<input id="w" tabindex="-1" autocomplete="off"></label>
+<button id="b">Send</button><p id="said" role="status"></p></form>`,
+      script: `
+<script>
+(function () {
+  var f = document.getElementById('f'), b = document.getElementById('b'), said = document.getElementById('said'), v = function (i) { return document.getElementById(i).value.trim(); };
+  f.onsubmit = function (e) {
+    e.preventDefault(); if (v('m').length < 5) { said.textContent = 'Please write a few words first.'; return; }
+    if (/\\b[A-Z]{5}\\d{4}[A-Z]\\b/i.test(v('m'))) { said.textContent = 'There seems to be a PAN in your message. Please take it out.'; return; }
+    b.disabled = true; said.textContent = 'Sending…';
+    fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: v('m'), email: v('e'), website: v('w') }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); }); })
+      .then(function () { f.reset(); said.textContent = 'Thank you. Your message has arrived.'; }, function (x) { said.textContent = x && x.message && x.message.length < 90 ? x.message : 'That did not work. Please try again.'; })
+      .then(function () { b.disabled = false; });
+  };
+})();
+</script>` },
+    { slug: 'privacy', title: 'Privacy', lead: 'What is stored, where, and how you get rid of it.', text: `
+GMP Board shows public information about IPOs in India. It works without an account and has no advertising or tracking.
+## If you log in with Google
+- We receive your name, email address and photo from Google. We never see your password.
+- We store them with your watchlist, to show the same list on all your devices. We use them for nothing else and pass them to nobody.
+- A cookie keeps you logged in on this device. It ends when you log out, or after about 400 days without a visit.
+- Account, then Delete account, removes all of this from our database at once.
+## PAN
+- A PAN that you add is stored only on your device. It is not part of the account and is not in our database.
+- To check an allotment, or to find the name for a PAN saved without one, the PAN is passed through our server to the registrar of the IPO. Our server does not store or record it.
+## Notifications
+- If you turn them on, we store the address that your browser gives us for messages, without your name. Turning them off removes it.
+## Messages to us
+- What you write on the [contact page](/contact), and your email address if you give one, is stored so that we can read and answer it. It is deleted after a year.
+## Where it is stored
+The app runs on Vercel and its database at Neon. Vercel keeps technical records of visits, such as the IP address, for a short time.` },
+  ],
+};

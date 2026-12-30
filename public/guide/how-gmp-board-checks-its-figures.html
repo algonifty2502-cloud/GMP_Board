@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How GMP Board checks its figures · GMP Board</title><meta name="description" content="Every figure needs a second source. If there is none, the app says so instead of guessing."><link rel="canonical" href="https://gmpboard.vercel.app/guide/how-gmp-board-checks-its-figures">
+<link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/page.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head>
+<body><header class="top"><div><a href="/">GMP Board</a><a href="/guide">Guides</a></div></header>
+<main>
+<article><h1>How GMP Board checks its figures</h1><p class="lead">Every figure needs a second source. If there is none, the app says so instead of guessing.</p>
+<p>Most IPO sites copy numbers from one another, and a mistake travels with them. We try to do it differently: a figure is only shown as confirmed when a second source agrees that does not belong to the first.</p>
+<div class="tbl" tabindex="0"><table><tr><th>Figure</th><th>It is checked against</th></tr><tr><td>Dates and offer price</td><td>The issue lists of the National Stock Exchange</td></tr><tr><td>Listing price</td><td>NSE's daily price file; on the day itself, and for issues on BSE only, a second website</td></tr><tr><td>Subscription</td><td>Its own arithmetic, then the bids at NSE or a second website</td></tr><tr><td>GMP</td><td>A second website, because no official figure exists</td></tr><tr><td>Company figures</td><td>Two websites that publish them separately</td></tr></table></div>
+<h2>What the labels mean</h2>
+<ul><li><b>Data not available:</b> no source confirmed the figure, or the last update is too old.</li><li><b>none quoted:</b> no site has a GMP for this IPO. We show ₹0, but it is not a forecast.</li><li><b>1 source only:</b> one site quotes a GMP and the other does not. Be careful with it.</li><li><b>sources differ:</b> both quote one, but too far apart. We show both ends.</li></ul>
+<h2>A real example</h2>
+<p>For some SME IPOs, a widely read site counted the shares reserved for the market maker as if wealthy investors had asked for them. That made the subscription look higher than it was. For Apar Advertisers it said 10.16 times, while the bids add up to 10.08 times. Our check noticed that the difference was exactly the market maker's 1,26,400 shares, and shows the corrected figure.</p>
+<h2>What we cannot check</h2>
+<p>Company descriptions, contact details, and allotment and refund dates come from one source. The chance of allotment is our own estimate until the official result is out. If you find a mistake, please <a href="/contact">tell us</a>.</p>
+<p class="note">For education only, not investment advice. An IPO can lose money. Rules change: what counts is the prospectus of the IPO and what SEBI and the exchanges publish.</p><p class="meta">Last checked on 30 December 2026</p></article>
+<h2>Read on</h2><div class="cards"><a href="/guide/how-ipo-allotment-works"><b>How IPO allotment works</b><span>For small applications it is a lottery with one rule: as many people as possible should get one lot.</span></a>
+<a href="/guide/check-ipo-allotment-status"><b>How to check your IPO allotment status</b><span>The registrar has the answer first. All you need is the PAN you applied with.</span></a>
+<a href="/guide/what-subscription-numbers-mean"><b>What subscription numbers really mean</b><span>&quot;Subscribed 100 times&quot; sounds like a sure thing. It is mostly a statement about your chance of getting nothing.</span></a>
+<a href="/guide/ipo-investor-categories"><b>Retail, HNI, QIB: the investor categories</b><span>The amount of your application decides which queue you stand in.</span></a></div>
+</main>
+<footer><a href="/">Live IPOs</a><a href="/guide">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></footer>
+</body></html>

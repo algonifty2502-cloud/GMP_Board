@@ -11,11 +11,12 @@ import events from './api/events.js';
 import notify from './api/notify.js';
 import auth from './api/auth.js';
 import me from './api/me.js';
+import contact from './api/contact.js';
 import tick from './api/tick.js';
 
 try { process.loadEnvFile(path.join(import.meta.dirname, '.env')); } catch { /* no .env: runs without the database */ }
 const root = path.join(import.meta.dirname, 'public');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
 http.createServer(async (req, res) => {
   const p = new URL(req.url, 'http://x').pathname;
   res.status = (c) => { res.statusCode = c; return res; };
@@ -29,9 +30,10 @@ http.createServer(async (req, res) => {
   if (p === '/api/notify') return notify(req, res);
   if (p === '/api/auth') return auth(req, res);
   if (p === '/api/me') return me(req, res);
+  if (p === '/api/contact') return contact(req, res);
   if (p === '/api/tick') return tick(req, res);
   const page = p === '/' || /^\/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|(ipo|more-info|subscription|allotment)\/[^/]+)$/.test(p); // as in vercel.json
-  const file = path.join(root, page ? 'index.html' : p === '/privacy' ? 'privacy.html' : p);
+  const file = path.join(root, page ? 'index.html' : p === '/guide' ? 'guide/index.html' : /^\/(privacy|about|contact|guide\/[a-z0-9-]+)$/.test(p) ? `${p}.html` : p);
   if (!file.startsWith(root + path.sep)) return res.status(403).end();
   try { const b = await readFile(file); res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream'); res.end(b); }
   catch { res.status(404).end('Not found'); }

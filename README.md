@@ -52,6 +52,11 @@ Every page has its own link, which can be shared, reloaded and used with Back an
 - `lib/account.js` checks Google's signed token and sets a cookie for 400 days that every visit renews. Tables: `gmp_user` (name, email, photo, watchlist) and `gmp_session` (hashes only).
 - An account keeps the watchlist the same on all devices. PANs are never part of it.
 
+## Guides and plain pages
+- Texts are in `content/`, the page frame in `tools/pages.mjs`, the style in `public/page.css`. After a change run `npm run pages` and commit the result: Vercel runs no build step.
+- Rules in the guides were checked on the date in `content/guides.mjs`. Open point: SEBI has approved lowering the smallest SME application to ₹1 lakh; once it is in force, change `mainboard-vs-sme-ipo`, `ipo-investor-categories`, `how-ipo-allotment-works` and the "2 lots" on SME cards.
+- Messages from `/contact` are in the Neon table `gmp_message` (one year).
+
 ## Look and movement
 - `public/index.html` is the whole app. `public/motion.js` holds the 3D chart (plain WebGL, no library) and all animation. The app works without it, and on slow phones or with "reduce motion" switched on it uses a light version by itself.
 - Wide screens show the disclaimer in the footer. Phones show the same text once per visit as a notice (remembered in `sessionStorage`, so a refresh does not repeat it).
