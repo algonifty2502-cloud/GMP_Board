@@ -1,0 +1,49 @@
+# GMP Board
+
+Personal IPO tracker with GMP, subscription and dates. Installable web app (PWA) with a small Vercel backend.
+
+## Deploy (Vercel only)
+1. In Vercel: Add New → Project → import this GitHub repository. Framework preset: Other. No build command.
+2. Under Environment Variables add `DATABASE_URL` with the connection string of the Neon database, then deploy. The table is made by itself on the first start.
+3. Open the URL in Chrome on your phone → ⋮ → Add to Home screen → Install.
+
+`public/` is served as it is and each file in `api/` becomes a function (Mumbai region, up to 60 s). No other server is needed; `server.js` is only for a local run.
+
+Local run: copy `.env.example` to `.env`, fill in `DATABASE_URL`, then `npm install && npm start` and open http://localhost:3000. Tests: `npm test`.
+
+## Data
+Everything updates by itself; nothing is entered by hand. A figure is shown only after a check. Otherwise the app writes "Data not available" and the reason.
+
+| Figure | Read from | Shown when |
+| --- | --- | --- |
+| Dates, offer price | ipoview.in, ipoji.com | NSE's issue list agrees; NSE's dates win. BSE-only issues: the two sites agree |
+| Listing price | ipoji.com | NSE's daily price file agrees. On the day itself, and for BSE SME: ipowatch.in or ipoplatform.com agrees |
+| Subscription | ipoji.com | the table adds up, and the shares bid for match NSE or ipoview.in |
+| GMP | ipoview.in and ipowiz.in | both quote one, within ₹2 or 3% of the offer price, not older than 3 hours |
+| Company figures | chittorgarh.com and ipoji.com | a figure on both sites is the same on both |
+
+- The rules are in `lib/verify.js`. GMP has no official source, so agreement of two independent sites is the best check there is.
+- If ipoview.in fails, the list comes from mainboardgmp.com. Both appear to be run by the same people, so this is a backup and not counted as a check.
+- One source only, not checked: company text, objects, peers, risks, contacts, allotment date, refund and demat dates, and company figures that only one of the two sites prints.
+- Allotment chance is an estimate (applications ÷ winners) until the published result from chittorgarh.com replaces it.
+- The open app asks every minute, after 15 seconds if something failed. Live figures older than 15 minutes disappear.
+- What has been checked is kept in the Neon database (table `gmp_state`, 45 days), because Vercel's servers are short-lived. Without `DATABASE_URL` the app still works, but each new server checks everything again.
+- Optional: set `IPOGURU_API_KEY` (free key from ipoguru.in/developer/login) to add upcoming IPOs and the lower price band. That API has no GMP.
+
+## If it stops loading
+The app shows the error and tries again by itself.
+- `HTTP 403`: that site refuses requests from Vercel. The figures it confirms show "Data not available".
+- `page layout changed`: update the column names in `lib/parse.js` (GMP), `lib/listings.js` (subscription, allotment, listing) or `lib/verify.js` (checks).
+- `store:` in the Vercel logs: the database did not answer; the app goes on without it.
+
+## Look and movement
+- `public/index.html` is the whole app. `public/motion.js` holds the 3D chart (plain WebGL, no library) and all animation. The app works without it, and on slow phones or with "reduce motion" switched on it uses a light version by itself.
+- Wide screens show the disclaimer in the footer. Phones show the same text once per visit as a notice (remembered in `sessionStorage`, so a refresh does not repeat it).
+- Both files avoid JavaScript newer than ES2018, so that phones from 2018 on can open the page.
+- `design-backup/` keeps the earlier designs and is not published.
+
+## Limits
+- The GMP change marker (▲▼) and history are recorded on your phone, only from the times you open the app.
+- Closing time is assumed to be 5 pm IST.
+- The app does not check your own allotment. "Check allotment" opens the registrar's site (or BSE's), where you enter your PAN.
+- Anyone with the URL can open the site. It asks search engines not to index it. Keep the link to yourself.

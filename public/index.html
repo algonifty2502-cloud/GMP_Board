@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f1f2f6">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GMP Board">
+<title>GMP Board</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+/* Tokens. Colour carries meaning only: green up, red down, blue = can be tapped. */
+:root{color-scheme:light;--bg:#f1f2f6;--card:#fff;--fill:#7676801f;--text:#0b0b0f;--mute:#5c5c65;--line:#3c3c4324;--tint:#0a5be0;--tint-bg:#0a5be017;--solid:#0a5be0;--up:#0b7a3e;--up-bg:#e2f5e9;--down:#c4261d;--down-bg:#fde9e7;--amber:#8a5a00;--glass:#f7f8fbc7;--edge:#ffffffb3;--shade:0 1px 2px #0b0b0f0a,0 8px 24px #0b0b0f0d;--glow1:#7db0ff4d;--glow2:#7fe0b53d;--ease:cubic-bezier(.32,.72,0,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--card:#17171a;--fill:#76768042;--text:#f5f5f7;--mute:#a3a3ad;--line:#ffffff1a;--tint:#7fb0ff;--tint-bg:#5a96ff2e;--solid:#2766dd;--up:#4ade8b;--up-bg:#0e2b1b;--down:#ff8a80;--down-bg:#361514;--amber:#f0b429;--glass:#1a1a1ec2;--edge:#ffffff1f;--shade:none;--glow1:#1d4fae47;--glow2:#0f7a4c38}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--card:#17171a;--fill:#76768042;--text:#f5f5f7;--mute:#a3a3ad;--line:#ffffff1a;--tint:#7fb0ff;--tint-bg:#5a96ff2e;--solid:#2766dd;--up:#4ade8b;--up-bg:#0e2b1b;--down:#ff8a80;--down-bg:#361514;--amber:#f0b429;--glass:#1a1a1ec2;--edge:#ffffff1f;--shade:none;--glow1:#1d4fae47;--glow2:#0f7a4c38}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}html.locked{overflow:hidden}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font:400 16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:420px;z-index:-1;pointer-events:none;background:radial-gradient(60% 90% at 12% 0,var(--glow1),transparent 70%),radial-gradient(50% 80% at 92% 0,var(--glow2),transparent 70%)}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:var(--tint)}svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+h1,h2,h3,h4,h5,p,dl,dd{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8)}
+@media(prefers-reduced-transparency:reduce){.glass{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.spin svg{animation:s .9s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+/* Header */
+header{position:sticky;top:0;z-index:3;padding-top:0px;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:2px;padding:10px 8px 2px 18px}
+.ttl{flex:1;min-width:0}h1{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.025em}
+.stat{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}.stat::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#25b862}
+.stat.bad{color:var(--down)}.stat.bad::before{background:var(--down)}.stat.wait::before{background:var(--mute)}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--tint);transition:background .2s}.ic:active,.ic[aria-expanded=true]{background:var(--fill)}
+.tools{padding:8px 16px 0}.tools[hidden]{display:none}
+.tools input{width:100%;height:44px;border:0;border-radius:12px;background:var(--fill);padding:0 14px}.tools input::placeholder{color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 6px;padding:8px 10px 10px}
+.tog{display:flex;padding:2px;border-radius:11px;background:var(--fill)}
+.tog button{min-height:40px;padding:0 9px;border-radius:9px;font-size:13px;font-weight:500;white-space:nowrap;transition:background .2s,box-shadow .2s}
+.tog button[aria-pressed=true]{background:var(--card);font-weight:600;box-shadow:0 1px 4px #0000001f}
+:root[data-theme=dark] .tog button[aria-pressed=true],:root[data-theme=dark] .seg button[aria-pressed=true]{background:#5b5b64}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tog button[aria-pressed=true],:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:#5b5b64}}
+/* Tabs: a floating bar under the thumb on phones, in the header on wide screens */
+nav{position:fixed;z-index:4;left:12px;right:12px;bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:26px;border:1px solid var(--edge);box-shadow:0 10px 34px #00000030}
+nav button{position:relative;display:grid;justify-items:center;gap:2px;padding:7px 0 6px;border-radius:21px;font-size:11px;font-weight:500;letter-spacing:-.01em;color:var(--mute);transition:background .25s,color .25s}
+nav button[aria-selected=true]{background:var(--tint-bg);color:var(--tint);font-weight:600}
+.cnt{position:absolute;top:3px;left:calc(50% + 7px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d92d20;color:#fff;font-size:11px;line-height:18px;font-weight:600;text-align:center}
+main{padding:10px 14px 110px;padding:10px 14px calc(110px + env(safe-area-inset-bottom))}
+h2{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:20px 4px 10px;display:flex;align-items:baseline;gap:8px}h2 small{font-size:15px;font-weight:500;color:var(--mute)}
+/* Today tiles */
+.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(156px,44%);gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:4px -14px 0;padding:2px 14px 6px;scroll-padding:14px}.tiles::-webkit-scrollbar{display:none}
+.tile{scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;padding:13px 14px;border-radius:20px;background:var(--card);transition:transform .25s var(--ease)}
+.tile span{font-size:13px;color:var(--mute)}.tile b{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.25}.tile small{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u{color:var(--up)}.d{color:var(--down)}
+/* IPO card */
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px}
+.ipo{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:24px;box-shadow:var(--shade);transition:transform .25s var(--ease)}
+.tap{display:grid;gap:14px;width:100%;padding:16px 16px 0;text-align:left;border-radius:24px 24px 0 0}
+.tile:active{transform:scale(.98)}.ipo:has(.tap:active){transform:scale(.98)}.tap:active{opacity:.75}
+.tp{display:flex;align-items:center;gap:12px;padding-right:38px}
+.lg{position:relative;flex:none;width:54px;height:54px;display:grid;place-items:center;border-radius:14px;overflow:hidden;background:var(--fill);font-size:22px;font-weight:700}
+.lg img{position:absolute;top:0;left:0;width:100%;height:100%;padding:4px;object-fit:contain;background:#fff;border:1px solid #0000001a;border-radius:14px}
+.nm{min-width:0}.nm b{display:block;font-size:18px;font-weight:650;line-height:1.22;letter-spacing:-.015em;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:3px;font-size:13px;color:var(--mute)}
+.pill{font-size:11px;font-weight:650;letter-spacing:.03em;padding:2px 7px;border-radius:6px;background:var(--fill);color:var(--text)}
+.pill.live{background:var(--down-bg);color:var(--down)}.pill.live::before{content:"";display:inline-block;width:6px;height:6px;margin:0 5px 1px 0;border-radius:50%;background:currentColor;animation:live 1.8s ease-in-out infinite}@keyframes live{50%{opacity:.25}}
+.fav{position:absolute;top:12px;right:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--mute)}.fav[aria-pressed=true]{color:#e59a00}.fav[aria-pressed=true] svg{fill:currentColor}.fav:active svg{transform:scale(.8)}.fav svg{transition:transform .2s var(--ease)}
+.dt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dt span{padding:7px 10px;border-radius:12px;font-size:11px;font-weight:650;letter-spacing:.03em;background:var(--up-bg);color:var(--up)}.dt span+span{background:var(--down-bg);color:var(--down)}.dt i{display:block;font-style:normal;font-size:15px;letter-spacing:0}
+.of{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--mute)}.of b{font-size:17px;font-weight:650;color:var(--text)}
+.gm{display:block;padding:12px 14px 9px;border-radius:16px;background:var(--fill)}
+.gr{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.gr>span:last-child{text-align:right}
+.gr small{display:block;font-size:13px;color:var(--mute)}.gr b{font-size:25px;font-weight:700;letter-spacing:-.025em;line-height:1.2}.gr b i{font-style:normal;font-size:16px;letter-spacing:0;font-weight:600}.gr .r{font-size:17px;font-weight:650}
+.mt{position:relative;display:block;height:8px;margin:12px 0 5px;border-radius:4px;background:var(--line)}
+.mt::before{content:"";position:absolute;left:calc(50% - 1px);top:-3px;width:2px;height:14px;border-radius:1px;background:var(--mute)}
+.mt i{position:absolute;top:0;height:8px;border-radius:4px;background:var(--up);transition:width .6s var(--ease)}.mt i.d{background:var(--down)}
+.mt em{position:absolute;top:-3px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:3px solid var(--tint);background:var(--card)}
+.sc{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.ds{display:grid;grid-template-columns:repeat(3,1fr)}.ds span{font-size:12px;color:var(--mute);padding:0 10px}.ds span+span{border-left:1px solid var(--line)}.ds span:first-child{padding-left:2px}.ds i{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--text);white-space:nowrap}
+.bt{display:flex;gap:8px;margin-top:auto;padding:14px 16px 16px}
+.bt>*,.btn{flex:1;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;border-radius:14px;background:var(--tint-bg);color:var(--tint);font-size:15px;font-weight:600;line-height:1.15;text-decoration:none;text-align:center;transition:transform .2s var(--ease),opacity .2s}
+.bt>:active,.btn:active{transform:scale(.96);opacity:.85}.bt .main{background:var(--solid);color:#fff}.bt small{font-size:12px;font-weight:500}
+.ipo.mini{flex-direction:row;align-items:center}.mini .tap{flex:1;min-width:0;padding:12px 0 12px 14px;border-radius:24px}.mini .tp{padding:0}.mini .bt{flex:none;margin:0;padding:0 2px 0 6px}.mini .bt>*{min-height:44px;padding:0 13px}.mini .fav{position:static}
+.none{color:var(--mute);padding:64px 24px;text-align:center}
+.sk{height:300px;border-radius:24px;background:linear-gradient(100deg,var(--card) 35%,var(--fill) 50%,var(--card) 65%) 0 0/250% 100%;animation:sk 1.4s linear infinite}.sk.s{height:130px}@keyframes sk{from{background-position:120% 0}to{background-position:-30% 0}}
+/* Sheets and pages */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--bg);color:var(--text);border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .42s var(--ease),overlay .42s allow-discrete,display .42s allow-discrete}
+dialog[open]{transform:none}@starting-style{dialog[open]{transform:translateY(100%)}}
+dialog::backdrop{background:#0000;transition:background .42s,overlay .42s allow-discrete,display .42s allow-discrete}dialog[open]::backdrop{background:#0006}@starting-style{dialog[open]::backdrop{background:#0000}}
+dialog.page{max-width:760px;height:100vh;height:100dvh;max-height:none;border-radius:0;transform:translateX(100%)}dialog.page[open]{transform:none}@starting-style{dialog.page[open]{transform:translateX(100%)}}
+.box,.sh dl,.pcard{background:var(--card);border-radius:20px;box-shadow:var(--shade)}
+.sh{padding:0 16px 24px;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+.hd{position:sticky;top:0;z-index:1;margin:0 -16px;padding:20px 8px 10px 20px;display:flex;align-items:center;gap:2px;background:var(--bg);touch-action:none;cursor:grab}.hd::before{content:"";position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--mute);opacity:.45}
+.hd h3{flex:1;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.hd .star[aria-pressed=true]{color:#e59a00}.hd .star[aria-pressed=true] svg{fill:currentColor}
+.sh dl{display:grid;grid-template-columns:auto 1fr;padding:2px 16px}.sh dt,.sh dd{padding:12px 0;border-bottom:1px solid var(--line)}.sh dt{color:var(--mute)}.sh dd{text-align:right;font-weight:600;padding-left:14px}.sh dt:last-of-type,.sh dd:last-of-type{border:0}
+.sh h4{font-size:15px;font-weight:600;color:var(--mute);margin:22px 4px 8px}
+.lots{display:flex;align-items:center;justify-content:flex-end;gap:2px}.sh dd.lots{padding:5px 0}.lots button{width:44px;height:44px;border-radius:13px;background:var(--fill);color:var(--tint);font-size:22px;font-weight:500}.lots span{min-width:38px;text-align:center}
+.sh .bt{padding:14px 0 0}.sh .btn{margin-top:14px}.note{font-size:13px;color:var(--mute);margin:8px 4px 0}
+.sbar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding:6px 6px 6px;padding:calc(6px + env(safe-area-inset-top)) 6px 6px;border-bottom:1px solid var(--line)}
+.sbar b{text-align:center;font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbody{padding:16px 16px 32px;padding:16px 16px calc(32px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.hero{padding:2px 4px 4px}.hero h3{font-size:27px;font-size:clamp(27px,8vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:6px 0 5px;overflow-wrap:anywhere}
+.cap{font-size:13px;color:var(--mute)}.dot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#25b862;margin:0 6px 1px 0}.dot.off::before{background:var(--mute)}
+.pcard{padding:16px}.tot{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 12px}.tot>div:last-child{text-align:right;margin-left:auto}
+.big{font-weight:700;letter-spacing:-.03em;white-space:nowrap}.big i,.three i{font-style:normal;font-weight:500;font-size:.62em;letter-spacing:0;color:var(--mute);margin-left:2px}
+.tot .big{font-size:19px;font-size:clamp(19px,5.6vw,24px);line-height:1.5}.tot>div:first-child .big{font-size:38px;font-size:clamp(38px,12vw,52px);line-height:1.05}
+.odds{margin-top:14px;padding:14px;border-radius:16px;background:var(--fill)}.odds .in{font-size:17px}.odds .in b{font-size:30px;font-weight:700;letter-spacing:-.03em}.odds em{font-style:normal}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}.dots i{width:13px;height:13px;border-radius:50%;background:var(--line);box-shadow:inset 0 0 0 1.5px var(--mute)}.dots i.on{background:var(--up);box-shadow:none}
+.apps{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;color:var(--mute)}.apps b{font-weight:600;color:var(--text);text-align:right}.pcard .note{margin:10px 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:2px;border-radius:12px;background:var(--fill)}.seg button{min-height:42px;border-radius:10px;font-size:14px;font-weight:500}.seg button[aria-pressed=true]{background:var(--card);font-weight:600;box-shadow:0 1px 4px #0000001f}
+.bh{display:flex;align-items:baseline;justify-content:space-between;margin:10px 4px 0}.bh h4{font-size:20px;font-weight:700;letter-spacing:-.015em}
+.hd2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.cat h5{font-size:18px;font-weight:650;letter-spacing:-.01em}.cat h5 em{font-style:normal;font-weight:500;color:var(--mute);margin-left:6px}.cat .big{font-size:22px;font-size:clamp(22px,6.8vw,28px);line-height:1.15;color:var(--up)}.cat.low .big{color:var(--amber)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:12px 0;overflow:hidden}.bar span{display:block;height:100%;border-radius:3px;background:var(--up)}.cat.low .bar span{background:var(--amber)}
+.three{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}.three div div:last-child{font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em}.three>div:nth-child(2){text-align:center}.three>div:last-child{text-align:right}
+.glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;grid-column:1/-1}.glance div{padding:11px 14px;border-radius:16px;background:var(--card);box-shadow:var(--shade)}.glance dt{font-size:13px;color:var(--mute)}.glance dd{font-weight:650;font-size:17px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.chips{position:sticky;top:57px;top:calc(57px + env(safe-area-inset-top));z-index:1;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:8px 16px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8)}.chips::-webkit-scrollbar{display:none}.chips a{flex:none;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:20px;background:var(--fill);color:var(--text);font-size:14px;font-weight:500;text-decoration:none}
+.info .sbody>h4{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:14px 4px 0;scroll-margin-top:122px;scroll-margin-top:calc(122px + env(safe-area-inset-top))}.pcard.flush{padding:0;overflow:hidden}.info p{line-height:1.55}.info p+p{margin-top:10px}.info .note{line-height:1.4}
+.info ul{margin:0;padding-left:20px;display:grid;gap:10px;line-height:1.5}.info li::marker{color:var(--up)}.info ul.risk li::marker{color:var(--amber)}.info a{overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);padding:0 16px}.kv dt,.kv dd{padding:12px 0;font-size:15px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.kv dt{color:var(--mute);padding-right:12px}.kv dd{font-weight:500;text-align:right}.kv dt:last-of-type,.kv dd:last-of-type{border:0}
+.kv.obj{grid-template-columns:minmax(0,3fr) minmax(0,auto)}.kv.obj dt{color:var(--text)}.kv.obj dd{white-space:nowrap}
+.pcard.scroll{overflow-x:auto;scrollbar-width:thin}.scroll table{border-collapse:collapse;width:100%;font-size:14px}.scroll th,.scroll td{padding:12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}.scroll th{font-weight:600;color:var(--mute)}.scroll td{font-weight:500}.scroll tr:last-child td{border:0}
+.scroll th:first-child,.scroll td:first-child{position:sticky;left:0;min-width:118px;padding-left:16px;text-align:left;white-space:normal;background:var(--card)}.scroll td:first-child{color:var(--mute);font-weight:400}
+.docs{display:flex;flex-wrap:wrap;gap:8px}.docs a{flex:1;min-width:92px;min-height:48px;display:grid;place-items:center;border-radius:14px;background:var(--tint-bg);text-decoration:none;font-weight:600}
+.faq{display:grid;gap:8px}.faq summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-weight:600;line-height:1.4;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"";flex:none;width:8px;height:8px;margin:6px 4px 0;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}.faq [open] summary::after{transform:rotate(-135deg)}.faq details p{margin-top:10px}
+@media(min-width:480px){.tog button{padding:0 16px;font-size:14px}.filters{padding:8px 16px 10px}}
+@media(min-width:760px){
+.top{padding:12px 16px 4px 22px}.ttl{min-height:48px}.filters{padding:8px 20px 12px}main{padding:16px 20px 48px}
+nav{top:11px;top:calc(11px + env(safe-area-inset-top));bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:none;grid-template-columns:repeat(4,auto);gap:2px;border:0;box-shadow:none;background:var(--fill);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:16px;padding:3px}
+nav button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:13px;font-size:14px}nav button svg{display:none}.cnt{position:static;background:#d92d20}
+.tiles{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);margin:0;padding:0;overflow:visible}
+dialog{margin:auto;border-radius:28px;max-height:86vh;max-height:86dvh;transform:translateY(40px) scale(.97);opacity:0;transition:transform .32s var(--ease),opacity .25s,overlay .32s allow-discrete,display .32s allow-discrete}dialog[open]{opacity:1}
+dialog.page{height:92vh;height:92dvh;border-radius:28px;transform:translateY(40px) scale(.97)}
+@starting-style{dialog[open],dialog.page[open]{opacity:0;transform:translateY(40px) scale(.97)}}}
+@media(min-width:760px) and (max-width:899px){nav button{padding:0 9px;font-size:13px}h1{font-size:21px}}
+@media(max-width:374px){.tap{padding:14px 14px 0}.bt{padding:12px 14px 14px;gap:6px}.bt>*{font-size:14px}.ds span{padding:0 7px}.ds i{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.spin{opacity:.5}}
+/* Waiting */
+#bar::after,.sbar::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;opacity:0;background:linear-gradient(90deg,transparent,var(--tint),transparent) 0 0/40% 100% no-repeat;transition:opacity .3s}
+#bar.busy::after,.busy>.sbar::after{opacity:1;animation:run 1.1s ease-in-out infinite}@keyframes run{from{background-position:-70% 0}to{background-position:170% 0}}
+.wait{display:grid;justify-items:center;gap:12px;padding:30px 24px 22px;text-align:center;color:var(--mute)}.wait b{color:var(--text);font-weight:600}.wait .btn{flex:none;min-width:150px}
+.wheel{position:relative;display:inline-block;width:28px;height:28px;flex:none}.wheel i{position:absolute;left:12.5px;top:0;width:3px;height:8px;border-radius:2px;background:currentColor;transform-origin:50% 14px;opacity:.2;animation:wheel .8s linear infinite}
+.wheel i:nth-child(2){transform:rotate(45deg);animation-delay:-0.7s}.wheel i:nth-child(3){transform:rotate(90deg);animation-delay:-0.6s}.wheel i:nth-child(4){transform:rotate(135deg);animation-delay:-0.5s}.wheel i:nth-child(5){transform:rotate(180deg);animation-delay:-0.4s}.wheel i:nth-child(6){transform:rotate(225deg);animation-delay:-0.3s}.wheel i:nth-child(7){transform:rotate(270deg);animation-delay:-0.2s}.wheel i:nth-child(8){transform:rotate(315deg);animation-delay:-0.1s}@keyframes wheel{from{opacity:1}to{opacity:.15}}
+.sk+.sk{margin-top:12px}.sbody .sk+.sk{margin-top:0}
+#toast{position:fixed;z-index:60;left:50%;bottom:104px;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;align-items:center;width:max-content;max-width:88vw;padding:11px 18px;border-radius:22px;background:#1c1c20;color:#fff;font-size:14px;font-weight:500;box-shadow:0 8px 30px #00000040;opacity:0;visibility:hidden;transform:translate(-50%,16px);transition:opacity .25s,transform .3s var(--ease),visibility .3s}
+#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}#toast .wheel{width:20px;height:20px;margin-right:10px}#toast .wheel i{left:9px;width:2px;height:6px;transform-origin:50% 10px}
+.going{opacity:.55;pointer-events:auto}
+/* Every screen */
+@media(hover:hover){.bt>:hover,.btn:hover,.docs a:hover,.chips a:hover{filter:brightness(1.07) saturate(1.1)}.ic:hover,.fav:hover{background:var(--fill)}.tile:hover,.ipo:hover{transform:translateY(-2px)}}
+@media(max-width:339px){h1{font-size:20px}.stat{font-size:12px;line-height:1.25}.bt{flex-wrap:wrap}.bt>*{flex:1 1 40%}.ds i{white-space:normal}nav{left:6px;right:6px}nav button{font-size:10px;line-height:1.15}.gr b{font-size:21px}.tog button{padding:0 8px}.kv dt,.kv dd{font-size:14px}.three div div:last-child{font-size:13px}.mini .bt>*{padding:0 9px}}
+@media(max-height:480px){header{position:relative}}@media(max-height:480px) and (max-width:759px){nav button{padding:4px 0 3px}nav button svg{width:18px;height:18px}#toast{bottom:76px}}
+@media(max-height:480px) and (min-width:760px){nav{position:absolute}}
+@media(min-width:760px){#toast{bottom:32px}}
+@media(min-width:1700px){.wrap{max-width:1560px}}@media(min-width:2400px){.wrap{max-width:2160px}}
+@supports(padding:max(0px)){header .wrap{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}}
+@media(forced-colors:active){.mt i,.mt em,.dots i,.bar span{forced-color-adjust:none}.ipo,.pcard,.tile{border:1px solid}}
+/* Browsers that lack one thing or another */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.glass,.chips{background:var(--card)}}
+@supports not (transition-behavior:allow-discrete){dialog[open]{animation:rise .4s var(--ease)}dialog.page[open]{animation:push .4s var(--ease)}@keyframes rise{from{transform:translateY(100%)}}@keyframes push{from{transform:translateX(100%)}}}
+.nodialog dialog{display:none;position:fixed;left:0;right:0;bottom:0}.nodialog dialog.page{top:0}.nodialog dialog[open]{display:block}.nodialog.locked body::after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:19;background:#0006}
+@media(min-width:760px){.nodialog dialog{top:7vh;bottom:auto}.nodialog dialog.page{top:4vh}}
+.nogap .tp>*+*,.nogap .bt>*+*,.nogap .gr>*+*,.nogap .hd2>*+*,.nogap .of>*+*,.nogap h2 small{margin-left:10px}.nogap .meta>*,.nogap .chips a,.nogap .docs a{margin-right:7px}.nogap .docs a,.nogap .filters>*{margin-bottom:7px}.nogap .dots i{margin:0 6px 6px 0}.nogap .stat::before{margin-right:6px}
+@media(prefers-reduced-motion:reduce){.wheel i{opacity:.5}#bar.busy::after,.busy>.sbar::after{background:var(--tint)}}
+/* ---------- 3D and motion (moved by motion.js; without it everything below is simply still) ---------- */
+:root{--btn1:#1f6cf0;--btn2:#0a56d6;--btn3:#063a94;--tin:#d5e2fb;--rim:#ffffffd9;--deep:0 1px 0 #ffffff inset,0 2px 0 #d7dae3,0 14px 30px -8px #1b2a4a2e;--groove:inset 0 2px 5px #1b2a4a2b,inset 0 -1px 0 #fff;--knob:linear-gradient(#fff,#eceff5)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--btn1:#2f6fe8;--btn2:#2159c4;--btn3:#12357a;--tin:#0d1a33;--rim:#ffffff24;--deep:0 1px 0 #ffffff1f inset,0 2px 0 #050507,0 16px 32px -10px #000;--groove:inset 0 2px 6px #000000b3,inset 0 -1px 0 #ffffff17;--knob:linear-gradient(#6b6b76,#4b4b54)}}
+:root[data-theme=dark]{--btn1:#2f6fe8;--btn2:#2159c4;--btn3:#12357a;--tin:#0d1a33;--rim:#ffffff24;--deep:0 1px 0 #ffffff1f inset,0 2px 0 #050507,0 16px 32px -10px #000;--groove:inset 0 2px 6px #000000b3,inset 0 -1px 0 #ffffff17;--knob:linear-gradient(#6b6b76,#4b4b54)}
+/* Keys: a lit top, a visible side, and they really go down */
+.bt{padding-bottom:20px}.sh .bt{padding-bottom:4px}
+.bt>*,.btn,.docs a{position:relative;box-shadow:0 1px 0 var(--rim) inset,0 4px 0 var(--tin),0 9px 14px -5px #0a5be040;transition:transform .12s,box-shadow .12s,opacity .2s}
+.bt .main{background:linear-gradient(var(--btn1),var(--btn2));box-shadow:0 1px 0 #ffffff66 inset,0 4px 0 var(--btn3),0 12px 18px -6px #0a5be080}
+.bt>:active,.btn:active,.docs a:active{transform:translateY(3px);opacity:1;box-shadow:0 1px 0 var(--rim) inset,0 1px 0 var(--tin),0 2px 4px #0a5be030}.bt .main:active{box-shadow:0 1px 0 #ffffff40 inset,0 1px 0 var(--btn3),0 2px 5px #0a5be060}
+.lots button{background:var(--knob);box-shadow:0 1px 0 var(--rim) inset,0 3px 0 var(--line),0 5px 9px -3px #00000040;transition:transform .1s,box-shadow .1s}.lots button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}:root[data-theme=dark] .lots button{color:#fff}
+/* Toggles: a groove with a raised thumb that slides */
+.tog,.seg{position:relative;box-shadow:var(--groove)}.tog button,.seg button{position:relative;z-index:1}nav button{z-index:1}
+.thumb{position:absolute;left:0;top:0;z-index:0;border-radius:9px;background:var(--knob);box-shadow:0 1px 0 var(--rim) inset,0 2px 0 #0000001f,0 4px 9px #00000033;transition:transform .42s cubic-bezier(.3,1.35,.5,1),width .3s var(--ease);pointer-events:none}
+.tog.gliding button[aria-pressed=true],.seg.gliding button[aria-pressed=true]{background:none!important;box-shadow:none}nav.gliding button[aria-selected=true]{background:none}
+nav .thumb{border-radius:21px;background:linear-gradient(var(--card),var(--tint-bg)),var(--card);box-shadow:0 1px 0 var(--rim) inset,0 2px 0 #0000001a,0 6px 14px -3px #0a5be055}nav button:active svg{transform:translateY(2px) scale(.9)}nav svg{transition:transform .2s}
+#theme{width:58px;border-radius:22px;background:none}.sw{position:relative;display:block;width:50px;height:28px;border-radius:14px;background:linear-gradient(#8ec5ff,#cfe6ff);box-shadow:var(--groove);transition:background .3s}
+.sw::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff8d6,#ffc93d 45%,#e08a00);box-shadow:0 2px 5px #00000059;transition:transform .45s cubic-bezier(.3,1.4,.5,1),background .3s}
+#theme[aria-pressed=true] .sw{background:linear-gradient(#0d1330,#27356e)}#theme[aria-pressed=true] .sw::before{transform:translateX(22px) rotate(180deg);background:radial-gradient(circle at 66% 72%,#fff,#c9d0e4 50%,#7e88a8)}
+/* Cards, tiles and panels have thickness and lean */
+.ipo,.tile,.pcard,.glance div,.sh dl{box-shadow:var(--deep)}.tiles{padding-bottom:20px;margin-bottom:-12px}
+.ipo::after,.tile::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,0),#ffffff38,transparent 70%)}.tile{position:relative}
+.ipo.lean,.tile.lean{z-index:2;transition:none;will-change:transform;transform-style:preserve-3d}.lean::after{opacity:1}.lean .lg{transform:translateZ(34px)}.lean .gm{transform:translateZ(20px)}.lean .bt>*{transform:translateZ(24px)}.lean .bt>:active{transform:translateZ(12px) translateY(3px)}
+.lg{box-shadow:0 1px 0 var(--rim) inset,0 3px 0 var(--line),0 7px 12px -4px #0000003d;transition:transform .3s var(--ease)}.gm,.odds{box-shadow:var(--groove)}.gm{transition:transform .3s var(--ease)}
+.dt span{box-shadow:0 1px 0 var(--rim) inset,0 2px 0 var(--line)}
+.mt{box-shadow:inset 0 1px 3px #00000040}.mt i,.bar span{background-image:linear-gradient(#ffffff73,#ffffff00 45%,#00000026)}.mt em{box-shadow:0 2px 4px #00000059}
+.dots i.on{background-image:radial-gradient(circle at 34% 28%,#ffffffb0,transparent 55%);box-shadow:0 2px 3px #00000040}
+/* Arriving */
+.mt i{transform-origin:left}.mt i.d{transform-origin:right}.bar span{transform-origin:left}
+.first .bar span{transform-origin:left;animation:growx .9s var(--ease) .35s backwards}@keyframes growx{from{transform:scaleX(0)}}
+.first .dots i{animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}@keyframes pop{from{opacity:0;transform:scale(0)}}
+.faq [open] p{animation:unfold .4s var(--ease)}@keyframes unfold{from{opacity:0;transform:perspective(500px) rotateX(-40deg) translateY(-8px)}}.faq p{transform-origin:top}
+.tools:not([hidden]){animation:unfold .35s var(--ease);transform-origin:top}.none,.wait{animation:unfold .45s var(--ease)}
+.tools input{transition:box-shadow .25s;box-shadow:var(--groove)}.tools input:focus{outline:0;box-shadow:var(--groove),0 0 0 3px var(--tint)}
+.spark{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffb000;pointer-events:none}.star{position:relative}
+.cnt{box-shadow:0 1px 0 #ffffff66 inset,0 3px 6px #00000040;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+/* Pages turn in like a door, the sheet stands up */
+dialog{transform:perspective(1300px) translateY(100%) rotateX(-24deg);transform-origin:50% 100%}dialog.page{transform:perspective(1500px) translateX(100%) rotateY(-32deg);transform-origin:0 50%}
+dialog[open],dialog.page[open]{transform:none}@starting-style{dialog[open]{transform:perspective(1300px) translateY(100%) rotateX(-24deg)}dialog.page[open]{transform:perspective(1500px) translateX(100%) rotateY(-32deg)}}
+@media(min-width:760px){dialog,dialog.page{transform:perspective(1300px) translateY(50px) rotateX(-14deg) scale(.94);transform-origin:50% 50%}@starting-style{dialog[open],dialog.page[open]{transform:perspective(1300px) translateY(50px) rotateX(-14deg) scale(.94)}}}
+@supports not (transition-behavior:allow-discrete){@keyframes rise{from{transform:perspective(1300px) translateY(100%) rotateX(-24deg)}}@keyframes push{from{transform:perspective(1500px) translateX(100%) rotateY(-32deg)}}
+dialog.closing[open]{animation:sink .24s ease-in forwards}dialog.page.closing[open]{animation:pull .24s ease-in forwards}@keyframes sink{to{transform:perspective(1300px) translateY(100%) rotateX(-24deg)}}@keyframes pull{to{transform:perspective(1500px) translateX(100%) rotateY(-32deg)}}}
+#toast{transform:translate(-50%,24px) perspective(400px) rotateX(-60deg)}#toast.on{transform:translate(-50%,0) perspective(400px)}
+/* Waiting: a turning rupee coin; the shimmer is a moving layer, not a repaint */
+.coin{position:relative;display:block;width:46px;height:46px;transform-style:preserve-3d;animation:coin 1.5s linear infinite}.coin i{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:#a86a00;display:grid;place-items:center;font:700 24px/1 system-ui,sans-serif;color:#8a5200}
+.coin i:nth-child(1),.coin i:nth-child(7){background:radial-gradient(circle at 34% 28%,#fff1b8,#ffc83a 48%,#dd9200);box-shadow:inset 0 0 0 3px #e9a51c}
+.coin i:nth-child(1){transform:translateZ(3px)}.coin i:nth-child(2){transform:translateZ(2px)}.coin i:nth-child(3){transform:translateZ(1px)}.coin i:nth-child(5){transform:translateZ(-1px)}.coin i:nth-child(6){transform:translateZ(-2px)}.coin i:nth-child(7){transform:translateZ(-3px) rotateY(180deg)}
+@keyframes coin{from{transform:perspective(300px) rotateX(12deg) rotateY(0)}to{transform:perspective(300px) rotateX(12deg) rotateY(360deg)}}
+.sk{position:relative;overflow:hidden;background:var(--card);animation:none}.sk::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(90deg,transparent,var(--fill),transparent);animation:sweep 1.3s linear infinite}@keyframes sweep{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
+#bar::after,.sbar::after{overflow:hidden;background:linear-gradient(90deg,transparent,var(--tint),transparent);right:auto;width:40%}#bar.busy::after,.busy>.sbar::after{animation:run2 1.1s ease-in-out infinite}@keyframes run2{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
+#bar,.sbar{overflow:clip;overflow-clip-margin:3px}
+/* The scene */
+#sky{position:relative;height:216px;margin:2px 0 4px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}#sky[hidden]{display:none}#sky:active{cursor:grabbing}#sky canvas{display:block;width:100%;height:100%}
+#sky .cap{position:absolute;left:4px;top:4px;font-weight:600;color:var(--text)}#sky .names>*{position:absolute;left:0;top:0;pointer-events:none}
+.num{font-size:13px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;padding:1px 6px;border-radius:8px;background:var(--card);box-shadow:0 2px 6px #0000002b}.num.u{color:var(--up)}.num.d{color:var(--down)}
+.pic{width:26px;height:26px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:var(--card);font-size:12px;font-weight:700;box-shadow:0 2px 6px #00000038}.pic img{position:absolute;top:0;left:0;width:100%;height:100%;padding:2px;object-fit:contain;background:#fff}
+.num{transform-origin:50% 100%;transition:opacity .18s}.num.off{opacity:0}.pic{transform-origin:50% 0}
+#sky .names button{pointer-events:auto;border-radius:12px}
+@media(min-width:760px){#sky{height:270px}.num{font-size:14px}.pic{width:32px;height:32px}}@media(max-height:480px){#sky{height:180px}}@media(max-width:339px){.num{font-size:11px;padding:1px 3px}#theme{width:52px}.ic{width:38px}}
+/* Theme change as an opening circle */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}.switching *,.switching *::before,.switching *::after{transition:none!important}
+/* The light version for phones that cannot keep up */
+.lite .glass,.lite .chips{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.lite .coin{animation-duration:2.4s}
+html{overflow-x:hidden}.tight .num{font-size:11px;padding:1px 4px}.tight .pic{width:22px;height:22px}
+/* Cards that are not on screen cost nothing until they are reached */
+.list>.ipo:nth-child(n+4){content-visibility:auto;contain-intrinsic-size:auto 440px}.list>.mini:nth-child(n+4){contain-intrinsic-size:auto 78px}
+/* The app's own scroll line. The browser's one is hidden only when motion.js has drawn this one. */
+html.rails{scrollbar-width:none;scrollbar-gutter:auto}html.rails::-webkit-scrollbar,.rails dialog::-webkit-scrollbar{display:none}.rails dialog{scrollbar-width:none}
+.pin{position:sticky;top:0;z-index:5;height:0}
+.rail{position:fixed;right:2px;z-index:5;width:16px;touch-action:none;cursor:pointer}.pin .rail{position:absolute}.rail[hidden]{display:none}
+.rail::before{content:"";position:absolute;top:0;bottom:0;right:4px;width:5px;border-radius:5px;background:var(--fill);box-shadow:var(--groove);opacity:0;transition:opacity .3s,width .2s}
+.rail i{position:absolute;top:0;right:4px;width:5px;border-radius:6px;background:linear-gradient(90deg,var(--btn1),var(--btn2));box-shadow:0 1px 0 #ffffff80 inset,0 2px 6px #0a5be066;opacity:.45;transition:opacity .3s,width .2s}
+.rail.live i{opacity:1}.rail.held::before,.rail.held i{opacity:1;width:9px}
+@media(hover:hover) and (pointer:fine){.rail:hover::before,.rail:hover i{opacity:1;width:9px}}
+@media(hover:none){.rail{pointer-events:none;width:8px}.rail i{right:1px;width:4px;opacity:0}.rail.live i{opacity:.9}}
+.pcard.scroll{scrollbar-width:auto}.pcard.scroll::-webkit-scrollbar{height:14px}.pcard.scroll::-webkit-scrollbar-track{margin:0 14px;border:4px solid transparent;border-radius:8px;background:var(--fill) padding-box}.pcard.scroll::-webkit-scrollbar-thumb{border:4px solid transparent;border-radius:8px;background:linear-gradient(var(--btn1),var(--btn2)) padding-box}
+@supports not selector(::-webkit-scrollbar){.pcard.scroll{scrollbar-width:thin;scrollbar-color:var(--btn1) transparent}}
+/* Footer: on wide screens only, the full width of the page, at the bottom of the window even when the page is short */
+body{display:flex;flex-direction:column}main{flex:1 0 auto;width:100%;overflow-x:hidden;overflow-x:clip} /* moving cards must never widen the page */
+footer{display:none;flex:none;border-top:1px solid var(--line);box-shadow:0 1px 0 var(--rim) inset;padding:16px 28px 18px}
+footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
+@media(min-width:760px) and (min-height:481px){footer{display:block}main{padding-bottom:28px}}
+@media(max-width:339px){.list>.ipo:nth-child(n+4){contain-intrinsic-size:auto 560px}.list>.mini:nth-child(n+4){contain-intrinsic-size:auto 90px}}
+#sky{height:clamp(210px,18vw,340px)}@media(max-height:560px){#sky{height:180px}}
+/* The notice on phones: a card that stands up, with a solid warning sign in front of it */
+#notice{width:calc(100% - 36px);max-width:380px;margin:auto;overflow:visible;max-height:none;background:none;border-radius:0;transform-origin:50% 50%;transform:perspective(1000px) translate3d(0,90px,-260px) rotateX(-62deg);opacity:0;transition:transform .7s cubic-bezier(.2,1.25,.35,1),opacity .3s,overlay .5s allow-discrete,display .5s allow-discrete}
+#notice[open]{transform:perspective(1000px);opacity:1}@starting-style{#notice[open]{opacity:0;transform:perspective(1000px) translate3d(0,-120px,-260px) rotateX(70deg)}}
+#notice:not([open]){transition-duration:.38s,.3s,.38s,.38s;transition-timing-function:ease-in}
+.nt{position:relative;display:grid;justify-items:center;gap:10px;padding:62px 22px 24px;border-radius:28px;background:var(--card);text-align:center;transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 1px 0 var(--rim) inset,0 5px 0 var(--line),0 30px 60px -12px #00000073}
+.nt h3{font-size:22px;font-weight:700;letter-spacing:-.02em;transform:translateZ(26px)}.nt p{font-size:14.5px;line-height:1.6;color:var(--mute);transform:translateZ(12px)}
+.nt .btn{width:100%;min-height:50px;margin:8px 0 4px;font-size:16px;color:#fff;background:linear-gradient(var(--btn1),var(--btn2));transform:translateZ(30px);box-shadow:0 1px 0 #ffffff66 inset,0 5px 0 var(--btn3),0 14px 20px -6px #0a5be080}.nt .btn:active{transform:translateZ(18px) translateY(4px);box-shadow:0 1px 0 #ffffff40 inset,0 1px 0 var(--btn3)}
+.tri{position:absolute;top:-34px;left:50%;width:88px;height:80px;margin-left:-44px;transform-style:preserve-3d;animation:sway 4.5s ease-in-out .9s infinite}#notice[open] .tri{animation:signin 1s cubic-bezier(.2,1.2,.4,1) .15s backwards,sway 4.5s ease-in-out 1.2s infinite}
+.tri i{position:absolute;top:0;right:0;bottom:0;left:0;background:#c47500;-webkit-clip-path:polygon(50% 0,58% 4%,99% 88%,94% 100%,6% 100%,1% 88%,42% 4%);clip-path:polygon(50% 0,58% 4%,99% 88%,94% 100%,6% 100%,1% 88%,42% 4%)}
+.tri i:nth-child(1){transform:translateZ(14px)}.tri i:nth-child(2){transform:translateZ(18px)}.tri i:nth-child(3){transform:translateZ(22px)}.tri i:nth-child(4){transform:translateZ(26px)}.tri i:nth-child(5){transform:translateZ(30px)}.tri i:nth-child(5){background:linear-gradient(160deg,#fff0a8,#ffc62e 45%,#f09a00)}
+.tri b{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:46px;line-height:1;font-weight:800;color:#4a2c00;transform:translateZ(34px)}
+@keyframes signin{from{opacity:0;transform:translate3d(0,-150px,120px) rotateY(-540deg) scale(.4)}}@keyframes sway{0%,100%{transform:rotateY(-20deg) rotateX(6deg)}50%{transform:rotateY(20deg) rotateX(-4deg)}}
+#notice[open] .nt>h3,#notice[open] .nt>p,#notice[open] .nt>.btn{animation:lift .5s var(--ease) .3s backwards}#notice[open] .nt>p{animation-delay:.4s}#notice[open] .nt>.btn{animation-delay:.52s}@keyframes lift{from{opacity:0;transform:translate3d(0,26px,0) rotateX(-50deg)}}
+#notice.closing[open]{animation:noticeout .23s ease-in forwards!important}@keyframes noticeout{to{opacity:0;transform:perspective(1000px) translate3d(0,90px,-260px) rotateX(-62deg)}}
+@supports not (transition-behavior:allow-discrete){#notice[open]{animation:noticein .6s cubic-bezier(.2,1.25,.35,1)}@keyframes noticein{from{opacity:0;transform:perspective(1000px) translate3d(0,-120px,-260px) rotateX(70deg)}}}
+.nodialog #notice{top:22vh;bottom:auto;margin:0 auto}@media(max-height:480px){.nt{padding:56px 20px 14px;gap:4px}.nt p{font-size:13px;line-height:1.45}.nt .btn{min-height:44px;margin-top:4px}.tri{transform:scale(.8);top:-28px}.nodialog #notice{top:12vh}}
+.na{color:var(--mute);font-weight:500;font-size:14px;letter-spacing:0}.gm .r .na{font-size:15px}.rsn{display:block;margin-top:5px;font-size:12.5px;line-height:1.35;color:var(--mute)}.dt .na{color:inherit;font-size:12px}
+.none2{display:grid;justify-items:center;gap:8px;padding:26px 20px;text-align:center}.none2 b{font-size:20px}.none2 p{color:var(--mute);font-size:14px;line-height:1.5}.none2 .btn{flex:none;min-width:150px;margin:8px 0 4px}
+</style>
+</head>
+<body>
+<header class="glass" id="bar"><div class="wrap">
+  <div class="top"><div class="ttl"><h1>GMP Board</h1><p class="stat wait" id="stat" role="status">Loading…</p></div>
+    <button class="ic" id="theme" aria-label="Dark mode" aria-pressed="false"><span class="sw"></span></button>
+    <button class="ic" id="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
+    <button class="ic" id="find" aria-label="Search" aria-expanded="false" aria-controls="tools"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+  </div>
+  <div class="tools" id="tools" hidden><input id="q" type="search" placeholder="Search IPO" aria-label="Search IPO" autocomplete="off"></div>
+  <div class="filters" id="filters">
+    <div class="tog" role="group" aria-label="Show"><button data-f="board" data-v="" aria-pressed="true">All</button><button data-f="board" data-v="main" aria-pressed="false">Mainboard</button><button data-f="board" data-v="sme" aria-pressed="false">SME</button></div>
+    <div class="tog" role="group" aria-label="Sort by"><button data-f="sort" data-v="date" aria-pressed="true">Date</button><button data-f="sort" data-v="gmp" aria-pressed="false">GMP %</button><button data-f="sort" data-v="subs" aria-pressed="false">Subs</button></div>
+  </div>
+</div></header>
+<nav class="glass" role="tablist" aria-label="IPO stage" id="tabs"></nav>
+<main class="wrap"><section id="sky" hidden aria-label="Chart: one bar for each IPO"><canvas aria-hidden="true"></canvas><div class="cap"></div><div class="names"></div></section><div id="out"><div class="wait"><span class="coin" aria-hidden="true"><i>₹</i><i></i><i></i><i></i><i></i><i></i><i>₹</i></span><span class="say">Getting live IPO data…</span></div><div class="sk s"></div><div class="sk"></div></div></main>
+<footer class="glass"><p>All info for education purpose only. GMP is an unofficial grey-market quote. It can differ between sites and does not guarantee the listing price. GMP from <span id="src">ipoview.in</span> and ipowiz.in, shown only when both agree. Allotment, listing and subscription data from <a href="https://www.ipoji.com/">IPO Ji</a>, checked against NSE or a second site. What cannot be confirmed is not shown. Updates by itself every minute.<span id="credit"></span></p></footer>
+<dialog id="info" class="page info" aria-label="More information"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>More information</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="infoBody"></div></dialog>
+<dialog id="subs" class="page subs" aria-label="Subscription details"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Subscription</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="subsBody"></div></dialog>
+<script src="/motion.js" defer></script>
+<dialog id="notice" aria-labelledby="noticeTitle" aria-describedby="noticeText"><div class="nt"><span class="tri" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>!</b></span><h3 id="noticeTitle">Please note</h3><p id="noticeText"></p><button class="btn" data-a="close" autofocus>Close</button></div></dialog>
+<div id="toast" role="status"></div>
+<dialog id="sheet" aria-label="IPO details"><div class="sh" id="sheetBody"></div></dialog>
+<script>
+// Written for browsers from 2018 on: no ?. ?? ??= ||= or .at() here, one of them would leave old phones with an empty page.
+const $ = (id) => document.getElementById(id);
+const or = (a, b) => (a == null ? b : a);
+const dig = (o, ...keys) => keys.reduce((v, k) => (v == null ? undefined : v[k]), o);
+/** Animation lives in motion.js. If it is not there, or fails once, the app goes on without it. */
+const fx = (name, ...a) => { const m = window.motion; if (!m) return; try { m[name](...a); } catch (e) { console.error('motion off:', e); window.motion = null; document.documentElement.classList.remove('fx'); $('sky').hidden = true; } };
+const rowsNow = () => (data && data.ipos) || [];
+const store = { get(k, d) { try { return or(JSON.parse(localStorage.getItem(k)), d); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const esc = (s) => String(or(s, '')).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+const rs = (n) => (n < 0 ? '−₹' : '₹') + inr.format(Math.abs(n));
+const signed = (n) => (n > 0 ? '+' : '') + rs(n);
+const pct = (i) => (i.gmp == null || !i.price ? null : (i.gmp / i.price) * 100);
+const pctS = (p) => (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toFixed(1) + '%';
+const once = (f) => { const kept = {}; return (k) => (k in kept ? kept[k] : (kept[k] = f(k))); };
+const day = once((d) => (d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : '–'));
+const today = () => new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10); // IST
+const gain = (i) => (i.listingPrice && i.price ? ((i.listingPrice - i.price) / i.price) * 100 : null);
+const at = (d, hm) => Date.parse(`${d}T${hm}:00+05:30`);
+const TABS = [['upcoming', 'Upcoming', '<rect x="4" y="5.5" width="16" height="15" rx="3.5"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/>'], ['open', 'Open/Closed', '<path d="M3 13h4l3-8 4.5 14 2.5-6h4"/>'], ['listed', 'Allotted/Listed', '<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.6 2.6 4.9-5.4"/>'], ['watch', 'Watchlist', '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>']];
+const STAR = '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+/** Writes only when something changed, so the minute refresh does not make the page flicker. */
+const put = (el, html) => { if (el.shown === html) return false; el.shown = html; el.innerHTML = html; return true; };
+let tab = 'open', data = store.get('data2', null), cal = store.get('cal', { ipos: [] }), watch = store.get('watch', []), hist = store.get('hist2', {}), failed = '', busy = false, lots = 1, shown = null;
+
+/* Only checked figures are shown. The server sends null for the others and says why; old figures of a running issue count as unknown too. */
+const FRESH = 15 * 6e4;
+let got = data && data.got ? data.got : 0; // when the shown figures reached this device
+const na = (why) => (why === 'checking' ? '<span class="na">Checking…</span>' : '<span class="na">Data not available</span>');
+const whyText = (i, k) => { const w = dig(i, 'why', k); return w && w !== 'checking' ? w : ''; };
+/** Figures that change by the minute are dropped when they could not be refreshed for a while. Dates and listing prices stay. */
+function current(i) {
+  if (Date.now() - got < FRESH) return i;
+  const live = !i.close || Date.now() < at(i.close, '17:00') + 864e5, old = 'The last update is too old.', why = Object.assign({}, i.why);
+  if (!i.listed) { i.gmp = null; i.gmpAt = null; why.gmp = old; } if (live && i.subs) { i.subs = null; why.subs = old; }
+  i.why = why; return i;
+}
+
+function stage(i) {
+  const now = Date.now();
+  if (i.open && now < at(i.open, '10:00')) return 'Upcoming';
+  if (i.close && now < at(i.close, '17:00')) return 'Open';
+  if (!i.close) return 'Upcoming';
+  if (i.listing && now >= at(i.listing, '10:00')) return i.listing === today() ? 'Listed today' : 'Listed';
+  if (i.allotted) return 'Allotment out';
+  return i.allotment && now >= at(i.allotment, '10:00') ? 'Allotment due' : 'Closed';
+}
+function left(ms) {
+  const m = Math.max(0, Math.floor(ms / 6e4)), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24;
+  return d ? `${d} d ${h} hr` : h ? `${h} hr ${m % 60} min` : `${m} min`;
+}
+function merged() {
+  const m = new Map(rowsNow().map((i) => [i.key, current({ ...i })]));
+  for (const c of cal.ipos || []) {
+    if (['drhp', 'pre_rhp', 'withdrawn'].includes(c.status)) continue;
+    const i = m.get(c.key);
+    if (!i) { m.set(c.key, { gmp: null, ...c }); continue; }
+    for (const k of ['priceMin', 'price', 'lot', 'open', 'close', 'allotment', 'listing', 'listingPrice']) if (!dig(i, 'why', k)) i[k] = or(i[k], c[k]); // never fills in what did not pass a check
+  }
+  return [...m.values()].map((i) => ({ ...i, stage: stage(i) }));
+}
+const change = (i) => { const h = hist[i.key]; return h && h.length > 1 && i.gmp != null ? i.gmp - h[h.length - 2][1] : 0; };
+
+const canSubs = (i) => i.slug && i.open && i.stage !== 'Upcoming';
+const infoButton = (i) => (i.slug ? `<button data-i="${esc(i.key)}" aria-label="More information about ${esc(i.name)}">More Info</button>` : '');
+const subsButton = (i, total) => (canSubs(i) ? `<button class="main" data-s="${esc(i.key)}">Subscription${total && dig(i, 'subs', 'total') != null ? `<small>${i.subs.total.toLocaleString('en-IN')}×</small>` : ''}</button>` : '');
+const actions = (i) => (i.slug ? `<div class="bt">${infoButton(i)}${subsButton(i, true)}</div>` : '');
+const DONE = ['Allotment due', 'Allotment out', 'Listed today', 'Listed']; // the stages of the Allotted/Listed tab
+/** The one weekday between allotment and listing. With a holiday in between there are two candidates: then only a published date is shown. */
+function refundDay(i) {
+  const known = dig(infoData, i.key, 'extra', 'refund');
+  if (known || !i.allotment || !i.listing) return known || null;
+  const days = [];
+  for (let t = Date.parse(i.allotment) + 864e5; t < Date.parse(i.listing); t += 864e5) if (new Date(t).getUTCDay() % 6) days.push(new Date(t).toISOString().slice(0, 10));
+  return days.length === 1 ? days[0] : null;
+}
+const tone = (n) => (n > 0 ? 'u' : n < 0 ? 'd' : '');
+/**
+ * The price meter: the middle is the offer price, right is gain, left is loss, the same ±60% scale on every card.
+ * Before listing the bar is the GMP. After listing the bar is the real result and the ring is what the GMP had said.
+ */
+function meter(i, p, g) {
+  const v = or(g, p), half = (n) => (Math.min(Math.abs(n), 60) / 60) * 50, w = half(v);
+  const ring = g != null && p != null ? `<em style="left:${50 + Math.sign(p) * half(p) * .97}%"></em>` : '';
+  return `<span aria-hidden="true"><span class="mt"><i class="${tone(v)}" style="${v < 0 ? 'right' : 'left'}:50%;width:${w}%"></i>${ring}</span><span class="sc"><span>−60%</span><span>Offer ${rs(i.price)}</span><span>+60%</span></span></span>`;
+}
+const clockOf = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+function gmpLine(i) {
+  const p = pct(i), ch = change(i), g = gain(i), sold = i.stage === 'Listed' || i.stage === 'Listed today', reason = (k) => (whyText(i, k) ? `<span class="rsn">${esc(whyText(i, k))}</span>` : '');
+  const last = `<span><small>Last GMP</small><span class="r">${i.gmp == null ? na(dig(i, 'why', 'gmp')) : signed(i.gmp)}</span></span>`;
+  if (g != null) return `<span class="gm"><span class="gr"><span><small>Listed at</small><b class="${tone(g)}">${rs(i.listingPrice)} <i>${pctS(g)}</i></b></span>${last}</span>${meter(i, p, g)}</span>`;
+  if (sold) return `<span class="gm"><span class="gr"><span><small>Listed at</small><span class="r">${na(dig(i, 'why', 'listingPrice'))}</span></span>${last}</span>${reason('listingPrice')}</span>`;
+  if (i.gmp == null) return `<span class="gm"><span class="gr"><span><small>GMP</small><span class="r">${na(dig(i, 'why', 'gmp'))}</span></span></span>${reason('gmp')}</span>`;
+  return `<span class="gm"><span class="gr"><span><small>GMP${i.gmpAt ? ` · ${clockOf(i.gmpAt)}` : ''}${ch ? ` ${ch > 0 ? '▲' : '▼'} ${rs(Math.abs(ch))}` : ''}</small><b class="${tone(i.gmp)}">${signed(i.gmp)}${p == null ? '' : ` <i>${pctS(p)}</i>`}</b></span>${p == null ? '' : `<span><small>Est. listing</small><span class="r">${rs(i.price + i.gmp)}</span></span>`}</span>${p == null ? '' : meter(i, p, null)}</span>`;
+}
+const starButton = (i) => `<button class="fav" data-w="${esc(i.key)}" aria-label="${esc(i.name)} in watchlist" aria-pressed="${watch.includes(i.key)}">${STAR}</button>`;
+function rowHtml(i) {
+  const s = i.stage, full = (d) => (dig(i, 'why', 'dates') ? na() : d ? shortDay(d) : 'Not announced'), min = i.sme ? 2 : 1, refund = refundDay(i);
+  const band = i.price ? (i.priceMin && i.priceMin !== i.price ? `₹${i.priceMin}–${i.price}` : rs(i.price)) : null;
+  const status = { Open: 'LIVE', Upcoming: 'UPCOMING', Closed: 'CLOSED', 'Allotment due': 'ALLOTMENT DUE', 'Allotment out': 'ALLOTTED', 'Listed today': 'LISTED TODAY', Listed: 'LISTED' }[s];
+  const logo = `<span class="lg" aria-hidden="true">${esc(i.name[0])}${i.logo ? `<img src="${esc(i.logo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ''}</span>`;
+  // Nothing but the name is known yet: one short row instead of a card full of "Not announced".
+  if (s === 'Upcoming' && !i.open && !i.price && i.gmp == null) return `<article class="ipo mini"><button class="tap" data-k="${esc(i.key)}"><span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta">Dates awaited</span></span></span></button><div class="bt">${infoButton(i).replace('>More Info<', '>Info<')}</div>${starButton(i)}</article>`;
+  const dates = [['Allotment', i.allotment], ['Refund', refund], ['Listing', i.listing]];
+  return `<article class="ipo"><button class="tap" data-k="${esc(i.key)}">
+  <span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta"><span class="pill ${s === 'Open' ? 'live' : ''}">${status}</span>${i.sme ? '<span class="pill">SME</span>' : ''}${s === 'Open' ? `${left(at(i.close, '17:00') - Date.now())} left` : ''}</span></span></span>
+  ${gmpLine(i)}
+  <span class="of"><span>Offer price</span><span><b>${band || (dig(i, 'why', 'price') ? na() : 'Not announced')}</b>${band && i.lot ? ` · ${i.lot.toLocaleString('en-IN')} × ${min} lot${min > 1 ? 's' : ''}` : ''}</span></span>
+  <span class="dt"><span>OPEN ON<i>${full(i.open)}</i></span><span>CLOSE ON<i>${full(i.close)}</i></span></span>
+  ${i.allotment || i.listing ? `<span class="ds">${dates.map(([k, d]) => `<span>${k}<i>${d ? shortDay(d) : '–'}</i></span>`).join('')}</span>` : ''}</button>
+  ${starButton(i)}
+  <div class="bt">${infoButton(i)}${subsButton(i, filter.sort === 'subs')}${DONE.includes(s) && i.allotmentUrl ? `<a href="${esc(i.allotmentUrl)}" target="_blank" rel="noopener noreferrer">Allotment</a>` : ''}</div></article>`;
+}
+/** The day in four tiles, from the same rows as the list. Each one opens what it talks about. */
+function tilesHtml(all) {
+  const at0 = (s) => all.filter((i) => i.stage === s), open = at0('Open'), now = at0('Listed today'), out = [];
+  const tile = (go, label, big, small, cls = '') => out.push(`<button class="tile" ${go}><span>${label}</span><b class="${cls}">${big}</b><small>${small}</small></button>`);
+  const best = open.filter((i) => pct(i) != null).sort((a, b) => pct(b) - pct(a))[0];
+  if (best) tile(`data-k="${esc(best.key)}"`, 'Highest GMP', pctS(pct(best)), esc(best.name), tone(best.gmp));
+  if (open.length) tile('data-go="open"', 'Open now', `${open.length} IPO${open.length > 1 ? 's' : ''}`, `Next closes in ${left(at(open.map((i) => i.close).sort()[0], '17:00') - Date.now())}`);
+  if (now.length) { const up = now.filter((i) => gain(i) > 0).length; tile('data-go="listed"', 'Listed today', `${now.length} IPO${now.length > 1 ? 's' : ''}`, now.some((i) => gain(i) != null) ? `${up} above offer price` : 'Price awaited'); }
+  const next = all.filter((i) => i.allotment && !i.allotted && i.allotment >= today()).map((i) => i.allotment).sort()[0];
+  if (next) { const n = all.filter((i) => i.allotment === next && !i.allotted); tile('data-go="open"', 'Next allotment', day(next), `${n.length} IPO${n.length > 1 ? 's' : ''}`); }
+  return out.length ? `<div class="tiles">${out.join('')}</div>` : '';
+}
+let greeted = false;
+/** The bars of the 3D scene: the GMP before listing, the real result after it. */
+function scene(all) {
+  const value = (i) => or(gain(i), pct(i)), most = innerWidth < 480 ? 7 : 12;
+  const pick = { open: (i) => ['Open', 'Closed'].includes(i.stage), listed: (i) => gain(i) != null, watch: (i) => watch.includes(i.key) }[tab];
+  const list = pick ? all.filter((i) => pick(i) && value(i) != null).sort((a, b) => String(b.listing || '').localeCompare(String(a.listing || ''))).slice(0, most).sort((a, b) => value(a) - value(b)) : [];
+  fx('sky', { open: 'GMP right now', listed: 'Listing result, latest ' + list.length, watch: 'My watchlist' }[tab], list.map((i) => ({ key: i.key, name: i.name, value: value(i), logo: i.logo })), dark());
+}
+const filter = { board: '', sort: 'date' };
+let later = null; // the cards of a new tab that are still to be built
+function render(quick) {
+  later = null;
+  const fresh = merged().filter((i) => i.stage === 'Listed today' || i.stage === 'Allotment out').length;
+  put($('tabs'), TABS.map(([k, t, icon]) => `<button role="tab" data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${t.replace('/', '/<wbr>')}${k === 'listed' && fresh ? `<span class="cnt">${fresh}</span>` : ''}</button>`).join(''));
+  for (const b of $('tabs').querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.t === tab);
+  const q = $('q').value.trim().toLowerCase(), b = filter.board, s = filter.sort;
+  const val = { gmp: (i) => or(pct(i), -1e9), subs: (i) => or(dig(i, 'subs', 'total'), -1) }[s];
+  const all = merged().filter((i) => i.name.toLowerCase().includes(q) && (!b || (b === 'sme') === !!i.sme));
+  const groups = { upcoming: ['Upcoming'], open: ['Open', 'Closed'], listed: ['Listed today', 'Allotment out', 'Allotment due', 'Listed'], watch: ['Open', 'Upcoming', 'Closed', 'Allotment due', 'Allotment out', 'Listed today', 'Listed'] }[tab];
+  const parts = groups.map((g) => {
+    const l = all.filter((i) => i.stage === g && (tab !== 'watch' || watch.includes(i.key)))
+      .sort(val ? (x, y) => val(y) - val(x) : g === 'Listed' ? (x, y) => String(y.listing || y.close).localeCompare(String(x.listing || x.close)) : (x, y) => (g === 'Upcoming' ? 1 : -1) * String(x.open || (g === 'Upcoming' ? '9' : '')).localeCompare(String(y.open || (g === 'Upcoming' ? '9' : ''))));
+    return { g, l };
+  }).filter((p) => p.l.length);
+  // A changed tab first builds only what fits on the screen, so that it moves at once; the rest follows in small lots.
+  let room = quick ? (tab === 'upcoming' ? 12 : innerWidth < 760 ? 4 : 9) : Infinity;
+  const rows = parts.map((p) => { const now = p.l.slice(0, room); room -= now.length; return now.map(rowHtml); });
+  const sections = () => parts.map((p, k) => `<section><h2>${p.g} <small>${p.l.length}</small></h2><div class="list">${rows[k].join('')}</div></section>`).join('');
+  const html = sections();
+  const at0 = document.activeElement && document.activeElement.closest('#out button'), had = at0 && Object.entries(at0.dataset)[0];
+  const top = tab === 'open' && !q && data ? tilesHtml(all) : '';
+  const drawn = put($('out'), top + (html || (data ? `<p class="none">${q ? 'No IPO matches this search.' : b ? `No ${b === 'sme' ? 'SME' : 'mainboard'} IPO here right now.` : tab === 'watch' ? 'Tap the star on any IPO to keep it here.' : 'No IPOs at this stage right now.'}</p>` : failed ? failedHtml('Could not load the IPOs. ' + failed) : waiting('Getting live IPO data…'))));
+  if (drawn && had) { const b = [...$('out').querySelectorAll('button')].find((x) => x.dataset[had[0]] === had[1]); if (b) b.focus({ preventScroll: true }); }
+  const st = $('stat'); st.className = 'stat' + (failed ? ' bad' : data ? '' : ' wait');
+  const t = data && new Date(data.asOf).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  st.textContent = failed ? (data ? `Could not refresh. Last update ${t}` : 'No connection to the data') : data ? `Updated ${t}${data.listingsOk === false ? ' · listing data not refreshed' : ''}` : 'Loading…';
+  if (data && data.source) $('src').textContent = data.source;
+  if (quick && parts.some((p, k) => rows[k].length < p.l.length)) {
+    const lists = $('out').querySelectorAll('.list'), job = later = () => {
+      if (later !== job) return; // the page was drawn again meanwhile, completely
+      const k = parts.findIndex((p, n) => rows[n].length < p.l.length);
+      if (k < 0) { later = null; $('out').shown = top + sections(); return; }
+      const more = parts[k].l.slice(rows[k].length, rows[k].length + 4).map(rowHtml); rows[k].push(...more);
+      lists[k].insertAdjacentHTML('beforeend', more.join('')); fx('track'); requestAnimationFrame(job);
+    };
+    setTimeout(job, 600);
+  }
+  scene(q ? [] : all); fx('toggles');
+  if (!greeted && data && window.motion) { greeted = true; fx('first'); }
+  $('credit').innerHTML = cal.enabled ? ' Calendar data by <a href="https://www.ipoguru.in/">IPO Guru</a>.' : '';
+}
+function sheet() {
+  const i = merged().find((x) => x.key === shown); if (!i) return;
+  const g = gain(i), due = DONE.includes(i.stage);
+  const p = pct(i), sz = i.lot && i.price ? i.lot * lots : null, on = watch.includes(i.key);
+  const r = (a, v) => (v == null || v === '–' ? '' : `<dt>${a}</dt><dd>${v}</dd>`);
+  const h = (hist[i.key] || []).slice(-8).reverse();
+  $('sheetBody').innerHTML = `<div class="hd"><h3>${esc(i.name)}</h3>
+  <button class="ic star" data-a="star" aria-label="Watchlist" aria-pressed="${on}">${STAR}</button>
+  <button class="ic" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <dl>${g == null ? (i.stage.startsWith('Listed') ? r('Listing price', na(dig(i, 'why', 'listingPrice'))) : '') : r('Listing price', `${rs(i.listingPrice)} (${pctS(g)})${i.listingExchange ? ` · ${i.listingExchange}` : ''}`)}${r(g == null ? 'GMP' : 'Last GMP', i.gmp == null ? na(dig(i, 'why', 'gmp')) : signed(i.gmp) + (p == null ? '' : ` (${pctS(p)})`))}${r('Est. listing', p == null || g != null ? null : rs(i.price + i.gmp))}
+  ${sz ? `<dt style="align-content:center">Lots (${i.lot.toLocaleString('en-IN')} shares each)</dt><dd class="lots"><button data-a="less" aria-label="One lot less">−</button><span>${lots}</span><button data-a="more" aria-label="One lot more">+</button></dd>${r('Amount', rs(sz * i.price))}${g == null ? r('Est. gain if allotted', i.gmp == null ? null : signed(sz * i.gmp)) : r('Gain at listing price', signed(sz * (i.listingPrice - i.price)))}` : ''}</dl>
+  ${actions(i)}
+  ${i.stage === 'Upcoming' && i.issueSize ? `<h4>Issue</h4><dl>${r('Issue size', esc(i.issueSize))}</dl>` : ''}
+  <h4>Dates</h4><dl>${i.open ? '' : r('Open', 'Not announced')}${r('Open', day(i.open))}${r('Close', day(i.close))}${r('Allotment', day(i.allotment))}${r('Listing', day(i.listing))}${r('Registrar', i.registrar ? esc(i.registrar) : null)}</dl>
+  ${due && i.allotmentUrl ? `<a class="btn" href="${esc(i.allotmentUrl)}" target="_blank" rel="noopener noreferrer">Check allotment</a><p class="note">Opens the registrar's own site, or BSE's. Enter your PAN only there.</p>` : ''}
+  ${h.length > 1 ? `<h4>GMP changes seen on this phone</h4><dl>${h.map(([t, g]) => r(new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }), signed(g))).join('')}</dl>` : ''}`;
+}
+/* Waiting. Every request shows a moving line at the top of its page; an empty page also says what it is waiting for. */
+{ // flex gap came to iPhones with iOS 14.5
+  const f = document.createElement('div'); f.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute'; f.innerHTML = '<i></i><i></i>';
+  document.body.appendChild(f); if (f.scrollHeight !== 1) document.documentElement.classList.add('nogap'); f.remove();
+}
+const spinner = '<span class="wheel" aria-hidden="true">' + '<i></i>'.repeat(8) + '</span>';
+const coin = '<span class="coin" aria-hidden="true"><i>₹</i><i></i><i></i><i></i><i></i><i></i><i>₹</i></span>';
+const waiting = (text) => `<div class="wait" role="status">${coin}<span class="say">${text}</span></div><div class="sk s"></div><div class="sk"></div>`;
+const failedHtml = (text) => `<div class="wait" role="alert"><b>${esc(text)}</b><button class="btn" data-a="refresh">Try again</button></div>`;
+function busyOn(el, on) { // on: starts the line and, after 4 s, an explanation; off: ends both
+  clearTimeout(el.slow); el.classList.toggle('busy', on); el.setAttribute('aria-busy', on);
+  if (on) el.slow = setTimeout(() => { const t = document.querySelector('dialog.busy[open] .say, #out .say'); if (t) t.textContent = 'The source site is slow today. Still trying…'; }, 4000);
+}
+let toastTimer = 0;
+function toast(text, wheel) {
+  const t = $('toast'), top = layers[layers.length - 1] || document.body;
+  if (t.parentNode !== top) top.appendChild(t); // an open page covers everything outside it
+  t.innerHTML = (wheel ? spinner : '') + `<span>${esc(text)}</span>`; t.className = 'on';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = ''; }, wheel ? 3000 : 1800);
+}
+/** One request, given up after 25 s so that nothing can wait for ever. */
+async function api(url) {
+  const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 25000);
+  try {
+    const res = await fetch(url, c ? { signal: c.signal } : {}), j = await res.json();
+    if (!res.ok) throw new Error(j.error);
+    return j;
+  } catch (e) {
+    throw new Error(!navigator.onLine ? 'You are offline.' : e.name === 'AbortError' ? 'The source site did not answer in time.' : e instanceof TypeError || e instanceof SyntaxError ? 'The server cannot be reached.' : e.message || 'Server error');
+  } finally { clearTimeout(t); }
+}
+
+const NAMES = {
+  qib: ['QIB', '', 'Qualified institutional'], nii: ['HNI', '', 'Non-institutional'], bnii: ['HNI', '>10L', 'Bid above ₹10 lakh'], snii: ['HNI', '<10L', 'Bid ₹2L to ₹10 lakh'],
+  retail: ['Retail', '', 'Retail individual'], employee: ['Employee', '', 'Reserved for employees'], shareholder: ['Shareholder', '', 'Reserved for shareholders'], total: ['Total', '', 'All categories'],
+};
+let subsBusy = null, subsKey = null, subsMode = 'times', subsErr = '', subsSeq = 0;
+const subsData = {}; // key → last figures, kept while the app is open
+const cr = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const n2 = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+/**
+ * Each winner gets one minimum application, so the odds are applications ÷ winners, not shares ÷ shares.
+ * SME applications are all exactly 2 lots: there the odds equal the retail subscription, and that is right.
+ * After allotment the published result replaces the estimate.
+ */
+function oddsHtml(d, sme) {
+  const a = dig(d, 'apps', 'retail'), row = d.rows.find((r) => r.key === 'retail'), t = dig(row, 'times'), f = d.final;
+  if (t == null || !(f || dig(a, 'times'))) return '';
+  const odds = f ? f.applications / f.allottees : a.times, all = odds < 1.05, n = odds < 9.95 ? Number(odds.toFixed(1)) : Math.round(odds);
+  const seats = f ? f.allottees : a.count && Math.round(a.count / a.times), each = !f && seats && row.offered ? Math.round(row.offered / seats) : null;
+  const line = (l, v) => `<div class="apps"><span>${l}</span><b>${v}</b></div>`;
+  const label = f ? 'Final allotment result' : all ? 'High allotment chance' : n <= 4 ? 'Fair allotment chance' : n <= 20 ? 'Limited allotment chance' : 'Slim allotment chance';
+  // One dot per applicant, the green ones get shares; under 1 in 10 it is shares out of ten. Past 60 dots nobody counts.
+  const total = all || odds < 9.95 ? 10 : n, won = all ? 10 : odds < 9.95 ? Math.max(1, Math.round(10 / odds)) : 1;
+  const dots = total <= 60 ? `<div class="dots" aria-hidden="true">${Array.from({ length: total }, (_, k) => `<i class="${k < won ? 'on' : ''}"></i>`).join('')}</div>` : '';
+  return `<div class="odds"><div class="cap">${label}</div><div class="in">${all ? `<b>${f ? 'All got' : 'Most get'}</b> <em>allotment</em>` : `<b>1 in ${n2(n)}</b> <em>${f ? 'got' : 'likely gets'} allotment</em>`}</div>${dots}<div class="cap">Retail subscribed ${n2(t)}×${total <= 60 && total === 10 && !all && odds < 9.95 ? ` · about ${won} in 10` : ''}</div></div>
+  ${f ? line('Valid retail applications', n2(f.applications)) + line('Got shares', n2(f.allottees))
+    : a.count ? line('Retail applications (approx.)', n2(a.count)) + (all ? '' : line('Can get shares (approx.)', `${n2(seats)}${each ? ` × ${n2(each)} sh` : ''}`)) : ''}
+  ${!f && sme && !all ? '<p class="note">SME IPO: every retail application is 2 lots, so the chance is the same as the retail subscription.</p>' : ''}`;
+}
+function catHtml(c) {
+  const [name, cut, desc] = NAMES[c.key] || [c.label, '', ''];
+  const times = c.times == null ? '–' : `${n2(c.times)}<i>x</i>`, amt = c.amount == null ? '–' : `₹${cr(c.amount)}<i>Cr</i>`, q = (n) => (n == null ? '–' : n2(n));
+  const cell = (l, v) => `<div><div class="cap">${l}</div><div>${v}</div></div>`;
+  return `<section class="pcard cat ${c.times != null && c.times < 1 ? 'low' : ''}"><div class="hd2"><div><h5>${esc(name)}${cut ? `<em>${esc(cut)}</em>` : ''}</h5><div class="cap">${esc(desc)}</div></div><div class="big">${subsMode === 'times' ? times : amt}</div></div>
+  <div class="bar"><span style="width:${Math.min(100, (c.times || 0) * 100)}%"></span></div>
+  <div class="three">${subsMode === 'times' ? cell('Bid amount', amt) + cell('Bid quantity', q(c.bids)) : cell('Bid offered', q(c.offered)) + cell('Bids', q(c.bids))}${cell('Times', times)}</div></section>`;
+}
+function subsHtml() {
+  const i = merged().find((x) => x.key === subsKey), d = subsData[subsKey]; if (!i) return;
+  const live = i.stage === 'Open', tot = d && d.rows.find((r) => r.key === 'total'), usable = d && d.ok !== false && (!live || Date.now() - d.got < FRESH);
+  const clock = d && new Date(d.asOf).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+  $('subsBody').innerHTML = `<section class="hero"><div class="cap dot ${live ? '' : 'off'}">${live ? 'Live subscription' : 'Final subscription'}</div><h3>${esc(i.name)}</h3><div class="cap">${clock ? `Updated ${clock}` : 'Updating…'}</div></section>
+  ${subsErr ? (d ? '<p class="note" role="alert">Could not refresh. Showing the last figures.</p>' : failedHtml(subsErr)) : d ? '' : waiting('Getting the subscription figures…')}
+  ${d && !usable ? `<section class="pcard none2"><b>Data not available</b><p>${esc(d.ok === false ? d.why || 'The figures could not be confirmed.' : 'The last update is too old.')}</p><p>Only figures confirmed by a second source are shown. This page checks again by itself every minute.</p><button class="btn" data-a="refresh">Check now</button></section>` : ''}
+  ${usable ? `<section class="pcard"><div class="tot"><div><div class="cap">Total subscription</div><div class="big">${dig(tot, 'times') == null ? '–' : `${n2(tot.times)}<i>x</i>`}</div></div><div><div class="cap">Total bids</div><div class="big">${dig(tot, 'amount') == null ? '–' : `₹${cr(tot.amount)}<i>Cr</i>`}</div></div></div>${oddsHtml(d, i.sme)}</section>
+  <div class="seg"><button data-m="times" aria-pressed="${subsMode === 'times'}">By times</button><button data-m="bids" aria-pressed="${subsMode === 'bids'}">By bids</button></div>
+  <div class="bh"><h4>Category breakdown</h4><span class="cap">${d.rows.length} categories</span></div>
+  ${d.rows.map(catHtml).join('')}
+  <p class="note">${d.final ? 'Allotment result from the basis of allotment, via Chittorgarh.' : 'The allotment chance is an estimate from the number of applications. The registrar decides by lottery. The final result replaces it after allotment.'} Subscription figures from IPO Ji${d.checkedBy ? `, checked against ${d.checkedBy === 'NSE' ? 'NSE' : 'IPOView'}` : ''}.</p>` : ''}`;
+  fx('toggles'); arrive('subs', subsKey, usable);
+}
+async function loadSubs() {
+  const key = subsKey, ipo = merged().find((x) => x.key === key), slug = dig(ipo, 'slug');
+  if (!slug || subsBusy === key) return; // already on its way: more taps change nothing
+  const seq = ++subsSeq; subsBusy = key; busyOn($('subs'), true);
+  if (!subsData[key] && subsErr) { subsErr = ''; subsHtml(); }
+  $('subs').querySelector('.sbar [data-a=refresh]').classList.add('spin');
+  let err = '';
+  try {
+    const j = await api(`/api/subscription?slug=${encodeURIComponent(slug)}`);
+    subsData[key] = { ...j, got: Date.now(), final: dig(subsData, key, 'final') || null };
+    const total = dig(j.rows.find((r) => r.key === 'total'), 'times'), item = rowsNow().find((o) => o.key === key);
+    if (item && total != null) { item.subs = { total }; render(); } // the button follows the fresher page
+  } catch (e) { err = e.message; }
+  if (seq !== subsSeq) return; // another IPO was opened, or a newer refresh is running
+  subsBusy = null; busyOn($('subs'), false);
+  subsErr = err; $('subs').querySelector('.sbar [data-a=refresh]').classList.remove('spin'); subsHtml();
+  if (ipo.allotted && !err && subsData[key].ok !== false && !subsData[key].final) loadFinal(key, ipo);
+}
+/** The published allotment result comes from a slower site: the page opens with the estimate and this replaces it. */
+async function loadFinal(key, ipo) {
+  const alt = dig(/([a-z0-9-]+-ipo)$/.exec(ipo.url || ''), 1);
+  try {
+    const j = await api(`/api/subscription?slug=${encodeURIComponent(ipo.slug)}&allotted=1${alt && alt !== ipo.slug ? `&alt=${alt}` : ''}`);
+    if (!j.final) return;
+    subsData[key].final = j.final;
+    if (subsKey === key && $('subs').open) subsHtml();
+  } catch (e) { /* the estimate stays */ }
+}
+/** The first figures of an opened page arrive with movement; later refreshes just replace them. */
+function arrive(id, key, ready) { const b = $(id + 'Body'); if (ready && $(id).open && b.arrived !== key) { b.arrived = key; fx('page', b); } }
+function openSubs(key) { subsKey = key; $('subsBody').arrived = null; subsErr = ''; subsMode = 'times'; subsHtml(); show($('subs')); $('subs').scrollTop = 0; arrive('subs', key, subsData[key]); loadSubs(); }
+let infoBusy = null, infoKey = null, infoErr = '';
+const infoData = {}; // key → details, with the second source under .extra
+const shortDay = once((d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }));
+const longDay = once((d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' }));
+const tableHtml = (t) => `<div class="pcard flush scroll" tabindex="0"><table><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${c === 'Data not available' ? na() : esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const kvHtml = (rows) => `<div class="pcard flush"><dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
+const listHtml = (l, cls = '') => `<div class="pcard"><ul class="${cls}">${l.map((t) => {
+  const m = /^([^:.]{3,60}):\s+(.+)$/.exec(t); return `<li>${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(t)}</li>`;
+}).join('')}</ul></div>`;
+const linkTo = (u, text = u) => (/^https?:\/\//i.test(u || '') ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>` : esc(text));
+function contactHtml(c) {
+  const rows = [];
+  if (c.address) rows.push(['Address', esc(c.address)]);
+  if (c.phone) rows.push(['Phone', `<a href="tel:${esc(c.phone.split(/[,/]/)[0].replace(/[^+\d]/g, ''))}">${esc(c.phone)}</a>`]);
+  if (c.email) rows.push(['Email', `<a href="mailto:${esc(encodeURIComponent(c.email).replace(/%40/g, '@'))}">${esc(c.email)}</a>`]);
+  if (c.website) rows.push(['Website', linkTo(c.website)]);
+  return kvHtml([...(c.name ? [['Name', esc(c.name)]] : []), ...rows]);
+}
+function infoSections(i, d) {
+  const x = d.extra || {}, out = [], none = '<div class="pcard"><p class="na">Data not available</p></div>', add = (title, html) => out.push([title, html || none]), full = (v) => (v === 'Data not available' ? na() : esc(v));
+  add('About the company', d.about.length && `<div class="pcard">${d.about.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`);
+  add('IPO details', d.details.length && kvHtml(d.details.map(([k, v]) => [k, esc(v)])));
+  const dates = [['IPO opens', i.open], ['IPO closes', i.close], ['Basis of allotment', i.allotment], ['Refunds start', x.refund], ['Shares in demat', x.credit], ['Listing', i.listing]].filter(([, v]) => v).map(([k, v]) => [k, longDay(v)]);
+  if (i.close) dates.push(['UPI mandate cut-off', `5 PM on ${longDay(i.close)}`]);
+  add('Key dates', dates.length && kvHtml(dates));
+  add('Lot size and amount', d.lots && tableHtml(d.lots));
+  add('Reservation', d.reservation && tableHtml(d.reservation));
+  // Company figures wait for the second source: without it they are not confirmed and not shown.
+  const busy = !d.extra && !d.extraDone, sure = (t) => (t ? tableHtml(t) : busy ? `<div class="pcard">${na('checking')}</div>` : '');
+  add('Financials (₹ crore)', sure(x.financials));
+  add('Key performance indicators', sure(x.kpis));
+  add('Valuation', sure(x.valuation));
+  add('Objects of the issue', d.objects.length && (d.objects.some((o) => o.amount) ? kvHtml(d.objects.map((o) => [o.text, o.amount ? esc(o.amount) : '–'])).replace('class="kv"', 'class="kv obj"') : listHtml(d.objects.map((o) => o.text))));
+  add('Peer comparison', d.peers && tableHtml(d.peers));
+  add('Strengths', d.strengths.length && listHtml(d.strengths));
+  add('Risks', d.risks.length && listHtml(d.risks, 'risk'));
+  const hold = { pre: dig(x, 'holding', 'pre'), post: dig(x, 'holding', 'post') }, naHold = () => na(busy ? 'checking' : '');
+  add('Promoters', (d.promoters || hold.pre || hold.post || d.holding.pre || d.holding.post) && (d.promoters ? `<div class="pcard"><p>${esc(d.promoters)}</p></div>` : '') + (hold.pre || hold.post || d.holding.pre || d.holding.post ? kvHtml([['Holding before IPO', hold.pre ? full(hold.pre) : naHold()], ['Holding after IPO', hold.post ? full(hold.post) : naHold()]]) : ''));
+  add('Anchor investors', d.anchor.length && `<div class="pcard">${d.anchor.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`);
+  add('Prospectus', d.docs.length && `<div class="docs">${d.docs.map((o) => linkTo(o.url, o.name === 'ANCHOR' ? 'Anchor list' : o.name)).join('')}</div>`);
+  add('Company contact', d.company && contactHtml(d.company));
+  add('Registrar', d.registrar && contactHtml(d.registrar));
+  add('Questions', d.faqs.length && `<div class="faq">${d.faqs.map((f) => `<details class="pcard"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`);
+  return out;
+}
+function infoHtml() {
+  const i = merged().find((x) => x.key === infoKey), d = infoData[infoKey]; if (!i) return;
+  const opened = new Set([...$('infoBody').querySelectorAll('details[open] summary')].map((e) => e.textContent)); // keep what the reader opened
+  const band = i.price ? (i.priceMin && i.priceMin !== i.price ? `₹${i.priceMin}–${i.price}` : rs(i.price)) : null;
+  const facts = [['Type', i.sme ? 'SME' : 'Mainboard'], ['Status', i.stage], ['Open', i.open && day(i.open)], ['Close', i.close && day(i.close)], ['Price band', band], ['Lot size', i.lot && `${i.lot.toLocaleString('en-IN')} shares`], ['Allotment', i.allotment && day(i.allotment)], ['Listing', i.listing && day(i.listing)], ['GMP', i.gmp == null ? 'Data not available' : signed(i.gmp)], ['Issue size', !i.open && i.issueSize]].filter(([, v]) => v);
+  const sec = d ? infoSections(i, d) : [];
+  $('infoBody').innerHTML = `<section class="hero"><div class="cap">IPO at a glance</div><h3>${esc(i.name)}</h3></section>
+  <dl class="glance">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  ${infoErr ? (d ? '<p class="note" role="alert">Could not load the details again. Showing the last ones.</p>' : failedHtml(infoErr)) : d ? '' : waiting('Getting the company details…')}
+  ${sec.length ? `<div class="chips" role="navigation" aria-label="In this page">${sec.map(([t], n) => `<a href="#sec${n}" data-n="${n}">${esc(t)}</a>`).join('')}</div>` : ''}
+  ${sec.map(([t, h], n) => `<h4 id="sec${n}">${esc(t)}</h4>${h}`).join('')}
+  ${d ? '<p class="note">From IPO Ji and Chittorgarh. A figure on which the two differ is not shown. Check the prospectus before you invest.</p>' : ''}`;
+  $('infoBody').querySelectorAll('summary').forEach((e) => { if (opened.has(e.textContent)) e.parentElement.open = true; });
+  fx('toggles'); arrive('info', infoKey, d);
+}
+async function loadInfo() {
+  const key = infoKey, ipo = merged().find((x) => x.key === key); if (!dig(ipo, 'slug') || infoBusy === key) return;
+  const alt = dig(/([a-z0-9-]+-ipo)$/.exec(ipo.url || ''), 1), base = `/api/details?slug=${encodeURIComponent(ipo.slug)}`;
+  const spin = $('info').querySelector('[data-a=refresh]'), draw = () => { if (infoKey === key && $('info').open) infoHtml(); };
+  infoBusy = key; busyOn($('info'), true); if (!infoData[key] && infoErr) { infoErr = ''; draw(); } spin.classList.add('spin');
+  try {
+    const j = await api(base);
+    infoData[key] = { ...j, extra: dig(infoData, key, 'extra') || null }; if (infoKey === key) infoErr = '';
+  } catch (e) { if (infoKey === key) infoErr = e.message; }
+  if (infoBusy === key) infoBusy = null;
+  if (infoKey === key) { spin.classList.remove('spin'); busyOn($('info'), false); }
+  draw();
+  if (!infoData[key] || infoData[key].extra) return;
+  infoData[key].extraDone = false; draw();
+  try { // the second source is slower; the company figures wait for it
+    const j = await api(`${base}&extra=1${alt && alt !== ipo.slug ? `&alt=${alt}` : ''}`);
+    infoData[key].extra = j.extra;
+  } catch (e) { /* the page stands without it */ }
+  infoData[key].extraDone = true; draw();
+}
+function openInfo(key) { infoKey = key; $('infoBody').arrived = null; infoErr = ''; $('infoBody').innerHTML = ''; infoHtml(); show($('info')); $('info').scrollTop = 0; arrive('info', key, infoData[key]); loadInfo(); }
+async function refresh() {
+  if (busy) return; busy = true; let moved = []; $('refresh').classList.add('spin'); busyOn($('bar'), true);
+  try {
+    const j = await api('/api/ipos');
+    if (j.listingsOk === false) for (const i of j.ipos) { // dates this device already knew do not change because one site is down
+      const old = rowsNow().find((o) => o.key === i.key);
+      if (old) for (const k of ['allotment', 'listing', 'registrar']) i[k] = or(i[k], old[k]);
+      if (old && old.allotted) i.allotted = true;
+      if (old && old.allotmentUrl && i.registrar) i.allotmentUrl = old.allotmentUrl;
+    }
+    moved = j.ipos.filter((i) => rowsNow().some((o) => o.key === i.key && o.gmp != null && i.gmp != null && o.gmp !== i.gmp)).map((i) => i.key);
+    got = j.got = Date.now(); data = j; failed = ''; store.set('data2', j);
+    for (const i of j.ipos) if (i.gmp != null) {
+      const h = hist[i.key] = hist[i.key] || [];
+      if (!h.length || h[h.length - 1][1] !== i.gmp) { h.push([Date.parse(j.asOf), i.gmp]); if (h.length > 40) h.shift(); }
+    }
+    for (const k in hist) if (Date.now() - hist[k][hist[k].length - 1][0] > 60 * 864e5) delete hist[k];
+    store.set('hist2', hist);
+  } catch (e) { failed = e.message; }
+  busy = false; $('refresh').classList.remove('spin'); busyOn($('bar'), false); render(); if (moved.length) fx('changed', moved); if ($('sheet').open) sheet(); if ($('subs').open) loadSubs();
+}
+async function calendar() { try { const j = await api('/api/calendar'); if (Array.isArray(j.ipos) && !j.error) { cal = j; store.set('cal', j); render(); } } catch (e) {} }
+// Browsers without <dialog> (iPhones before iOS 15.4, Firefox before 98) get the same three pages from this.
+if (!('showModal' in $('sheet'))) {
+  document.documentElement.classList.add('nodialog');
+  for (const id of ['sheet', 'info', 'subs', 'notice']) {
+    const d = $(id); let from = null; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    Object.defineProperty(d, 'open', { get: () => d.hasAttribute('open') });
+    d.showModal = () => { from = document.activeElement; d.style.zIndex = 20 + layers.length; d.setAttribute('open', ''); const b = d.querySelector('button'); if (b) b.focus(); };
+    d.close = () => { if (!d.open) return; d.removeAttribute('open'); if (from) from.focus(); d.dispatchEvent(new Event('close')); };
+  }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && layers.length) hide(layers[layers.length - 1]); });
+}
+document.addEventListener('click', (e) => { if (e.isTrusted && Date.now() < settled) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('touchstart', () => {}, { passive: true }); // makes iPhones show the pressed state
+document.addEventListener('click', (e) => { // links to other sites: say so at once, and open them only once
+  const a = e.target.closest('a[target=_blank]'); if (!a) return;
+  if (a.classList.contains('going')) return e.preventDefault();
+  a.classList.add('going'); setTimeout(() => a.classList.remove('going'), 2500);
+  toast(`Opening ${a.hostname.replace(/^www\./, '')}…`, true);
+});
+addEventListener('online', () => refresh()); addEventListener('offline', () => toast('You are offline. Showing the last figures.'));
+history.replaceState(null, ''); // a reload keeps the old entry, but no dialog is open any more
+const layers = []; // open dialogs, lowest first; history has one entry for each
+const canLeave = !!(window.CSS && CSS.supports('transition-behavior', 'allow-discrete'));
+function hide(d) {
+  if (!d.open || d.classList.contains('closing')) return;
+  if (canLeave || !window.motion || window.motion.isLite()) return d.close();
+  d.classList.add('closing'); setTimeout(() => { d.classList.remove('closing'); d.close(); }, 230);
+}
+let settled = 0; // taps meant for the page before must not press something on the page that just appeared
+function show(d) { if (d.open) return; settled = Date.now() + 400; layers.push(d); document.documentElement.classList.add('locked'); history.pushState({ depth: layers.length }, ''); d.showModal(); d.scrollTop = 0; }
+for (const id of ['sheet', 'info', 'subs', 'notice']) $(id).addEventListener('close', () => {
+  settled = Date.now() + 300; if (![...document.querySelectorAll('dialog')].some((d) => d.open)) document.documentElement.classList.remove('locked');
+  if ($('toast').parentNode === $(id)) document.body.appendChild($('toast'));
+  const k = layers.indexOf($(id)); if (k < 0) return; // Back already took it off
+  const n = layers.length - k; layers.splice(k); history.go(-n);
+});
+addEventListener('popstate', () => { const depth = dig(history.state, 'depth') || 0; while (layers.length > depth) hide(layers.pop()); });
+function goTab(t) {
+  const order = TABS.map((x) => x[0]), from = order.indexOf(tab);
+  tab = t; $('out').shown = null; scrollTo(0, 0); render(true); fx('tab', from, order.indexOf(t));
+}
+$('out').addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+$('tabs').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) goTab(b.dataset.t); };
+const dark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark';
+const paintBar = () => { document.querySelector('meta[name=theme-color]').content = dark() ? '#000000' : '#f1f2f6'; $('theme').setAttribute('aria-pressed', dark()); };
+$('theme').onclick = () => {
+  const t = dark() ? 'light' : 'dark', apply = () => { document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} paintBar(); render(); };
+  if (window.motion) fx('theme', apply, $('theme')); else apply();
+};
+{ const m = matchMedia('(prefers-color-scheme:dark)'); if (m.addEventListener) m.addEventListener('change', paintBar); else m.addListener(paintBar); } paintBar();
+const toggleWatch = (key) => { watch = watch.includes(key) ? watch.filter((k) => k !== key) : [...watch, key]; store.set('watch', watch);
+  // On the watchlist itself the card first takes its leave; the choice above is already saved.
+  if (tab === 'watch' && !watch.includes(key) && !layers.length && window.motion && !window.motion.isLite()) { fx('farewell', key, () => render()); if (window.motion) return; }
+  render(); requestAnimationFrame(() => fx('star', key, watch.includes(key)));
+};
+{ // drag the sheet down by its top to close it
+  const d = $('sheet'); let y0 = null;
+  d.addEventListener('pointerdown', (e) => { if (e.target.closest('.hd') && !e.target.closest('button')) { y0 = e.clientY; d.setPointerCapture(e.pointerId); d.style.transition = 'none'; } });
+  d.addEventListener('pointermove', (e) => { if (y0 != null) d.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
+  const end = (e) => { if (y0 == null) return; const far = e.clientY - y0 > 110; y0 = null; d.style.transition = d.style.transform = ''; if (far && e.type === 'pointerup') hide(d); };
+  d.addEventListener('pointerup', end); d.addEventListener('pointercancel', end);
+}
+$('find').onclick = () => { const o = $('tools').hidden; $('tools').hidden = !o; $('find').setAttribute('aria-expanded', o); if (o) $('q').focus(); else { $('q').value = ''; render(); } };
+$('q').oninput = () => render();
+$('filters').onclick = (e) => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  filter[b.dataset.f] = b.dataset.v;
+  for (const x of b.parentElement.children) if (x.dataset.f) x.setAttribute('aria-pressed', x === b);
+  render(); scrollTo(0, 0);
+};
+$('refresh').onclick = async () => { if (busy) return toast('Already updating…', true); await refresh(); toast(failed ? 'Could not refresh. ' + failed : 'Figures are up to date'); };
+$('sky').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) openSheet(b.dataset.k); };
+function openSheet(key) { shown = key; lots = dig(merged().find((i) => i.key === shown), 'sme') ? 2 : 1; sheet(); show($('sheet')); }
+$('out').onclick = (e) => { if (e.target.closest('[data-a=refresh]')) { failed = ''; render(); return refresh(); } const go = e.target.closest('[data-go]'); if (go) return go.dataset.go === tab ? $('out').querySelector('section').scrollIntoView() : goTab(go.dataset.go); const w = e.target.closest('[data-w]'); if (w) return w.closest('.ipo').gone ? undefined : toggleWatch(w.dataset.w); const s = e.target.closest('[data-s]'); if (s) return openSubs(s.dataset.s); const n = e.target.closest('[data-i]'); if (n) return openInfo(n.dataset.i); const b = e.target.closest('[data-k]'); if (b) openSheet(b.dataset.k); };
+$('info').onclick = (e) => {
+  if (e.target === $('info')) return hide($('info')); // a click outside, on wide screens
+  const a = e.target.closest('[data-n]');
+  if (a) { e.preventDefault(); $(`sec${a.dataset.n}`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return; }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a === 'close') hide($('info')); else if (b.dataset.a === 'refresh') loadInfo();
+};
+$('subs').onclick = (e) => {
+  if (e.target === $('subs')) return hide($('subs')); // a click outside, on wide screens
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a === 'close') hide($('subs'));
+  else if (b.dataset.a === 'refresh') loadSubs();
+  else if (b.dataset.m) { subsMode = b.dataset.m; subsHtml(); $('subsBody').querySelector(`[data-m=${subsMode}]`).focus({ preventScroll: true }); }
+};
+$('sheet').onclick = (e) => {
+  const s = e.target.closest('[data-s]'); if (s) return openSubs(s.dataset.s);
+  const n = e.target.closest('[data-i]'); if (n) return openInfo(n.dataset.i);
+  const a = e.target === $('sheet') ? 'close' : dig(e.target.closest('[data-a]'), 'dataset', 'a');
+  if (a === 'close') return hide($('sheet'));
+  if (a === 'less') lots = Math.max(1, lots - 1); else if (a === 'more') lots++;
+  else if (a === 'star') toggleWatch(shown); else return;
+  sheet(); const b = $('sheetBody').querySelector(`[data-a="${a}"]`); if (b) b.focus();
+};
+render(); refresh().then(() => keepFresh()); calendar();
+// Nobody has to press anything: every minute, 15 s after a failure or while checks are still running, and whenever the app comes back to the front.
+let again = 0;
+function keepFresh() {
+  clearTimeout(again); const soon = failed || rowsNow().some((i) => Object.keys(i.why || {}).some((k) => i.why[k] === 'checking'));
+  again = setTimeout(() => { if (document.hidden) return keepFresh(); refresh().then(keepFresh, keepFresh); }, soon ? 15000 : 60000);
+}
+keepFresh();
+setInterval(() => { if (!document.hidden && Date.now() - got > FRESH) render(); }, 30000); // old figures disappear even if nothing answers
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+addEventListener('scroll', () => { if (later && window.pageYOffset > 4) later(); }, { passive: true }); // scrolled before the rest was built: build it now
+window.fxReady = () => render(); // motion.js has loaded
+/**
+ * Phones have no footer, so its text opens once as a notice. The mark lives in sessionStorage: a refresh keeps it,
+ * closing the tab or the app clears it, and the next opening shows the notice again.
+ */
+function notice() {
+  if (!matchMedia('(max-width:759px),(max-height:480px)').matches) return;
+  try { if (sessionStorage.getItem('noticed')) return; sessionStorage.setItem('noticed', '1'); } catch (e) { return; } // no storage: better never than on every refresh
+  const text = document.querySelector('footer p').cloneNode(true); text.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+  $('noticeText').innerHTML = text.innerHTML; show($('notice')); fx('notice', $('notice'));
+}
+$('notice').onclick = (e) => { if (e.target.closest('[data-a=close]')) hide($('notice')); };
+setTimeout(notice, 350);
+window.appReady = true;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script>
+<script>
+// Plain old JavaScript: runs even where the script above could not.
+if (!window.appReady) document.getElementById('out').innerHTML = '<div class="wait"><b>This browser is too old for GMP Board.</b><span>Please update it, or open this page in a newer Chrome, Safari, Edge or Firefox.</span></div>';
+</script>
+<noscript><p style="padding:24px;text-align:center">GMP Board needs JavaScript. Please turn it on and reload.</p></noscript>
+</body>
+</html>
