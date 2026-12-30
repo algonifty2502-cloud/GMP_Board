@@ -37,7 +37,7 @@ The app shows the error and tries again by itself.
 - `store:` in the Vercel logs: the database did not answer; the app goes on without it.
 
 ## Addresses
-Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`. `/` leads to `/open-closed`. All of them are `public/index.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES` in `index.html`.
+Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`. `/` leads to the tab used last (`/open-closed` on the first visit). The chosen board and sort order are remembered on the device. All of them are `public/index.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES` in `index.html`.
 
 ## Look and movement
 - `public/index.html` is the whole app. `public/motion.js` holds the 3D chart (plain WebGL, no library) and all animation. The app works without it, and on slow phones or with "reduce motion" switched on it uses a light version by itself.

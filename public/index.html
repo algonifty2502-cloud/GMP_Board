@@ -441,7 +441,11 @@ function scene(all) {
   const list = pick ? all.filter((i) => pick(i) && value(i) != null).sort((a, b) => String(b.listing || '').localeCompare(String(a.listing || ''))).slice(0, most).sort((a, b) => value(a) - value(b)) : [];
   fx('sky', { open: 'GMP right now', listed: 'Listing result, latest ' + list.length, watch: 'My watchlist' }[tab], list.map((i) => ({ key: i.key, name: i.name, value: value(i), logo: i.logo })), dark());
 }
-const filter = { board: '', sort: 'date' };
+/** Board and sort order stay as chosen, after a reload and after closing the app, until the reader changes them. */
+const filter = Object.assign({ board: '', sort: 'date' }, store.get('filter', {}));
+if (!['', 'main', 'sme'].includes(filter.board)) filter.board = ''; if (!['date', 'gmp', 'subs'].includes(filter.sort)) filter.sort = 'date';
+const pressFilters = () => { for (const x of $('filters').querySelectorAll('[data-f]')) x.setAttribute('aria-pressed', filter[x.dataset.f] === x.dataset.v); };
+pressFilters();
 let later = null; // the cards of a new tab that are still to be built
 function render(quick) {
   later = null;
@@ -758,7 +762,7 @@ let wanted = null; // the page the address asks for, until the list with that IP
   const s = history.state, [first, name] = location.pathname.split('/').filter(Boolean), is = (o) => Object.keys(o).find((k) => o[k] === first);
   if (s && s.stack && PATHS[s.tab]) { tab = s.tab; wanted = { stack: s.stack.filter((x) => PAGES[x[0]]) }; } // a reload: the steps below are still there
   else if (name && is(PAGES)) wanted = { id: is(PAGES), name };
-  else { tab = is(PATHS) || tab; mark(false); }
+  else { const last = store.get('tab', ''); tab = is(PATHS) || (!first && PATHS[last] ? last : tab); mark(false); } // the plain address opens the tab used last
 }
 /** Opens the wanted page as soon as its IPO is known. sure = true: the list is up to date, so an unknown IPO really is not there. */
 function land(sure) {
@@ -791,14 +795,14 @@ addEventListener('popstate', () => { // Back and Forward: closes and opens what 
   const s = history.state || {}, want = (s.stack || []).filter((x) => PAGES[x[0]] && rowOf(x[1])); let same = 0; wanted = null;
   while (same < layers.length && same < want.length && layers[same].id === want[same][0]) same++;
   while (layers.length > same) { const d = layers.pop(); if (want.some((x) => x[0] === d.id)) d.close(); else hide(d); }
-  if (PATHS[s.tab] && s.tab !== tab) goTab(s.tab, true);
+  if (PATHS[s.tab] && s.tab !== tab) { goTab(s.tab, true); store.set('tab', s.tab); }
   want.forEach(([id, key], n) => { if (n >= same || layers[n].at !== key) openPage(id, key, true); });
   entitle();
 });
 function goTab(t, quiet) {
   const moved = t !== tab; if (!quiet) wanted = null;
   const order = TABS.map((x) => x[0]), from = order.indexOf(tab);
-  tab = t; $('out').shown = null; scrollTo(0, 0); render(true); fx('tab', from, order.indexOf(t)); if (moved && !quiet) mark(true);
+  tab = t; $('out').shown = null; scrollTo(0, 0); render(true); fx('tab', from, order.indexOf(t)); if (moved && !quiet) { mark(true); store.set('tab', t); }
 }
 $('out').addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
 $('tabs').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) goTab(b.dataset.t); };
@@ -825,8 +829,7 @@ $('find').onclick = () => { const o = $('tools').hidden; $('tools').hidden = !o;
 $('q').oninput = () => render();
 $('filters').onclick = (e) => {
   const b = e.target.closest('[data-f]'); if (!b) return;
-  filter[b.dataset.f] = b.dataset.v;
-  for (const x of b.parentElement.children) if (x.dataset.f) x.setAttribute('aria-pressed', x === b);
+  filter[b.dataset.f] = b.dataset.v; store.set('filter', filter); pressFilters();
   render(); scrollTo(0, 0);
 };
 $('refresh').onclick = async () => { if (busy) return toast('Already updating…', true); await refresh(); toast(failed ? 'Could not refresh. ' + failed : 'Figures are up to date'); };
