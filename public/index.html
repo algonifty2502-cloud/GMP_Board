@@ -260,6 +260,8 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 @supports not (transition-behavior:allow-discrete){#notice[open]{animation:noticein .6s cubic-bezier(.2,1.25,.35,1)}@keyframes noticein{from{opacity:0;transform:perspective(1000px) translate3d(0,-120px,-260px) rotateX(70deg)}}}
 .nodialog #notice{top:22vh;bottom:auto;margin:0 auto}@media(max-height:480px){.nt{padding:56px 20px 14px;gap:4px}.nt p{font-size:13px;line-height:1.45}.nt .btn{min-height:44px;margin-top:4px}.tri{transform:scale(.8);top:-28px}.nodialog #notice{top:12vh}}
 .na{color:var(--mute);font-weight:500;font-size:14px;letter-spacing:0}.gm .r .na{font-size:15px}.rsn{display:block;margin-top:5px;font-size:12.5px;line-height:1.35;color:var(--mute)}.dt .na{color:inherit;font-size:12px}
+.gr b,.gr b i{white-space:nowrap}.gr b.two{font-size:21px;line-height:30px}.gr b.two i{font-size:14px}.gr b .na{white-space:normal}
+@media(max-width:374px){.gr{gap:6px}.gr small{font-size:11.5px}.gr b{font-size:20px;line-height:30px}.gr b i,.gr b.two i{font-size:12.5px}.gr b.two{font-size:16px}.gr .r{font-size:15px}.gr .r i{font-size:12px}}
 .none2{display:grid;justify-items:center;gap:8px;padding:26px 20px;text-align:center}.none2 b{font-size:20px}.none2 p{color:var(--mute);font-size:14px;line-height:1.5}.none2 .btn{flex:none;min-width:150px;margin:8px 0 4px}
 </style>
 </head>
@@ -385,15 +387,16 @@ function loose(i) {
 const whyOf = (i) => dig(i, 'why', 'gmp');
 const gmpText = (i) => { const l = loose(i); return i.gmp != null ? signed(i.gmp) : l ? (l.text === 'Not quoted yet' ? l.text : `${l.text} (${l.note})`) : whyOf(i) === 'checking' ? 'Checking…' : 'Data not available'; };
 const clockOf = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
-/** The same box on every card: the GMP first (₹ and %), the price second, the scale below. */
+/** The same box on every card: the GMP first (% large, ₹ beside it), the price second, the scale below. */
 function gmpLine(i) {
   const g = gain(i), ch = change(i), l = loose(i), sold = i.stage === 'Listed' || i.stage === 'Listed today', n = i.gmp != null ? i.gmp : dig(l, 'n'), span = l && l.hi != null;
   const about = i.gmp == null ? (l ? l.note : '') : i.gmpAt ? clockOf(i.gmpAt) + (ch ? ` ${ch > 0 ? '▲' : '▼'} ${rs(Math.abs(ch))}` : '') : '';
-  const first = i.gmp != null ? signed(i.gmp) : l ? l.text : na(whyOf(i)), share = n != null && i.price && !span ? ` <i>${pctS(n / i.price * 100)}</i>` : '';
+  const rupees = i.gmp != null ? signed(i.gmp) : l ? l.text : na(whyOf(i)), part = (x) => x / i.price * 100;
+  const share = n == null || !i.price ? '' : !span ? pctS(part(n)) : n > 0 ? `+${part(n).toFixed(0)}–${part(l.hi).toFixed(0)}%` : `${pctS(part(n))} to ${pctS(part(l.hi))}`;
   const second = g != null ? ['Listed at', `${rs(i.listingPrice)} <i class="${tone(g)}">${pctS(g)}</i>`]
     : sold ? ['Listed at', na(dig(i, 'why', 'listingPrice'))]
     : i.price && n != null ? ['Est. listing', rs(i.price + n) + (span ? `–${inr.format(i.price + l.hi)}` : '')] : ['Offer price', i.price ? rs(i.price) : 'Not announced'];
-  return `<span class="gm"><span class="gr"><span><small>${sold ? 'Last GMP' : 'GMP'}${about ? ` · ${about}` : ''}</small><b class="${i.gmp == null ? '' : tone(i.gmp)}">${first}${share}</b></span><span><small>${second[0]}</small><span class="r">${second[1]}</span></span></span>${i.price ? meter(i, n != null && !span ? n : null, g) : ''}</span>`;
+  return `<span class="gm"><span class="gr"><span><small>${sold ? 'Last GMP' : 'GMP'}${about ? ` · ${about}` : ''}</small><b class="${i.gmp == null ? (span ? 'two' : '') : tone(i.gmp)}">${share ? `${share} <i>${rupees}</i>` : rupees}</b></span><span><small>${second[0]}</small><span class="r">${second[1]}</span></span></span>${i.price ? meter(i, n != null && !span ? n : null, g) : ''}</span>`;
 }
 const starButton = (i) => `<button class="fav" data-w="${esc(i.key)}" aria-label="${esc(i.name)} in watchlist" aria-pressed="${watch.includes(i.key)}">${STAR}</button>`;
 function rowHtml(i) {
