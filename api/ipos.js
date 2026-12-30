@@ -4,6 +4,7 @@ import { publish, published } from '../lib/store.js';
 
 // Several open phones and tabs share one read of the source sites, also when different servers answer them.
 const SHARE = 20_000;
+const NAME = 'ipos:2'; // raise the number when the answer gets new fields, so that servers with older code do not mix in
 const checking = (d) => d.ipos.some((i) => Object.values(i.why || {}).includes('checking'));
 let last = { at: -Infinity, job: null }, good = null; // good: the newest answer
 
@@ -12,7 +13,7 @@ const age = (d) => Date.now() - Date.parse(d.asOf);
 async function load() {
   const data = await loadIpos();
   // The answer goes out now; Vercel keeps the server running until the remaining checks are done and stored.
-  waitUntil(Promise.all([publish('ipos', data), finishChecks()]).catch(() => {}));
+  waitUntil(Promise.all([publish(NAME, data), finishChecks()]).catch(() => {}));
   return data;
 }
 /** One read at a time, at most one every 20 s. A failure is not shared onwards. */
@@ -25,7 +26,7 @@ function shared() {
 }
 /** An answer from the last minute goes out at once, and a newer one is read meanwhile for the next request. */
 async function answer() {
-  if (!good || age(good) > 45_000) { const other = await published('ipos', 90); if (other && (!good || age(other) < age(good))) good = other; }
+  if (!good || age(good) > 45_000) { const other = await published(NAME, 90); if (other && (!good || age(other) < age(good))) good = other; }
   if (!good || age(good) > 90_000 || (checking(good) && age(good) > 10_000)) return shared();
   if (age(good) > SHARE) waitUntil(shared().catch(() => {}));
   return good;

@@ -19,7 +19,7 @@ Everything updates by itself; nothing is entered by hand. A figure is shown only
 | Dates, offer price | ipoview.in, ipoji.com | NSE's issue list agrees; NSE's dates win. BSE-only issues: the two sites agree |
 | Listing price | ipoji.com | NSE's daily price file agrees. On the day itself, and for BSE SME: ipowatch.in or ipoplatform.com agrees |
 | Subscription | ipoji.com | the table adds up, and the shares bid for match NSE or ipoview.in |
-| GMP | ipoview.in and ipowiz.in | both quote one, within ₹2 or 3% of the offer price, not older than 3 hours |
+| GMP | ipoview.in and ipowiz.in | always, if a site prints one. Confirmed when both quote one within ₹2 or 3% of the offer price, not older than 3 hours. Otherwise the card says "none quoted", "1 source only" or "sources differ" |
 | Company figures | chittorgarh.com and ipoji.com | a figure on both sites is the same on both |
 
 - The rules are in `lib/verify.js`. GMP has no official source, so agreement of two independent sites is the best check there is.

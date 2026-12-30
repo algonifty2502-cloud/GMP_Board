@@ -25,6 +25,11 @@ test('GMP in the app: agreeing, contradicting and never quoted', async () => {
   assert.deepEqual([by('Shriram').gmp, by('Shriram').why.gmp], [null, 'No GMP has been quoted.']);
   assert.deepEqual([by('Anjali').gmp, by('Anjali').why.gmp], [null, 'Only one source quotes a GMP.'], 'after listing too');
 });
+test('GMP: what the sites print goes along, marked, when it is not confirmed', async () => {
+  const by = await load();
+  assert.deepEqual([by('Transline').gmpSeen, by('Shriram').gmpSeen, by('Conceptia').gmpSeen], [[5, 60], [0, 0], null]);
+  assert.equal(by('Anjali').gmpSeen.filter(Boolean).length, 1);
+});
 test('subscription: the table has to add up', () => {
   assert.equal(arithmetic(table(), 142), null);
   const change = (key, field, v) => table().map((r) => (r.key === key ? { ...r, [field]: v } : r));

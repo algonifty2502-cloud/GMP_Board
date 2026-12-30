@@ -70,7 +70,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:20px 4px 10px;di
 .of{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--mute)}.of b{font-size:17px;font-weight:650;color:var(--text)}
 .gm{display:block;padding:12px 14px 9px;border-radius:16px;background:var(--fill)}
 .gr{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.gr>span:last-child{text-align:right}
-.gr small{display:block;font-size:13px;color:var(--mute)}.gr b{font-size:25px;font-weight:700;letter-spacing:-.025em;line-height:1.2}.gr b i{font-style:normal;font-size:16px;letter-spacing:0;font-weight:600}.gr .r{font-size:17px;font-weight:650}
+.gr small{display:block;font-size:13px;color:var(--mute)}.gr b{font-size:25px;font-weight:700;letter-spacing:-.025em;line-height:1.2}.gr b i{font-style:normal;font-size:16px;letter-spacing:0;font-weight:600}.gr .r{font-size:17px;font-weight:650;line-height:30px;white-space:nowrap}.gr .r i{font-style:normal;font-size:14px;font-weight:600}.gr>span:first-child{text-align:left;min-width:0}
 .mt{position:relative;display:block;height:8px;margin:12px 0 5px;border-radius:4px;background:var(--line)}
 .mt::before{content:"";position:absolute;left:calc(50% - 1px);top:-3px;width:2px;height:14px;border-radius:1px;background:var(--mute)}
 .mt i{position:absolute;top:0;height:8px;border-radius:4px;background:var(--up);transition:width .6s var(--ease)}.mt i.d{background:var(--down)}
@@ -278,7 +278,7 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 </div></header>
 <nav class="glass" role="tablist" aria-label="IPO stage" id="tabs"></nav>
 <main class="wrap"><section id="sky" hidden aria-label="Chart: one bar for each IPO"><canvas aria-hidden="true"></canvas><div class="cap"></div><div class="names"></div></section><div id="out"><div class="wait"><span class="coin" aria-hidden="true"><i>₹</i><i></i><i></i><i></i><i></i><i></i><i>₹</i></span><span class="say">Getting live IPO data…</span></div><div class="sk s"></div><div class="sk"></div></div></main>
-<footer class="glass"><p>All info for education purpose only. GMP is an unofficial grey-market quote. It can differ between sites and does not guarantee the listing price. GMP from <span id="src">ipoview.in</span> and ipowiz.in, shown only when both agree. Allotment, listing and subscription data from <a href="https://www.ipoji.com/">IPO Ji</a>, checked against NSE or a second site. What cannot be confirmed is not shown. Updates by itself every minute.<span id="credit"></span></p></footer>
+<footer class="glass"><p>All info for education purpose only. GMP is an unofficial grey-market quote. It can differ between sites and does not guarantee the listing price. GMP from <span id="src">ipoview.in</span> and ipowiz.in; where the two do not agree, the card says so. Allotment, listing and subscription data from <a href="https://www.ipoji.com/">IPO Ji</a>, checked against NSE or a second site. Other figures that cannot be confirmed are not shown. Updates by itself every minute.<span id="credit"></span></p></footer>
 <dialog id="info" class="page info" aria-label="More information"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>More information</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="infoBody"></div></dialog>
 <dialog id="subs" class="page subs" aria-label="Subscription details"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Subscription</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="subsBody"></div></dialog>
 <script src="/motion.js" defer></script>
@@ -320,7 +320,7 @@ const whyText = (i, k) => { const w = dig(i, 'why', k); return w && w !== 'check
 function current(i) {
   if (Date.now() - got < FRESH) return i;
   const live = !i.close || Date.now() < at(i.close, '17:00') + 864e5, old = 'The last update is too old.', why = Object.assign({}, i.why);
-  if (!i.listed) { i.gmp = null; i.gmpAt = null; why.gmp = old; } if (live && i.subs) { i.subs = null; why.subs = old; }
+  if (!i.listed) { i.gmp = null; i.gmpAt = null; i.gmpSeen = null; why.gmp = old; } if (live && i.subs) { i.subs = null; why.subs = old; }
   i.why = why; return i;
 }
 
@@ -368,18 +368,32 @@ const tone = (n) => (n > 0 ? 'u' : n < 0 ? 'd' : '');
  * Before listing the bar is the GMP. After listing the bar is the real result and the ring is what the GMP had said.
  */
 function meter(i, p, g) {
+  p = p == null || !i.price ? null : p / i.price * 100; // p comes in rupees
   const v = or(g, p), half = (n) => (Math.min(Math.abs(n), 60) / 60) * 50, w = half(v);
   const ring = g != null && p != null ? `<em style="left:${50 + Math.sign(p) * half(p) * .97}%"></em>` : '';
   return `<span aria-hidden="true"><span class="mt"><i class="${tone(v)}" style="${v < 0 ? 'right' : 'left'}:50%;width:${w}%"></i>${ring}</span><span class="sc"><span>−60%</span><span>Offer ${rs(i.price)}</span><span>+60%</span></span></span>`;
 }
+/** What to write when no GMP is confirmed: what the sites print, and how sure that is. Null while it is unknown or too old. */
+function loose(i) {
+  if (i.gmp != null || (!i.gmpSeen && whyOf(i))) return null;
+  const all = (i.gmpSeen || []).filter((n) => n != null), v = all.filter(Boolean).sort((a, b) => a - b);
+  if (!all.length) return { text: 'Not quoted yet', note: '' };
+  if (!v.length) return { text: '₹0', note: 'none quoted', n: 0 };
+  if (v.length === 1 || v[0] === v[1]) return { text: signed(v[0]), note: v.length === 1 ? '1 source only' : 'not confirmed', n: v[0] };
+  return { text: v[0] > 0 ? `+₹${inr.format(v[0])}–${inr.format(v[1])}` : `${signed(v[0])} to ${signed(v[1])}`, note: 'sources differ', n: v[0], hi: v[1] };
+}
+const whyOf = (i) => dig(i, 'why', 'gmp');
+const gmpText = (i) => { const l = loose(i); return i.gmp != null ? signed(i.gmp) : l ? (l.text === 'Not quoted yet' ? l.text : `${l.text} (${l.note})`) : whyOf(i) === 'checking' ? 'Checking…' : 'Data not available'; };
 const clockOf = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+/** The same box on every card: the GMP first (₹ and %), the price second, the scale below. */
 function gmpLine(i) {
-  const p = pct(i), ch = change(i), g = gain(i), sold = i.stage === 'Listed' || i.stage === 'Listed today', reason = (k) => (whyText(i, k) ? `<span class="rsn">${esc(whyText(i, k))}</span>` : '');
-  const last = `<span><small>Last GMP</small><span class="r">${i.gmp == null ? na(dig(i, 'why', 'gmp')) : signed(i.gmp)}</span></span>`;
-  if (g != null) return `<span class="gm"><span class="gr"><span><small>Listed at</small><b class="${tone(g)}">${rs(i.listingPrice)} <i>${pctS(g)}</i></b></span>${last}</span>${meter(i, p, g)}</span>`;
-  if (sold) return `<span class="gm"><span class="gr"><span><small>Listed at</small><span class="r">${na(dig(i, 'why', 'listingPrice'))}</span></span>${last}</span>${reason('listingPrice')}</span>`;
-  if (i.gmp == null) return `<span class="gm"><span class="gr"><span><small>GMP</small><span class="r">${na(dig(i, 'why', 'gmp'))}</span></span></span>${reason('gmp')}</span>`;
-  return `<span class="gm"><span class="gr"><span><small>GMP${i.gmpAt ? ` · ${clockOf(i.gmpAt)}` : ''}${ch ? ` ${ch > 0 ? '▲' : '▼'} ${rs(Math.abs(ch))}` : ''}</small><b class="${tone(i.gmp)}">${signed(i.gmp)}${p == null ? '' : ` <i>${pctS(p)}</i>`}</b></span>${p == null ? '' : `<span><small>Est. listing</small><span class="r">${rs(i.price + i.gmp)}</span></span>`}</span>${p == null ? '' : meter(i, p, null)}</span>`;
+  const g = gain(i), ch = change(i), l = loose(i), sold = i.stage === 'Listed' || i.stage === 'Listed today', n = i.gmp != null ? i.gmp : dig(l, 'n'), span = l && l.hi != null;
+  const about = i.gmp == null ? (l ? l.note : '') : i.gmpAt ? clockOf(i.gmpAt) + (ch ? ` ${ch > 0 ? '▲' : '▼'} ${rs(Math.abs(ch))}` : '') : '';
+  const first = i.gmp != null ? signed(i.gmp) : l ? l.text : na(whyOf(i)), share = n != null && i.price && !span ? ` <i>${pctS(n / i.price * 100)}</i>` : '';
+  const second = g != null ? ['Listed at', `${rs(i.listingPrice)} <i class="${tone(g)}">${pctS(g)}</i>`]
+    : sold ? ['Listed at', na(dig(i, 'why', 'listingPrice'))]
+    : i.price && n != null ? ['Est. listing', rs(i.price + n) + (span ? `–${inr.format(i.price + l.hi)}` : '')] : ['Offer price', i.price ? rs(i.price) : 'Not announced'];
+  return `<span class="gm"><span class="gr"><span><small>${sold ? 'Last GMP' : 'GMP'}${about ? ` · ${about}` : ''}</small><b class="${i.gmp == null ? '' : tone(i.gmp)}">${first}${share}</b></span><span><small>${second[0]}</small><span class="r">${second[1]}</span></span></span>${i.price ? meter(i, n != null && !span ? n : null, g) : ''}</span>`;
 }
 const starButton = (i) => `<button class="fav" data-w="${esc(i.key)}" aria-label="${esc(i.name)} in watchlist" aria-pressed="${watch.includes(i.key)}">${STAR}</button>`;
 function rowHtml(i) {
@@ -388,7 +402,7 @@ function rowHtml(i) {
   const status = { Open: 'LIVE', Upcoming: 'UPCOMING', Closed: 'CLOSED', 'Allotment due': 'ALLOTMENT DUE', 'Allotment out': 'ALLOTTED', 'Listed today': 'LISTED TODAY', Listed: 'LISTED' }[s];
   const logo = `<span class="lg" aria-hidden="true">${esc(i.name[0])}${i.logo ? `<img src="${esc(i.logo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ''}</span>`;
   // Nothing but the name is known yet: one short row instead of a card full of "Not announced".
-  if (s === 'Upcoming' && !i.open && !i.price && i.gmp == null) return `<article class="ipo mini"><button class="tap" data-k="${esc(i.key)}"><span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta">Dates awaited</span></span></span></button><div class="bt">${infoButton(i).replace('>More Info<', '>Info<')}</div>${starButton(i)}</article>`;
+  if (s === 'Upcoming' && !i.open && !i.price && i.gmp == null) return `<article class="ipo mini"><button class="tap" data-k="${esc(i.key)}"><span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta">Dates awaited · ${loose(i) && loose(i).n ? 'GMP ' + loose(i).text : 'No GMP yet'}</span></span></span></button><div class="bt">${infoButton(i).replace('>More Info<', '>Info<')}</div>${starButton(i)}</article>`;
   const dates = [['Allotment', i.allotment], ['Refund', refund], ['Listing', i.listing]];
   return `<article class="ipo"><button class="tap" data-k="${esc(i.key)}">
   <span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta"><span class="pill ${s === 'Open' ? 'live' : ''}">${status}</span>${i.sme ? '<span class="pill">SME</span>' : ''}${s === 'Open' ? `${left(at(i.close, '17:00') - Date.now())} left` : ''}</span></span></span>
@@ -399,22 +413,27 @@ function rowHtml(i) {
   ${starButton(i)}
   <div class="bt">${infoButton(i)}${subsButton(i, filter.sort === 'subs')}${DONE.includes(s) && i.allotmentUrl ? `<a href="${esc(i.allotmentUrl)}" target="_blank" rel="noopener noreferrer">Allotment</a>` : ''}</div></article>`;
 }
-/** The day in four tiles, from the same rows as the list. Each one opens what it talks about. */
+/** The day in four tiles, always all four, from the same rows as the list. Each one opens what it talks about. */
 function tilesHtml(all) {
-  const at0 = (s) => all.filter((i) => i.stage === s), open = at0('Open'), now = at0('Listed today'), out = [];
+  const at0 = (s) => all.filter((i) => i.stage === s), open = at0('Open'), now = at0('Listed today'), out = [], ipos = (n) => `${n} IPO${n === 1 ? '' : 's'}`;
   const tile = (go, label, big, small, cls = '') => out.push(`<button class="tile" ${go}><span>${label}</span><b class="${cls}">${big}</b><small>${small}</small></button>`);
-  const best = open.filter((i) => pct(i) != null).sort((a, b) => pct(b) - pct(a))[0];
+  const running = all.filter((i) => ['Open', 'Closed', 'Allotment due', 'Allotment out', 'Upcoming'].includes(i.stage)); // everything not listed yet
+  const best = (open.some((i) => pct(i) > 0) ? open : running).filter((i) => pct(i) != null).sort((a, b) => pct(b) - pct(a))[0];
   if (best) tile(`data-k="${esc(best.key)}"`, 'Highest GMP', pctS(pct(best)), esc(best.name), tone(best.gmp));
-  if (open.length) tile('data-go="open"', 'Open now', `${open.length} IPO${open.length > 1 ? 's' : ''}`, `Next closes in ${left(at(open.map((i) => i.close).sort()[0], '17:00') - Date.now())}`);
-  if (now.length) { const up = now.filter((i) => gain(i) > 0).length; tile('data-go="listed"', 'Listed today', `${now.length} IPO${now.length > 1 ? 's' : ''}`, now.some((i) => gain(i) != null) ? `${up} above offer price` : 'Price awaited'); }
+  else tile('data-go="open"', 'Highest GMP', '–', 'No GMP quoted now');
+  if (open.length) tile('data-go="open"', 'Open now', ipos(open.length), `Next closes in ${left(at(open.map((i) => i.close).sort()[0], '17:00') - Date.now())}`);
+  else { const soon = at0('Upcoming').map((i) => i.open).filter(Boolean).sort()[0]; tile(`data-go="${soon ? 'upcoming' : 'open'}"`, 'Open now', ipos(0), soon ? `Next opens ${day(soon)}` : 'Next date awaited'); }
+  if (now.length) { const up = now.filter((i) => gain(i) > 0).length; tile('data-go="listed"', 'Listed today', ipos(now.length), now.some((i) => gain(i) != null) ? `${up} above offer price` : 'Price awaited'); }
+  else { const d = at0('Listed').map((i) => i.listing).filter(Boolean).sort().pop(); tile('data-go="listed"', 'Listed today', ipos(0), d ? `Last listing ${day(d)}` : 'None yet'); }
   const next = all.filter((i) => i.allotment && !i.allotted && i.allotment >= today()).map((i) => i.allotment).sort()[0];
-  if (next) { const n = all.filter((i) => i.allotment === next && !i.allotted); tile('data-go="open"', 'Next allotment', day(next), `${n.length} IPO${n.length > 1 ? 's' : ''}`); }
-  return out.length ? `<div class="tiles">${out.join('')}</div>` : '';
+  if (next) { const n = all.filter((i) => i.allotment === next && !i.allotted); tile('data-go="open"', 'Next allotment', day(next), ipos(n.length)); }
+  else tile('data-go="open"', 'Next allotment', '–', 'None due now');
+  return `<div class="tiles">${out.join('')}</div>`;
 }
 let greeted = false;
 /** The bars of the 3D scene: the GMP before listing, the real result after it. */
 function scene(all) {
-  const value = (i) => or(gain(i), pct(i)), most = innerWidth < 480 ? 7 : 12;
+  const value = (i) => or(gain(i), or(pct(i), i.price && !i.listed && dig(loose(i), 'n') === 0 ? 0 : null)), most = innerWidth < 480 ? 7 : 12;
   const pick = { open: (i) => ['Open', 'Closed'].includes(i.stage), listed: (i) => gain(i) != null, watch: (i) => watch.includes(i.key) }[tab];
   const list = pick ? all.filter((i) => pick(i) && value(i) != null).sort((a, b) => String(b.listing || '').localeCompare(String(a.listing || ''))).slice(0, most).sort((a, b) => value(a) - value(b)) : [];
   fx('sky', { open: 'GMP right now', listed: 'Listing result, latest ' + list.length, watch: 'My watchlist' }[tab], list.map((i) => ({ key: i.key, name: i.name, value: value(i), logo: i.logo })), dark());
@@ -427,7 +446,7 @@ function render(quick) {
   put($('tabs'), TABS.map(([k, t, icon]) => `<button role="tab" data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${t.replace('/', '/<wbr>')}${k === 'listed' && fresh ? `<span class="cnt">${fresh}</span>` : ''}</button>`).join(''));
   for (const b of $('tabs').querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.t === tab);
   const q = $('q').value.trim().toLowerCase(), b = filter.board, s = filter.sort;
-  const val = { gmp: (i) => or(pct(i), -1e9), subs: (i) => or(dig(i, 'subs', 'total'), -1) }[s];
+  const val = { gmp: (i) => { const n = dig(loose(i), 'n'); return or(pct(i), n != null && i.price ? n / i.price * 100 : -1e9); }, subs: (i) => or(dig(i, 'subs', 'total'), -1) }[s];
   const all = merged().filter((i) => i.name.toLowerCase().includes(q) && (!b || (b === 'sme') === !!i.sme));
   const groups = { upcoming: ['Upcoming'], open: ['Open', 'Closed'], listed: ['Listed today', 'Allotment out', 'Allotment due', 'Listed'], watch: ['Open', 'Upcoming', 'Closed', 'Allotment due', 'Allotment out', 'Listed today', 'Listed'] }[tab];
   const parts = groups.map((g) => {
@@ -471,7 +490,7 @@ function sheet() {
   $('sheetBody').innerHTML = `<div class="hd"><h3>${esc(i.name)}</h3>
   <button class="ic star" data-a="star" aria-label="Watchlist" aria-pressed="${on}">${STAR}</button>
   <button class="ic" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <dl>${g == null ? (i.stage.startsWith('Listed') ? r('Listing price', na(dig(i, 'why', 'listingPrice'))) : '') : r('Listing price', `${rs(i.listingPrice)} (${pctS(g)})${i.listingExchange ? ` · ${i.listingExchange}` : ''}`)}${r(g == null ? 'GMP' : 'Last GMP', i.gmp == null ? na(dig(i, 'why', 'gmp')) : signed(i.gmp) + (p == null ? '' : ` (${pctS(p)})`))}${r('Est. listing', p == null || g != null ? null : rs(i.price + i.gmp))}
+  <dl>${g == null ? (i.stage.startsWith('Listed') ? r('Listing price', na(dig(i, 'why', 'listingPrice')) + (whyText(i, 'listingPrice') ? `<small class="rsn">${esc(whyText(i, 'listingPrice'))}</small>` : '')) : '') : r('Listing price', `${rs(i.listingPrice)} (${pctS(g)})${i.listingExchange ? ` · ${i.listingExchange}` : ''}`)}${r(g == null ? 'GMP' : 'Last GMP', gmpText(i) + (p == null ? '' : ` (${pctS(p)})`))}${r('Est. listing', p == null || g != null ? null : rs(i.price + i.gmp))}
   ${sz ? `<dt style="align-content:center">Lots (${i.lot.toLocaleString('en-IN')} shares each)</dt><dd class="lots"><button data-a="less" aria-label="One lot less">−</button><span>${lots}</span><button data-a="more" aria-label="One lot more">+</button></dd>${r('Amount', rs(sz * i.price))}${g == null ? r('Est. gain if allotted', i.gmp == null ? null : signed(sz * i.gmp)) : r('Gain at listing price', signed(sz * (i.listingPrice - i.price)))}` : ''}</dl>
   ${actions(i)}
   ${i.stage === 'Upcoming' && i.issueSize ? `<h4>Issue</h4><dl>${r('Issue size', esc(i.issueSize))}</dl>` : ''}
@@ -641,7 +660,7 @@ function infoHtml() {
   const i = merged().find((x) => x.key === infoKey), d = infoData[infoKey]; if (!i) return;
   const opened = new Set([...$('infoBody').querySelectorAll('details[open] summary')].map((e) => e.textContent)); // keep what the reader opened
   const band = i.price ? (i.priceMin && i.priceMin !== i.price ? `₹${i.priceMin}–${i.price}` : rs(i.price)) : null;
-  const facts = [['Type', i.sme ? 'SME' : 'Mainboard'], ['Status', i.stage], ['Open', i.open && day(i.open)], ['Close', i.close && day(i.close)], ['Price band', band], ['Lot size', i.lot && `${i.lot.toLocaleString('en-IN')} shares`], ['Allotment', i.allotment && day(i.allotment)], ['Listing', i.listing && day(i.listing)], ['GMP', i.gmp == null ? 'Data not available' : signed(i.gmp)], ['Issue size', !i.open && i.issueSize]].filter(([, v]) => v);
+  const facts = [['Type', i.sme ? 'SME' : 'Mainboard'], ['Status', i.stage], ['Open', i.open && day(i.open)], ['Close', i.close && day(i.close)], ['Price band', band], ['Lot size', i.lot && `${i.lot.toLocaleString('en-IN')} shares`], ['Allotment', i.allotment && day(i.allotment)], ['Listing', i.listing && day(i.listing)], ['GMP', gmpText(i)], ['Issue size', !i.open && i.issueSize]].filter(([, v]) => v);
   const sec = d ? infoSections(i, d) : [];
   $('infoBody').innerHTML = `<section class="hero"><div class="cap">IPO at a glance</div><h3>${esc(i.name)}</h3></section>
   <dl class="glance">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
