@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /api/auth
+Disallow: /api/me
+Disallow: /api/allotment
+Disallow: /api/contact
+
+Sitemap: https://gmpboard.vercel.app/sitemap.xml

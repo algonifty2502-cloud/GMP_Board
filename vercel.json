@@ -11,25 +11,20 @@
   },
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/(privacy|about|contact)", "destination": "/$1.html" },
     { "source": "/guide", "destination": "/guide/index.html" },
     { "source": "/guide/:slug([a-z0-9-]+)", "destination": "/guide/:slug.html" },
-    {
-      "source": "/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account)",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/(ipo|more-info|subscription|allotment)/:name",
-      "destination": "/index.html"
-    }
+    { "source": "/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account)", "destination": "/index.html" },
+    { "source": "/(ipo|more-info|subscription|allotment)/:name", "destination": "/index.html" }
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/api/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
+          "value": "noindex"
         }
       ]
     }

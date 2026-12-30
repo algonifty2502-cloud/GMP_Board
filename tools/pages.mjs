@@ -37,9 +37,11 @@ export function pages() {
   for (const p of site.pages) all[`${p.slug}.html`] = page({ ...p, path: `/${p.slug}`, body: `<h1>${esc(p.title)}</h1><p class="lead">${esc(p.lead)}</p>\n${html(p.text)}${p.extra || ''}`, script: p.script });
   return all;
 }
+export const list = (all) => `// Written by tools/pages.mjs\nexport const PAGES = ${JSON.stringify(Object.keys(all).map((f) => `/${f.replace(/(\/index)?\.html$/, '')}`), null, 2)};\n`;
 if (process.argv[1]?.endsWith('pages.mjs')) {
   const all = pages(); await mkdir(new URL('guide/', out), { recursive: true });
   for (const f of await readdir(new URL('guide/', out))) if (!all[`guide/${f}`]) await rm(new URL(`guide/${f}`, out)); // a guide that no longer exists
   for (const [f, t] of Object.entries(all)) await writeFile(new URL(f, out), t);
+  await writeFile(new URL('../lib/pages.js', import.meta.url), list(all)); // for the sitemap
   console.log(`${Object.keys(all).length} pages, ${(await readFile(new URL('page.css', out))).length} bytes of style`);
 }
