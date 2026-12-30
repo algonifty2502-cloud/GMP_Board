@@ -50,7 +50,7 @@ Every page has its own link, which can be shared, reloaded and used with Back an
 ## Login
 - Google only and optional. The client ID is in `lib/account.js` (it is public); `GOOGLE_CLIENT_ID` overrides it, and a local run shows the login only when that is set. In Google Cloud: Google Auth Platform → Clients → Web application, authorised redirect URI `https://gmpboard.vercel.app/api/auth` (for a local run also `http://localhost:3000/api/auth`), audience External and published. Only the client ID is needed, no secret.
 - `lib/account.js` checks Google's signed token and sets a cookie for 400 days that every visit renews. Tables: `gmp_user` (name, email, photo, watchlist) and `gmp_session` (hashes only).
-- The first visit on a device asks once for name and surname (both required, also for "Skip login"). They stay in the browser; with a login they are also in `gmp_user` (`first`, `last`). Guides, About, Contact and Privacy do not ask.
+- The first visit on a device shows a welcome screen once: login, and name and surname, all optional. A name stays in the browser; with a login they are also in `gmp_user` (`first`, `last`). Guides, About, Contact and Privacy do not show it.
 - An account keeps the watchlist the same on all devices. PANs are never part of it.
 
 ## Guides and plain pages

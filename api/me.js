@@ -12,9 +12,9 @@ export default async function handler(req, res) {
     if (tooMany(req)) return res.status(429).json({ error: 'Please wait a few minutes.' });
     let b; try { b = await bodyOf(req, 40_000); } catch { b = null; }
     const me = await current(req), watch = b?.action === 'watch' ? cleanWatch(b.watch) : null;
-    const first = cleanName(b?.first), last = cleanName(b?.last);
-    if (!b || !['watch', 'name', 'logout', 'delete'].includes(b.action) || (b.action === 'watch' && !watch) || (b.action === 'name' && !(first && last))) return res.status(400).json({ error: 'Unreadable request' });
-    if (b.action === 'name') { if (!me) return res.status(401).json({ error: 'Please log in again.' }); await saveName(me, first, last); return res.status(200).json({ first, last }); }
+    const part = (s) => (s === '' || s == null ? '' : cleanName(s)), first = part(b?.first), last = part(b?.last); // empty is allowed, nonsense (null) is not
+    if (!b || !['watch', 'name', 'logout', 'delete'].includes(b.action) || (b.action === 'watch' && !watch) || (b.action === 'name' && (first === null || last === null))) return res.status(400).json({ error: 'Unreadable request' });
+    if (b.action === 'name') { if (!me) return res.status(401).json({ error: 'Please log in again.' }); await saveName(me, first || null, last || null); return res.status(200).json({ first, last }); }
     if (b.action === 'watch') { if (!me) return res.status(401).json({ error: 'Please log in again.' }); await saveWatch(me, watch); return res.status(200).json({ watch }); }
     if (me) await (b.action === 'delete' ? forget(me) : leave(me));
     res.setHeader('Set-Cookie', clearMe); res.status(200).json({ user: null });

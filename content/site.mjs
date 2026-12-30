@@ -40,7 +40,7 @@ Please do not send PANs, passwords, bank details or application numbers. We cann
     { slug: 'privacy', title: 'Privacy', lead: 'What is stored, where, and how you get rid of it.', text: `
 GMP Board shows public information about IPOs in India. It works without an account and has no advertising or tracking.
 ## Your name
-- The first time you open the app, it asks for your name and surname. They are stored on your device. Without a login they are not sent to us.
+- The first time you open the app, you can enter your name and surname, or skip this. They are stored on your device. Without a login they are not sent to us.
 ## If you log in with Google
 - We receive your name, email address and photo from Google. We never see your password.
 - We store them with the name you entered and your watchlist, to show the same list on all your devices. We use them for nothing else and pass them to nobody.
