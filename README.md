@@ -49,5 +49,5 @@ Every page has its own link, which can be shared, reloaded and used with Back an
 - The GMP change marker (▲▼) and history are recorded on your phone, only from the times you open the app.
 - Closing time is assumed to be 5 pm IST.
 - Allotment by PAN is asked at the registrar's own public page (`lib/check.js`): MUFG Intime, Bigshare, KFin and Skyline. These are not official interfaces and can change at any time. Purva, Cameo and Integrated ask for a CAPTCHA and others are not built in: there the app copies the PAN and opens the official page.
-- PANs and results are stored only in the browser (`localStorage`). `/api/allotment` passes a PAN on in the request body; it does not store or log it and does not return the holder's name.
+- PANs and results are stored only in the browser (`localStorage`). `/api/allotment` passes a PAN on in the request body; it does not store or log it. The registrar's answer contains the holder's name; the app puts it on a PAN that was saved without one. If no answer has named it yet, the app asks for up to six recent IPOs, most subscribed first.
 - Anyone with the URL can open the site. It asks search engines not to index it. Keep the link to yourself.

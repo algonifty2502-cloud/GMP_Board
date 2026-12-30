@@ -267,7 +267,7 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 .panpage .top{padding-bottom:12px}.allot .bt{padding:6px 0 0}.allot .hero .note{margin:8px 0 0}@media(max-width:759px){.panpage #out{padding-bottom:90px}}
 #fab{position:fixed;z-index:4;right:20px;bottom:100px;bottom:calc(100px + env(safe-area-inset-bottom));width:60px;height:60px;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(var(--btn1),var(--btn2));box-shadow:0 1px 0 #ffffff66 inset,0 5px 0 var(--btn3),0 14px 22px -6px #0a5be080;transition:transform .12s,box-shadow .12s;animation:fab .45s var(--ease)}#fab[hidden]{display:none}#fab svg{width:28px;height:28px;stroke-width:2.4}#fab:active{transform:translateY(4px);box-shadow:0 1px 0 #ffffff40 inset,0 1px 0 var(--btn3)}@keyframes fab{from{transform:scale(0) rotate(-90deg)}}
 @media(min-width:760px){#fab{right:32px;bottom:84px}}@media(prefers-reduced-motion:reduce){#fab{animation:none}}
-.pancard{display:flex;align-items:center;gap:4px;min-height:96px;padding:16px 10px 16px 18px;border-radius:22px;background:linear-gradient(135deg,var(--tint-bg),transparent 70%),var(--card);box-shadow:var(--deep)}.who{flex:1;min-width:0;display:block}.who b,.who small{display:block;overflow:hidden;text-overflow:ellipsis}.who small{color:var(--mute);font-size:13px}.pancard .who b{font-size:21px;font-weight:700;letter-spacing:.06em;margin-top:3px;font-variant-numeric:tabular-nums}
+.pancard{display:flex;align-items:center;gap:4px;min-height:96px;padding:16px 10px 16px 18px;border-radius:22px;background:linear-gradient(135deg,var(--tint-bg),transparent 70%),var(--card);box-shadow:var(--deep)}.who{flex:1;min-width:0;display:block}.who b,.who small{display:block;overflow:hidden;text-overflow:ellipsis}.who small{color:var(--mute);font-size:13px}.pancard .who b{font-size:18px;font-weight:700;letter-spacing:-.01em}.pancard .who small{font-size:15px;margin-top:4px}.who .no{letter-spacing:.06em;font-variant-numeric:tabular-nums}.pancard .who small:not(.no),.arow .who small:not(.no){font-size:13px}.pancard .ic{width:40px}#cardForm input:disabled{opacity:.6}.sum p{margin-top:6px;font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
 .sure{display:flex;gap:8px;padding-right:8px}.sure .btn{padding:0 13px}.btn.red{background:var(--down-bg);color:var(--down)}
 .arow{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:68px}.arow+.arow{border-top:1px solid var(--line)}.arow .who b{font-size:16px;font-weight:600}.arow .btn{flex:none;padding:0 14px}.ans{flex:none;max-width:58%;text-align:right;color:var(--mute)}.ans b{display:inline-block;padding:5px 11px;border-radius:10px;background:var(--fill);font-size:14px;font-weight:650}.ans small{display:block;margin-top:4px;font-size:12.5px}.ans.u b{background:var(--up-bg);color:var(--up)}.ans.d b{background:var(--down-bg);color:var(--down)}
 .sum{text-align:center}.sum b{font-size:22px;letter-spacing:-.02em}.sum.yes{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--card);color:var(--up)}@media(prefers-reduced-motion:no-preference){.sum{animation:pop .45s var(--ease)}@keyframes pop{from{opacity:0;transform:scale(.86)}}}
@@ -298,8 +298,8 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 <script src="/motion.js" defer></script>
 <dialog id="card" aria-labelledby="cardTitle"><form class="sh" id="cardForm" novalidate><div class="hd"><h3 id="cardTitle">Add a PAN</h3><button type="button" class="ic" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <label>PAN<input id="panNo" maxlength="10" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCPE1234F" aria-describedby="panErr"></label><p id="panErr" role="alert"></p>
-<label>Name <small>(your own note, for example Papa)</small><input id="panName" maxlength="30" autocomplete="off" placeholder="Optional"></label>
-<button class="btn">Save</button><p class="note">Saved only on this device. It goes to an IPO's registrar when you open the Allotment page of that IPO, and nowhere else.</p></form></dialog>
+<label>Name <small>(for example Papa; if left empty the app looks for it)</small><input id="panName" maxlength="30" autocomplete="off" placeholder="Optional"></label>
+<button class="btn">Save</button><p class="note">Saved only on this device. It goes only to IPO registrars: when you open an Allotment page, and to find the name if you leave it empty.</p></form></dialog>
 <dialog id="notice" aria-labelledby="noticeTitle" aria-describedby="noticeText"><div class="nt"><span class="tri" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>!</b></span><h3 id="noticeTitle">Please note</h3><p id="noticeText"></p><button class="btn" data-a="close" autofocus>Close</button></div></dialog>
 <div id="toast" role="status"></div>
 <dialog id="sheet" aria-label="IPO details"><div class="sh" id="sheetBody"></div></dialog>
@@ -501,7 +501,7 @@ function render(quick) {
     };
     setTimeout(job, 600);
   }
-  scene(q ? [] : all); fx('toggles');
+  scene(q ? [] : all); fx('toggles'); if (tab === 'pan') findNames();
   if (!greeted && data && window.motion) { greeted = true; fx('first'); }
   $('credit').innerHTML = cal.enabled ? ' Calendar data by <a href="https://www.ipoguru.in/">IPO Guru</a>.' : '';
 }
@@ -638,31 +638,72 @@ function openSubs(key, quiet) { subsKey = key; $('subsBody').arrived = null; sub
 /* ---------- PAN cards and allotment: both stay on this device ---------- */
 let pans = store.get('pans', []), found = store.get('panResults', {}), dropping = null, bare = null, allotKey = null, allotRun = 0, asking = null;
 const PAN = /^[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z]$/, AUTO = /mufg|link ?intime|bigshare|kfin|skyline/i; // the registrars in lib/check.js
-const hidden = (p) => p.slice(0, 3) + '••••' + p.slice(-3);
+const hidden = (p) => p.slice(0, 3) + '••••' + p.slice(-3), nameOf = (p) => p.name || p.full || ''; // full: as the registrar has it
+const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 19.5 1-4.2L16.2 4.6a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7L8.7 18.5z"/></svg>';
+const unnamed = (p) => (seeking === p.id ? 'Looking for the name…' : 'Name not known yet');
+/** Name first, PAN below it; without a name the PAN takes the first line. */
+const whoHtml = (p, pan) => `<span class="who"><b${nameOf(p) ? '' : ' class="no"'}>${nameOf(p) ? esc(nameOf(p)) : pan}</b><small${nameOf(p) ? ' class="no"' : ''}>${nameOf(p) ? pan : unnamed(p)}</small></span>`;
 const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>', BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5"/></svg>';
 function pansHtml() {
   if (!pans.length) return '<section><div class="pcard none2"><b>No PAN added yet</b><p>Add the PAN of each person who applies. On the Allotment page of an IPO you then see at once who got shares.</p><button class="btn" data-a="addpan">Add a PAN</button><p>Saved only on this device.</p></div></section>';
-  return `<section><h2>My PAN cards <small>${pans.length}</small></h2><div class="list">${pans.map((p) => `<article class="pancard"><span class="who"><small>${esc(p.name || 'PAN card')}</small><b>${bare === p.id ? esc(p.pan) : hidden(p.pan)}</b></span>${dropping === p.id
+  return `<section><h2>My PAN cards <small>${pans.length}</small></h2><div class="list">${pans.map((p) => `<article class="pancard">${whoHtml(p, bare === p.id ? esc(p.pan) : hidden(p.pan))}${dropping === p.id
     ? `<span class="sure"><button class="btn" data-keep="1">Keep</button><button class="btn red" data-drop="${esc(p.id)}">Remove</button></span>`
-    : `<button class="ic" data-eye="${esc(p.id)}" aria-pressed="${bare === p.id}" aria-label="Show the whole PAN of ${esc(p.name || 'this card')}">${EYE}</button><button class="ic" data-bin="${esc(p.id)}" aria-label="Remove ${esc(p.name || 'this PAN')}">${BIN}</button>`}</article>`).join('')}</div><p class="note">Saved only on this device. A PAN goes to an IPO's registrar when you open the Allotment page of that IPO.</p></section>`;
+    : `<button class="ic" data-eye="${esc(p.id)}" aria-pressed="${bare === p.id}" aria-label="Show the whole PAN of ${esc(nameOf(p) || 'this card')}">${EYE}</button><button class="ic" data-pen="${esc(p.id)}" aria-label="Change the name of ${esc(nameOf(p) || 'this card')}">${PEN}</button><button class="ic" data-bin="${esc(p.id)}" aria-label="Remove ${esc(nameOf(p) || 'this PAN')}">${BIN}</button>`}</article>`).join('')}</div><p class="note">Saved only on this device. A PAN goes to an IPO's registrar when you open the Allotment page of that IPO. For a PAN without a name, the app looks for the name at the registrars of recent IPOs. A person who has not applied for any of them cannot be found; the pencil lets you write the name yourself.</p></section>`;
 }
 function panClick(e) { // true: it was a tap on something of the PAN tab
   const has = (k) => { const b = e.target.closest(`[data-${k}]`); return b && b.dataset[k]; }; let k;
   if (e.target.closest('[data-a=addpan]')) { openCard(); return true; }
+  if ((k = has('pen'))) { openCard(pans.find((p) => p.id === k)); return true; }
   if ((k = has('eye'))) bare = bare === k ? null : k; else if ((k = has('bin'))) dropping = k; else if (has('keep')) dropping = null;
   else if ((k = has('drop'))) { pans = pans.filter((p) => p.id !== k); for (const s of Object.keys(found)) delete found[s][k]; dropping = null; store.set('pans', pans); store.set('panResults', found); toast('Removed'); } else return false;
   render(); return true;
 }
-function openCard() { $('panNo').value = $('panName').value = $('panErr').textContent = ''; show($('card')); $('panNo').focus(); }
+let editing = null;
+function openCard(p) {
+  editing = p && p.pan ? p : null; $('cardTitle').textContent = editing ? 'Change the name' : 'Add a PAN'; $('panErr').textContent = '';
+  $('panNo').value = editing ? hidden(p.pan) : ''; $('panNo').disabled = !!editing; $('panName').value = editing ? nameOf(p) : ''; show($('card')); $(editing ? 'panName' : 'panNo').focus();
+}
 $('panNo').oninput = (e) => { const b = e.target, at0 = b.selectionStart, v = b.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v !== b.value) { b.value = v; b.setSelectionRange(at0, at0); } $('panErr').textContent = ''; };
 $('cardForm').onsubmit = (e) => {
-  e.preventDefault(); const pan = $('panNo').value.trim().toUpperCase(), wrong = !PAN.test(pan) ? 'This is not a valid PAN. It looks like ABCPE1234F.' : pans.some((p) => p.pan === pan) ? 'This PAN is already in your list.' : '';
+  e.preventDefault(); const name = $('panName').value.trim();
+  if (editing) { editing.name = name === editing.full ? '' : name; store.set('pans', pans); hide($('card')); render(); if ($('allot').open) allotHtml(); return; }
+  const pan = $('panNo').value.trim().toUpperCase(), wrong = !PAN.test(pan) ? 'This is not a valid PAN. It looks like ABCPE1234F.' : pans.some((p) => p.pan === pan) ? 'This PAN is already in your list.' : '';
   $('panErr').textContent = wrong; if (wrong) return $('panNo').focus();
-  pans = [...pans, { id: String(Date.now()), name: $('panName').value.trim(), pan }]; store.set('pans', pans);
-  hide($('card')); render(); toast('Saved on this device'); if ($('allot').open) { allotHtml(); checkAll(); }
+  pans = [...pans, { id: String(Date.now()), name, pan }]; store.set('pans', pans);
+  hide($('card')); render(); toast('Saved on this device'); if ($('allot').open) { allotHtml(); checkAll(); } else findNames();
 };
 $('card').onclick = (e) => { if (e.target === $('card') || e.target.closest('[data-a=close]')) hide($('card')); };
-$('fab').onclick = openCard;
+$('fab').onclick = () => openCard();
+/** Keeps the holder's name from an answer on the PAN itself, once, and not in every result. */
+function takeName(p, r) { if (r.name && p.full !== r.name) { p.full = r.name; store.set('pans', pans); } delete r.name; }
+/**
+ * Names for PANs that were saved without one. Only an answer about an application contains a name, so the registrars are asked for
+ * recent IPOs: first where this PAN is known to have applied, then the most subscribed. At most six for each PAN, then a pause of 12 hours.
+ */
+let seeking = null;
+async function findNames() {
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms)), next = () => pans.find((p) => !nameOf(p) && !(Date.now() - p.tried < 432e5));
+  const paint = () => { if (tab === 'pan') render(); if ($('allot').open) allotHtml(); };
+  if (seeking || !rowsNow().length || !next()) return; // nothing to do: drawing again would call this again
+  for (let p = next(); p; p = next()) {
+    seeking = p.id; paint();
+    const at0 = (i) => dig(found, i.slug, p.id, 'status'), sure = (i) => (['allotted', 'not'].includes(at0(i)) ? 1 : 0); let asked = 0, failed = 0;
+    const list = merged().filter((i) => canAllot(i) && i.allotted && AUTO.test(i.registrar || '') && !['none', 'gone'].includes(at0(i))).sort((a, b) => sure(b) - sure(a) || !!a.sme - !!b.sme || or(dig(b, 'subs', 'total'), 0) - or(dig(a, 'subs', 'total'), 0));
+    for (const i of list) {
+      while (asking) await pause(400); // the open Allotment page goes first
+      if (asked >= 6 || failed > 1 || nameOf(p) || !pans.includes(p)) break;
+      let r; try { r = await api('/api/allotment', { slug: i.slug, pan: p.pan }); } catch (e) { failed++; continue; }
+      if (!pans.includes(p)) break;
+      takeName(p, r); if (r.status === 'busy' || r.status === 'error') { failed++; continue; }
+      if (!ANSWERS[r.status] || r.status === 'waiting') continue;
+      if (r.status !== 'gone') asked++;
+      r.at = Date.now(); const box = found[i.slug] = found[i.slug] || {}; if (!sure(i)) box[p.id] = r;
+      store.set('panResults', found);
+    }
+    p.tried = Date.now() - (failed > 1 ? 414e5 : 0); store.set('pans', pans); // after a failure again in half an hour
+  }
+  seeking = null; paint();
+}
 const ANSWERS = { allotted: ['Allotted', 'u'], not: ['Not allotted', 'd'], none: ['No application', ''], waiting: ['Result not out yet', ''], gone: ['Not available', ''], busy: ['Try again soon', ''], error: ['Could not check', ''] };
 function allotHtml() {
   const i = rowOf(allotKey); if (!i) return;
@@ -670,35 +711,35 @@ function allotHtml() {
   const line = (p) => {
     const r = mine[p.id], busy = asking === p.id, a = r && ANSWERS[r.status];
     const more = !r || busy ? '' : r.status === 'allotted' ? `${r.allotted.toLocaleString('en-IN')}${r.applied ? ` of ${r.applied.toLocaleString('en-IN')}` : ''} shares` : r.status === 'not' && r.applied ? `Applied for ${r.applied.toLocaleString('en-IN')} shares` : r.status === 'none' ? 'Nothing found for this PAN' : '';
-    return `<div class="arow"><span class="who"><b>${esc(p.name || 'PAN card')}</b><small>${hidden(p.pan)}</small></span>${auto
+    return `<div class="arow">${whoHtml(p, hidden(p.pan))}${auto
       ? `<span class="ans ${busy || !a ? '' : a[1]}">${busy ? `${spinner}<b>Checking…</b>` : `<b>${a ? a[0] : 'Waiting…'}</b>`}${more ? `<small>${more}</small>` : ''}</span>` : `<button class="btn" data-copy="${esc(p.id)}">Copy PAN</button>`}</div>`;
   };
   const said = !pans.length || !auto ? '' : all.includes('waiting') ? 'The registrar has not published the result of this IPO yet. Open this page again later.' : all.includes('gone') ? 'The registrar no longer offers this IPO, so the result cannot be checked any more.' : all.some((s) => s === 'busy' || s === 'error') && !asking ? 'The registrar did not answer every check. Tap the round arrow to try again.' : '';
   $('allotBody').innerHTML = `<section class="hero"><div class="cap">Allotment</div><h3>${esc(i.name)}</h3><p class="note">${esc(i.registrar || 'Registrar not announced')}${i.allotment ? ` · ${day(i.allotment)}` : ''}</p></section>
-  ${known.length ? `<section class="pcard sum ${got.length ? 'yes' : ''}"><b>${got.length ? `${got.length} of ${known.length} got shares` : `No shares for ${known.length === 1 ? 'this PAN' : `these ${known.length} PANs`}`}</b></section>` : ''}
+  ${known.length ? `<section class="pcard sum ${got.length ? 'yes' : ''}"><b>${got.length ? `${got.length} of ${known.length} got shares` : `No shares for ${known.length === 1 ? 'this PAN' : `these ${known.length} PANs`}`}</b>${got.length ? `<p>${got.map((p) => esc(nameOf(p) || hidden(p.pan))).join(', ')}</p>` : ''}</section>` : ''}
   ${said ? `<section class="pcard"><p>${said}</p></section>` : ''}
   ${pans.length && !auto ? `<section class="pcard none2"><b>Check on the registrar's site</b><p>This registrar cannot be asked automatically. Copy a PAN below, then open the official page and paste it there.</p></section>` : ''}
-  ${pans.length ? `<section class="pcard flush">${pans.map(line).join('')}</section>` : '<section class="pcard none2"><b>No PAN added yet</b><p>Add a PAN once. Every allotment is then checked by itself on this page.</p></section>'}
+  ${pans.length ? `<section class="pcard flush">${(asking ? pans : [...got, ...pans.filter((p) => !got.includes(p))]).map(line).join('')}</section>` : '<section class="pcard none2"><b>No PAN added yet</b><p>Add a PAN once. Every allotment is then checked by itself on this page.</p></section>'}
   <div class="bt"><button data-a="addpan">Add a PAN</button><a href="${esc(i.allotmentUrl)}" target="_blank" rel="noopener noreferrer">Official page</a></div>
   <p class="note">${auto ? 'The answer comes from the registrar. Your PAN is sent there for this check and is not stored on our server. ' : ''}The official page and your demat account are what counts.</p>`;
 }
 /** Asks for one PAN after the other. An answer that is final is kept; force asks again for all. */
 async function checkAll(force) {
-  const i = rowOf(allotKey), run = ++allotRun; if (!i || !AUTO.test(i.registrar || '')) return;
+  const i = rowOf(allotKey), run = ++allotRun; if (!i || !AUTO.test(i.registrar || '')) return void findNames();
   const box = found[i.slug] = found[i.slug] || {}, draw = () => { if (run === allotRun && $('allot').open) allotHtml(); };
   const due = pans.filter((p) => { const r = box[p.id]; return force || !r || !(['allotted', 'not'].includes(r.status) || (r.status === 'none' && Date.now() - r.at < 6e5)); });
-  if (!due.length) return; busyOn($('allot'), true);
+  if (!due.length) return void findNames(); busyOn($('allot'), true);
   for (const p of due) {
     if (run !== allotRun) return;
     asking = p.id; draw(); let r;
     try { r = await api('/api/allotment', { slug: i.slug, pan: p.pan }); } catch (e) { r = { status: 'error' }; }
     if (run !== allotRun) return;
     if (!pans.some((x) => x.id === p.id)) continue;
-    const old = box[p.id]; r.at = Date.now(); if (!ANSWERS[r.status]) r.status = 'error';
+    takeName(p, r); const old = box[p.id]; r.at = Date.now(); if (!ANSWERS[r.status]) r.status = 'error';
     if (!(old && ['allotted', 'not'].includes(old.status) && !['allotted', 'not'].includes(r.status))) box[p.id] = r; // a failed check does not erase a known result
     if (r.status === 'waiting' || r.status === 'gone') { for (const x of due) if (!box[x.id]) box[x.id] = r; break; } // true for every PAN: the others need not be sent
   }
-  asking = null; busyOn($('allot'), false); store.set('panResults', found); draw();
+  asking = null; busyOn($('allot'), false); store.set('panResults', found); draw(); findNames();
 }
 function openAllot(key, quiet) { allotKey = key; asking = null; allotRun++; busyOn($('allot'), false); $('allotBody').arrived = null; allotHtml(); show($('allot'), key, quiet); $('allot').scrollTop = 0; arrive('allot', key, true); checkAll(); }
 function copyPan(p) {

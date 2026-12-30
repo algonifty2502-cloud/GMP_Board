@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import allotment from '../api/allotment.js';
-import { checkAllotment, PAN, parseBigshare, parseKfin, parseMufg, parseSkyline, resetChecks } from '../lib/check.js';
+import { checkAllotment, PAN, parseBigshare, parseKfin, parseMufg, parseSkyline, holder, resetChecks } from '../lib/check.js';
 import { allotmentUrl, resetListings } from '../lib/listings.js';
 import { resetSource } from '../lib/source.js';
 import { useStore } from '../lib/store.js';
@@ -13,11 +13,11 @@ const json = (v) => new Response(JSON.stringify(v), { status: 200 });
 
 test('PAN format', () => { for (const p of [NOBODY, 'ABCPE1234F']) assert.ok(PAN.test(p)); for (const p of ['', 'abcpe1234f', 'ABCDE1234F', 'ABCPE12345', 'ABCPE1234FX']) assert.equal(PAN.test(p), false, p); });
 test('MUFG: allotted, not allotted, several applications, nothing found, message', () => {
-  assert.deepEqual(parseMufg(mufgRow('105', '105')), { status: 'allotted', allotted: 105, applied: 105 });
-  assert.deepEqual(parseMufg(mufgRow('1,050', '0')), { status: 'not', allotted: 0, applied: 1050 });
-  assert.deepEqual(parseMufg(mufgRow('100', '0') + mufgRow('100', '100')), { status: 'allotted', allotted: 100, applied: 200 });
+  assert.deepEqual(parseMufg(mufgRow('105', '105')), { status: 'allotted', allotted: 105, applied: 105, name: 'Some One' });
+  assert.deepEqual(parseMufg(mufgRow('1,050', '0')), { status: 'not', allotted: 0, applied: 1050, name: 'Some One' });
+  assert.deepEqual(parseMufg(mufgRow('100', '0') + mufgRow('100', '100')), { status: 'allotted', allotted: 100, applied: 200, name: 'Some One' });
   assert.deepEqual(parseMufg('<NewDataSet />'), { status: 'none' }); assert.deepEqual(parseMufg('<NewDataSet><Table1><Msg>Token expired</Msg></Table1></NewDataSet>'), { status: 'error' });
-  assert.deepEqual(parseMufg(mufgRow('100', '')), { status: 'error' }, 'an unreadable figure is never "not allotted"');
+  assert.deepEqual(parseMufg(mufgRow('100', '')), { status: 'error', name: 'Some One' }, 'an unreadable figure is never "not allotted"');
 });
 test('Bigshare and KFin answers', () => {
   assert.equal(parseBigshare({ Status: 'OK', APPLIED: '1600', ALLOTED: '1600' }).status, 'allotted'); assert.equal(parseBigshare({ Status: 'OK', APPLIED: '1600', ALLOTED: 'NON-ALLOTTE' }).status, 'not');
@@ -25,9 +25,14 @@ test('Bigshare and KFin answers', () => {
   assert.equal(parseBigshare({ Status: 'OK', MatchCount: 2, APPLIED: '1', ALLOTED: '0', Records: [{ APPLIED: '10', ALLOTED: '0' }, { APPLIED: '10', ALLOTED: '10' }] }).allotted, 10);
   assert.deepEqual(parseKfin({ data: [{ App_Shares: '50', All_Shares: '0' }] }), { status: 'not', allotted: 0, applied: 50 }); assert.equal(parseKfin([{ App_Shares: 50, All_Shares: 50 }]).status, 'allotted'); assert.equal(parseKfin({ message: 'x' }).status, 'error');
 });
+test('holder: names are tidied, anything else is no name', () => {
+  assert.deepEqual(['RAMESH  K. PATEL', "D'SOUZA MARY", 'PATEL RAMESH (HUF)', 'RA***H PA**L'].map(holder), ['Ramesh K. Patel', "D'souza Mary", 'Patel Ramesh (HUF)', 'Ra***H Pa**L']);
+  for (const x of ['', null, undefined, '-', 'N/A 12', '<b>x</b>', 'X']) assert.equal(holder(x), null, String(x));
+  assert.equal(parseBigshare({ Status: 'OK', APPLIED: '10', ALLOTED: '10', Name: 'MEENA SHAH' }).name, 'Meena Shah'); assert.equal(parseKfin([{ App_Shares: 5, All_Shares: 0, Name: 'RAJ MEHTA' }]).name, 'Raj Mehta');
+});
 test('Skyline: read only when the column is unmistakable; the Integrated link leads to the public page', () => {
   const page = (head, ...rows) => `<div class="tablediv"><table class="searchapp"><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`, head = ['Name', 'Shares Applied', 'Application Amount', 'Shares Alloted', 'Amount Adjusted', 'Reason for Non Allotment'];
-  assert.deepEqual(parseSkyline(page(head, ['X', '1,200', '1,29,600', '1,200', '1,29,600', ''])), { status: 'allotted', allotted: 1200, applied: 1200 });
+  assert.deepEqual(parseSkyline(page(head, ['ANJU R SHAH', '1,200', '1,29,600', '1,200', '1,29,600', ''])), { status: 'allotted', allotted: 1200, applied: 1200, name: 'Anju R Shah' });
   assert.deepEqual(parseSkyline(page(head, ['X', '1200', '129600', '0', '0', 'Lottery'])), { status: 'not', allotted: 0, applied: 1200 });
   assert.equal(parseSkyline('<p class="error_message"> No record found.<br></p>').status, 'none'); assert.equal(parseSkyline(page(head, ['X', '1200', '', '', '', ''])).status, 'error');
   assert.equal(parseSkyline(page(['Name', 'Status'], ['X', 'Allotted'])).status, 'error'); assert.equal(parseSkyline('<p>Maintenance</p>').status, 'error');
@@ -54,6 +59,6 @@ test('endpoint: checks its input, refuses other sites, and never stores the PAN'
   const ok = await call({ slug: 'supreet-chemicals-ipo', pan: NOBODY }); assert.equal(ok.code, 200); assert.deepEqual(Object.keys(ok.body), ['status']);
   assert.equal((await call({ slug: 'supreet-chemicals-ipo', pan: 'x' })).code, 400); assert.equal((await call({ slug: '../x', pan: NOBODY })).code, 400); assert.equal((await call('{')).code, 400);
   assert.equal((await call({}, { req: { method: 'GET' } })).code, 405); assert.equal((await call({ slug: 'a-ipo', pan: NOBODY }, { headers: { origin: 'https://evil.test' } })).code, 403);
-  let last; for (let i = 0; i < 62; i++) last = await call({ slug: 'supreet-chemicals-ipo', pan: NOBODY }); assert.equal(last.code, 429);
+  let last; for (let i = 0; i < 152; i++) last = await call({ slug: 'supreet-chemicals-ipo', pan: NOBODY }); assert.equal(last.code, 429);
   console.error = print; useStore(null); assert.equal([...written, ...printed].some((s) => s.includes(NOBODY)), false);
 });

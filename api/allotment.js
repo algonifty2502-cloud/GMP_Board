@@ -1,8 +1,8 @@
 import { checkAllotment, PAN } from '../lib/check.js';
 import { factsOf } from '../lib/source.js';
 
-// POST { slug, pan } → { status, applied, allotted }. The PAN comes in the body, never in the address, because addresses end up in logs.
-const WINDOW = 10 * 60_000, MOST = 60;
+// POST { slug, pan } → { status, applied, allotted, name }. The PAN comes in the body, never in the address, because addresses end up in logs.
+const WINDOW = 10 * 60_000, MOST = 150;
 const seen = new Map(); // visitor → times of the last checks; only against misuse, only in memory
 function tooMany(who, now) {
   if (seen.size > 5000) seen.clear();
