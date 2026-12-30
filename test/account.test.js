@@ -43,6 +43,7 @@ test('login: there and back once, watchlist, logout, delete', async () => {
   await call(meApi, { method: 'POST', body: { action: 'delete' }, headers: { cookie: again } }); assert.deepEqual([db.user.size, db.session.size], [0, 0]); useStore(null);
 });
 test('login is hidden without a client ID; odd addresses are not followed', async () => {
-  setUp(); delete process.env.GOOGLE_CLIENT_ID; assert.deepEqual((await call(meApi, {})).body, { enabled: false, user: null }); assert.equal((await call(auth, { url: '/api/auth' })).head.Location, '/account'); useStore(null);
+  setUp(); delete process.env.GOOGLE_CLIENT_ID; assert.deepEqual((await call(meApi, {})).body, { enabled: false, user: null }); assert.equal((await call(auth, { url: '/api/auth' })).head.Location, '/account');
+  process.env.VERCEL_ENV = 'production'; assert.equal((await call(meApi, {})).body.enabled, true, 'the live site needs no setting'); delete process.env.VERCEL_ENV; useStore(null);
   assert.deepEqual(['/watchlist', '//evil.test', 'https://evil.test', '/a\nb', null].map(safeBack), ['/watchlist', '/', '/', '/', '/']); assert.equal(callback({ headers: { host: 'evil.test' } }), 'https://gmpboard.vercel.app/api/auth'); assert.equal(cleanWatch(null), null);
 });
