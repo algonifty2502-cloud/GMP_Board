@@ -58,7 +58,7 @@ window.motion = (() => {
     addEventListener('resize', ask); if (window.ResizeObserver) { const o = new ResizeObserver(ask); o.observe(scroller ? scroller.querySelector('.sbody,.sh') : document.body); }
     rails.push(ask); ask();
   }
-  rail(null); ['sheet', 'info', 'subs', 'allot', 'diary', 'bell'].forEach((id) => rail(el(id))); root.classList.add('rails');
+  rail(null); ['sheet', 'info', 'subs', 'allot', 'diary', 'bell', 'acct'].forEach((id) => rail(el(id))); root.classList.add('rails');
 
   /* ---------- sliding thumbs of the toggles and the tab bar ---------- */
   const places = {}; // group → last place, so that a redrawn toggle still slides from where it was

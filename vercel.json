@@ -11,8 +11,9 @@
   },
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/privacy", "destination": "/privacy.html" },
     {
-      "source": "/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications)",
+      "source": "/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account)",
       "destination": "/index.html"
     },
     {

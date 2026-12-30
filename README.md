@@ -37,7 +37,7 @@ The app shows the error and tries again by itself.
 - `store:` in the Vercel logs: the database did not answer; the app goes on without it.
 
 ## Addresses
-Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, `/pan`, `/calendar`, `/notifications`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`, `/allotment/<name>`. `/` leads to the tab used last (`/open-closed` on the first visit). The chosen board and sort order are remembered on the device. All of them are `public/index.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES`/`PLAIN` in `index.html`.
+Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, `/pan`, `/calendar`, `/notifications`, `/account`, `/privacy`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`, `/allotment/<name>`. `/` leads to the tab used last (`/open-closed` on the first visit). The chosen board and sort order are remembered on the device. All of them are `public/index.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES`/`PLAIN` in `index.html`.
 
 ## Calendar and notifications
 - Calendar: current IPOs from the checked list, about a year of older ones and the market holidays from NSE (`/api/events`). NSE publishes no allotment dates, so older IPOs have none.
@@ -45,6 +45,11 @@ Every page has its own link, which can be shared, reloaded and used with Back an
 - Messages to phones use Web Push. The key pair is made on the first start and kept in `gmp_secret`; addresses of phones are in `gmp_push` (no name, no PAN). Several IPOs of one kind make one message.
 - Vercel's timer calls `/api/tick` twice an hour from 8:30 am to 11:30 pm IST (30 daily jobs, because the free plan allows each job once a day, at any minute of its hour). Every opening of the app does the same check.
 - A local run uses tables named `gmp_dev_…` and never messages real phones.
+
+## Login
+- Google only, optional, and hidden until `GOOGLE_CLIENT_ID` is set. In Google Cloud: Google Auth Platform → Clients → Web application, authorised redirect URI `https://gmpboard.vercel.app/api/auth` (for a local run also `http://localhost:3000/api/auth`), audience External and published. Only the client ID is needed, no secret.
+- `lib/account.js` checks Google's signed token and sets a cookie for 400 days that every visit renews. Tables: `gmp_user` (name, email, photo, watchlist) and `gmp_session` (hashes only).
+- An account keeps the watchlist the same on all devices. PANs are never part of it.
 
 ## Look and movement
 - `public/index.html` is the whole app. `public/motion.js` holds the 3D chart (plain WebGL, no library) and all animation. The app works without it, and on slow phones or with "reduce motion" switched on it uses a light version by itself.

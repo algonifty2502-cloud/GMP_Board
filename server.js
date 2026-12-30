@@ -9,6 +9,8 @@ import details from './api/details.js';
 import allotment from './api/allotment.js';
 import events from './api/events.js';
 import notify from './api/notify.js';
+import auth from './api/auth.js';
+import me from './api/me.js';
 import tick from './api/tick.js';
 
 try { process.loadEnvFile(path.join(import.meta.dirname, '.env')); } catch { /* no .env: runs without the database */ }
@@ -25,9 +27,11 @@ http.createServer(async (req, res) => {
   if (p === '/api/allotment') return allotment(req, res);
   if (p === '/api/events') return events(req, res);
   if (p === '/api/notify') return notify(req, res);
+  if (p === '/api/auth') return auth(req, res);
+  if (p === '/api/me') return me(req, res);
   if (p === '/api/tick') return tick(req, res);
-  const page = p === '/' || /^\/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|(ipo|more-info|subscription|allotment)\/[^/]+)$/.test(p); // as in vercel.json
-  const file = path.join(root, page ? 'index.html' : p);
+  const page = p === '/' || /^\/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|(ipo|more-info|subscription|allotment)\/[^/]+)$/.test(p); // as in vercel.json
+  const file = path.join(root, page ? 'index.html' : p === '/privacy' ? 'privacy.html' : p);
   if (!file.startsWith(root + path.sep)) return res.status(403).end();
   try { const b = await readFile(file); res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream'); res.end(b); }
   catch { res.status(404).end('Not found'); }
