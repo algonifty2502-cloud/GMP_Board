@@ -58,7 +58,7 @@ window.motion = (() => {
     addEventListener('resize', ask); if (window.ResizeObserver) { const o = new ResizeObserver(ask); o.observe(scroller ? scroller.querySelector('.sbody,.sh') : document.body); }
     rails.push(ask); ask();
   }
-  rail(null); ['sheet', 'info', 'subs', 'allot'].forEach((id) => rail(el(id))); root.classList.add('rails');
+  rail(null); ['sheet', 'info', 'subs', 'allot', 'diary', 'bell'].forEach((id) => rail(el(id))); root.classList.add('rails');
 
   /* ---------- sliding thumbs of the toggles and the tab bar ---------- */
   const places = {}; // group → last place, so that a redrawn toggle still slides from where it was
@@ -74,7 +74,7 @@ window.motion = (() => {
   }
   // whenever a group itself changes size (turned phone, new badge, late font) its thumb is measured again
   const fitted = window.ResizeObserver ? new ResizeObserver(() => { if (!fitting) { fitting = requestAnimationFrame(() => { fitting = 0; slide(); }); } }) : null; let fitting = 0;
-  const slide = () => { document.querySelectorAll('#filters .tog').forEach((g, i) => glide(g, 'f' + i)); glide(el('tabs'), 'tabs'); const s = document.querySelector('#subsBody .seg'); if (s) glide(s, 'seg'); };
+  const slide = () => { document.querySelectorAll('#filters .tog').forEach((g, i) => glide(g, 'f' + i)); glide(el('tabs'), 'tabs'); const s = document.querySelector('#subsBody .seg'); if (s) glide(s, 'seg'); const d = document.querySelector('#diaryBody .seg'); if (d) glide(d, 'seg2'); };
   if (fitted) { fitted.observe(el('tabs')); document.querySelectorAll('#filters .tog').forEach((g) => fitted.observe(g)); }
   const toggles = () => { track(); rails.forEach((r) => r()); slide(); };
 

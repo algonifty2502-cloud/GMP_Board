@@ -7,6 +7,9 @@ import calendar from './api/calendar.js';
 import subscription from './api/subscription.js';
 import details from './api/details.js';
 import allotment from './api/allotment.js';
+import events from './api/events.js';
+import notify from './api/notify.js';
+import tick from './api/tick.js';
 
 try { process.loadEnvFile(path.join(import.meta.dirname, '.env')); } catch { /* no .env: runs without the database */ }
 const root = path.join(import.meta.dirname, 'public');
@@ -20,7 +23,10 @@ http.createServer(async (req, res) => {
   if (p === '/api/subscription') return subscription(req, res);
   if (p === '/api/details') return details(req, res);
   if (p === '/api/allotment') return allotment(req, res);
-  const page = p === '/' || /^\/(upcoming|open-closed|allotted-listed|watchlist|pan|(ipo|more-info|subscription|allotment)\/[^/]+)$/.test(p); // as in vercel.json
+  if (p === '/api/events') return events(req, res);
+  if (p === '/api/notify') return notify(req, res);
+  if (p === '/api/tick') return tick(req, res);
+  const page = p === '/' || /^\/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|(ipo|more-info|subscription|allotment)\/[^/]+)$/.test(p); // as in vercel.json
   const file = path.join(root, page ? 'index.html' : p);
   if (!file.startsWith(root + path.sep)) return res.status(403).end();
   try { const b = await readFile(file); res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream'); res.end(b); }

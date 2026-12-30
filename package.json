@@ -13,6 +13,7 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
     "@vercel/functions": "^4.0.9",
-    "cheerio": "^1.2.0"
+    "cheerio": "^1.2.0",
+    "web-push": "^4.0.0"
   }
 }

@@ -6,7 +6,7 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
   // Every address of the app is the same page, so one stored copy serves them all.
-  const key = e.request.mode === 'navigate' && /^\/($|(upcoming|open-closed|allotted-listed|watchlist|pan|ipo|more-info|subscription|allotment)(\/|$))/.test(u.pathname) ? '/' : e.request;
+  const key = e.request.mode === 'navigate' && /^\/($|(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|ipo|more-info|subscription|allotment)(\/|$))/.test(u.pathname) ? '/' : e.request;
   const net = fetch(e.request).then((r) => {
     if (r.ok) { const copy = r.clone(); caches.open(C).then((c) => c.put(key, copy)); }
     return r;
@@ -15,4 +15,18 @@ self.addEventListener('fetch', (e) => {
   const stored = () => caches.match(key);
   const late = new Promise((done) => setTimeout(done, 3000)).then(stored).then((r) => r || net);
   e.respondWith(Promise.race([net, late]).catch(() => stored().then((r) => r || net)));
+});
+
+// Messages from the server (lib/notify.js). They arrive while the app is closed, too.
+self.addEventListener('push', (e) => {
+  let m = {}; try { m = e.data.json(); } catch (x) { /* an empty message still has to be shown */ }
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(m.title || 'GMP Board', { body: m.body || '', icon: '/icon-192.png', tag: m.tag, data: { url: m.url || '/notifications' } }),
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((l) => l.forEach((c) => c.postMessage({ note: true }))),
+  ]));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const to = new URL((e.notification.data && e.notification.data.url) || '/', self.location.origin); if (to.origin !== self.location.origin) return;
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((l) => (l.length ? l[0].focus().then((c) => c.navigate(to.href)) : self.clients.openWindow(to.href))).catch(() => self.clients.openWindow(to.href)));
 });

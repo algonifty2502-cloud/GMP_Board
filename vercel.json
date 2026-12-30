@@ -1,14 +1,66 @@
 {
   "framework": null,
   "outputDirectory": "public",
-  "regions": ["bom1"],
-  "functions": { "api/*.js": { "maxDuration": 60 } },
+  "regions": [
+    "bom1"
+  ],
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 60
+    }
+  },
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/(upcoming|open-closed|allotted-listed|watchlist|pan)", "destination": "/index.html" },
-    { "source": "/(ipo|more-info|subscription|allotment)/:name", "destination": "/index.html" }
+    {
+      "source": "/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(ipo|more-info|subscription|allotment)/:name",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    { "path": "/api/tick", "schedule": "0 3 * * *" },
+    { "path": "/api/tick", "schedule": "30 3 * * *" },
+    { "path": "/api/tick", "schedule": "0 4 * * *" },
+    { "path": "/api/tick", "schedule": "30 4 * * *" },
+    { "path": "/api/tick", "schedule": "0 5 * * *" },
+    { "path": "/api/tick", "schedule": "30 5 * * *" },
+    { "path": "/api/tick", "schedule": "0 6 * * *" },
+    { "path": "/api/tick", "schedule": "30 6 * * *" },
+    { "path": "/api/tick", "schedule": "0 7 * * *" },
+    { "path": "/api/tick", "schedule": "30 7 * * *" },
+    { "path": "/api/tick", "schedule": "0 8 * * *" },
+    { "path": "/api/tick", "schedule": "30 8 * * *" },
+    { "path": "/api/tick", "schedule": "0 9 * * *" },
+    { "path": "/api/tick", "schedule": "30 9 * * *" },
+    { "path": "/api/tick", "schedule": "0 10 * * *" },
+    { "path": "/api/tick", "schedule": "30 10 * * *" },
+    { "path": "/api/tick", "schedule": "0 11 * * *" },
+    { "path": "/api/tick", "schedule": "30 11 * * *" },
+    { "path": "/api/tick", "schedule": "0 12 * * *" },
+    { "path": "/api/tick", "schedule": "30 12 * * *" },
+    { "path": "/api/tick", "schedule": "0 13 * * *" },
+    { "path": "/api/tick", "schedule": "30 13 * * *" },
+    { "path": "/api/tick", "schedule": "0 14 * * *" },
+    { "path": "/api/tick", "schedule": "30 14 * * *" },
+    { "path": "/api/tick", "schedule": "0 15 * * *" },
+    { "path": "/api/tick", "schedule": "30 15 * * *" },
+    { "path": "/api/tick", "schedule": "0 16 * * *" },
+    { "path": "/api/tick", "schedule": "30 16 * * *" },
+    { "path": "/api/tick", "schedule": "0 17 * * *" },
+    { "path": "/api/tick", "schedule": "30 17 * * *" }
   ]
 }

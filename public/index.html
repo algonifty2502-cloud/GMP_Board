@@ -272,6 +272,18 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 .arow{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:68px}.arow+.arow{border-top:1px solid var(--line)}.arow .who b{font-size:16px;font-weight:600}.arow .btn{flex:none;padding:0 14px}.ans{flex:none;max-width:58%;text-align:right;color:var(--mute)}.ans b{display:inline-block;padding:5px 11px;border-radius:10px;background:var(--fill);font-size:14px;font-weight:650}.ans small{display:block;margin-top:4px;font-size:12.5px}.ans.u b{background:var(--up-bg);color:var(--up)}.ans.d b{background:var(--down-bg);color:var(--down)}
 .sum{text-align:center}.sum b{font-size:22px;letter-spacing:-.02em}.sum.yes{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--card);color:var(--up)}@media(prefers-reduced-motion:no-preference){.sum{animation:pop .45s var(--ease)}@keyframes pop{from{opacity:0;transform:scale(.86)}}}
 #cardForm label{display:block;margin:14px 2px 0;font-size:14px;font-weight:600}#cardForm label small{font-weight:400;color:var(--mute)}#cardForm input{display:block;width:100%;height:50px;margin-top:6px;border:0;border-radius:14px;padding:0 14px;font-size:17px;font-weight:500;background:var(--fill);box-shadow:var(--groove)}#cardForm input:focus{outline:0;box-shadow:var(--groove),0 0 0 3px var(--tint)}#panNo{letter-spacing:.08em}#panErr{min-height:19px;margin:5px 4px 0;font-size:13px;color:var(--down)}#cardForm .btn{width:100%;min-height:50px;margin-top:20px;color:#fff;background:linear-gradient(var(--btn1),var(--btn2));font-size:16px}.btn.wide{width:100%}
+#ring{position:relative}#ringCount{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#d92d20;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}#ringCount[hidden]{display:none}
+@media(max-width:479px){.top{padding-left:14px;padding-right:6px}.top .ic{width:37px}.top #theme{width:54px}h1{font-size:22px}.stat{font-size:12px}}@media(max-width:359px){.top{padding-left:10px;gap:0}.top .ic{width:33px}.top #theme{width:51px}h1{font-size:17px}.stat{font-size:11px}.top svg{width:21px;height:21px}}@media(max-width:319px){#refresh{display:none}}
+.diary .sbody,.bell .sbody{display:block}.dtop{position:sticky;top:57px;top:calc(57px + env(safe-area-inset-top));z-index:2;margin:-16px -16px 0;padding:16px 16px 4px;background:var(--bg)}.dtop .seg{margin-bottom:10px}.dtop .dnav{margin:0;min-height:46px}.dtop+.week{margin-top:6px}@media(max-height:480px){.dtop,.dhead{position:static!important}}.dnav{display:flex;align-items:center;gap:4px;margin:4px 0 8px}.dnav h3{flex:1;font-size:21px;font-weight:700;letter-spacing:-.02em}.dnav .btn{flex:none;min-height:36px;padding:0 13px;margin-right:4px;font-size:14px}.dnav.small{margin:16px 2px 8px}.dnav.small h3{font-size:17px}
+.k-open{--c:var(--up);--b:var(--up-bg)}.k-close{--c:var(--down);--b:var(--down-bg)}.k-allot,.k-soon{--c:var(--tint);--b:var(--tint-bg)}.k-list{--c:var(--amber);--b:#f0b4292b}
+.dtable{border-radius:18px;background:var(--card);box-shadow:var(--deep);padding:0 6px 6px}.drow{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:3px;padding:3px 0;border-top:1px solid var(--line);min-height:58px}.dhead{position:sticky;top:179px;top:calc(179px + env(safe-area-inset-top));z-index:1;min-height:0;padding:6px 0 4px;border:0;background:var(--card);border-radius:18px 18px 0 0}.dhead span[class]{padding:8px 2px 6px;border-radius:9px 9px 3px 3px;text-align:center;font-size:13px;font-weight:650;color:var(--c);background:var(--b);border-bottom:2px solid var(--c)}
+.dd{display:grid;align-content:center;justify-items:center;border-radius:9px}.dd b{font-size:18px;font-weight:700;line-height:1.2}.dd small{font-size:11.5px;color:var(--mute)}.drow.now .dd{background:var(--solid);color:#fff}.drow.now .dd small{color:#ffffffd9}.drow.after{opacity:.62}.off{grid-column:2/-1;align-self:center;text-align:center;font-size:14px;color:var(--mute)}
+.dc{display:grid;align-content:center;gap:1px;border-radius:7px;background:var(--b);min-width:0}.dc button{padding:4px 1px;font-size:11.5px;font-weight:700;line-height:1.15;text-transform:uppercase;color:var(--text);overflow-wrap:anywhere;hyphens:auto}.dc button:active{opacity:.6}@media(min-width:480px){.dc button{font-size:13px}.drow{grid-template-columns:60px repeat(4,minmax(0,1fr))}}@media(max-width:359px){.dc button{font-size:9.5px}.drow{grid-template-columns:36px repeat(4,minmax(0,1fr));gap:2px}.dtable{padding:0 3px 4px}}
+.week .dnav{margin:-6px 0 6px}.wdays{display:grid;grid-template-columns:repeat(7,1fr)}.wdays button{display:grid;justify-items:center;gap:5px;padding:6px 0 2px;min-height:78px;align-content:start}.wdays small{font-size:12px;color:var(--mute)}.wdays b{width:38px;height:38px;line-height:38px;border-radius:50%;font-size:17px;font-weight:600;transition:background .2s}.wdays .free b{color:var(--mute)}.wdays .now b{color:var(--tint);box-shadow:inset 0 0 0 1.5px var(--tint)}.wdays [aria-pressed=true] b{background:var(--solid);color:#fff;box-shadow:none}@media(max-width:339px){.wdays b{width:31px;height:31px;line-height:31px;font-size:15px}}
+.wdays .dots{display:flex;gap:3px;height:6px}.wdays .dots i{width:6px;height:6px;margin:0;border-radius:50%;background:var(--c)}
+.erow,.nrow{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;text-align:left}.erow+.erow,.nrow+.nrow{border-top:1px solid var(--line)}.erow:active,.nrow:active{background:var(--fill)}.erow .lg{flex:none;width:46px;height:46px}.erow .who b{font-size:16px;font-weight:650}.erow .who small{margin-top:2px}.tag{flex:none;padding:6px 9px;border-radius:9px;background:var(--b);color:var(--c);font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.nrow .sign{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--b);color:var(--c)}.nrow .who b{font-size:15.5px;font-weight:650;line-height:1.3}.nrow .who small{margin-top:2px;line-height:1.4}.nrow time{flex:none;align-self:flex-start;padding-top:2px;font-size:12px;color:var(--mute)}.nrow.new{background:var(--tint-bg)}.bell h4{margin:18px 4px 8px;font-size:17px;font-weight:700}
+.pushcard b{display:block;color:var(--text);font-size:18px;letter-spacing:-.01em}.pushcard p{margin-top:5px;font-size:14px;line-height:1.5;color:var(--mute)}.pushcard .btn{width:100%;margin-top:14px;min-height:48px;flex-direction:row;gap:9px;color:#fff;background:linear-gradient(var(--btn1),var(--btn2));font-size:16px}.pushcard .bt{padding:12px 0 0}.pushcard.on{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--card)}
 .none2{display:grid;justify-items:center;gap:8px;padding:26px 20px;text-align:center}.none2 b{font-size:20px}.none2 p{color:var(--mute);font-size:14px;line-height:1.5}.none2 .btn{flex:none;min-width:150px;margin:8px 0 4px}
 </style>
 </head>
@@ -279,6 +291,8 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 <header class="glass" id="bar"><div class="wrap">
   <div class="top"><div class="ttl"><h1>GMP Board</h1><p class="stat wait" id="stat" role="status">Loading…</p></div>
     <button class="ic" id="theme" aria-label="Dark mode" aria-pressed="false"><span class="sw"></span></button>
+    <button class="ic" id="dates" aria-label="Calendar and IPO events"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></button>
+    <button class="ic" id="ring" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10zM10 19.5a2.2 2.2 0 0 0 4 0"/></svg><span class="cnt" id="ringCount" hidden></span></button>
     <button class="ic" id="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
     <button class="ic" id="find" aria-label="Search" aria-expanded="false" aria-controls="tools"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
   </div>
@@ -294,6 +308,8 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 <dialog id="info" class="page info" aria-label="More information"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>More information</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="infoBody"></div></dialog>
 <dialog id="subs" class="page subs" aria-label="Subscription details"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Subscription</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="subsBody"></div></dialog>
 <dialog id="allot" class="page allot" aria-label="Allotment"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Allotment</b><button class="ic" data-a="refresh" aria-label="Check again"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="allotBody"></div></dialog>
+<dialog id="diary" class="page diary" aria-label="Calendar and IPO events"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Calendar &amp; Events</b><span></span></div><div class="sbody" id="diaryBody"></div></dialog>
+<dialog id="bell" class="page bell" aria-label="Notifications"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Notifications</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="bellBody"></div></dialog>
 <button id="fab" data-a="addpan" aria-label="Add a PAN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <script src="/motion.js" defer></script>
 <dialog id="card" aria-labelledby="cardTitle"><form class="sh" id="cardForm" novalidate><div class="hd"><h3 id="cardTitle">Add a PAN</h3><button type="button" class="ic" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -488,7 +504,7 @@ function render(quick) {
   const drawn = put($('out'), top + (html || (data ? `<p class="none">${q ? 'No IPO matches this search.' : b ? `No ${b === 'sme' ? 'SME' : 'mainboard'} IPO here right now.` : tab === 'watch' ? 'Tap the star on any IPO to keep it here.' : 'No IPOs at this stage right now.'}</p>` : failed ? failedHtml('Could not load the IPOs. ' + failed) : waiting('Getting live IPO data…'))));
   if (drawn && had) { const b = [...$('out').querySelectorAll('button')].find((x) => x.dataset[had[0]] === had[1]); if (b) b.focus({ preventScroll: true }); }
   const st = $('stat'); st.className = 'stat' + (failed ? ' bad' : data ? '' : ' wait');
-  const t = data && new Date(data.asOf).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  const same = data && new Date(data.asOf).toDateString() === new Date().toDateString(), t = data && new Date(data.asOf).toLocaleString('en-IN', Object.assign(same ? {} : { day: 'numeric', month: 'short' }, { hour: 'numeric', minute: '2-digit' }));
   st.textContent = failed ? (data ? `Could not refresh. Last update ${t}` : 'No connection to the data') : data ? `Updated ${t}${data.listingsOk === false ? ' · listing data not refreshed' : ''}` : 'Loading…';
   if (data && data.source) $('src').textContent = data.source;
   if (quick && parts.some((p, k) => rows[k].length < p.l.length)) {
@@ -751,6 +767,129 @@ $('allot').onclick = (e) => {
   const c = e.target.closest('[data-copy]'); if (c) return copyPan(pans.find((p) => p.id === c.dataset.copy));
   const a = dig(e.target.closest('[data-a]'), 'dataset', 'a'); if (a === 'close') hide($('allot')); else if (a === 'refresh') checkAll(true); else if (a === 'addpan') openCard();
 };
+/* ---------- calendar and IPO events ---------- */
+let ev = store.get('ev', { ipos: [], holidays: [] }), evAt = 0, diaryTab = store.get('diaryTab', 'cal') === 'events' ? 'events' : 'cal', month = '', picked = '';
+const STEPS = [['open', 'k-open', 'Open', 'Opening'], ['close', 'k-close', 'Close', 'Closing'], ['allotment', 'k-allot', 'Allot.', 'Allotment'], ['listing', 'k-list', 'List', 'Listing']]; // field, class, column, label
+const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), weekday = (d) => new Date(d).getUTCDay();
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], monthName = (m) => new Date(m + '-15').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** Every IPO with dates: the current ones as the list has them, older ones from the last weeks and from NSE's list. */
+function dated() {
+  const live = merged().filter((i) => i.open && i.close && !dig(i, 'why', 'dates')), have = new Set(live.map((i) => i.slug));
+  return [...live, ...(ev.ipos || []).filter((i) => !i.slug || !have.has(i.slug))];
+}
+function byDay() {
+  const m = {}; for (const i of dated()) for (const [k, c] of STEPS) if (i[k]) { const d = m[i[k]] = m[i[k]] || {}; (d[c] = d[c] || []).push(i); }
+  return m;
+}
+const closedDay = (d) => { const h = (ev.holidays || []).find((x) => x.day === d); return h ? h.name : weekday(d) % 6 ? '' : DAYS[weekday(d)]; };
+/** "Supreet Chemicals" → "Supreet", but "SK Finance" stays whole. */
+function shortName(n) { const w = n.replace(/\(.*?\)/g, '').trim().split(/\s+/); return w[0].length < 4 && w[1] ? `${w[0]} ${w[1]}` : w[0]; }
+const ARROWS = (what) => `<button class="ic" data-step="-1" aria-label="Previous ${what}"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="ic" data-step="1" aria-label="Next ${what}"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`;
+function diaryHtml() {
+  const map = byDay(), now = today(); month = month || now.slice(0, 7); picked = picked || now;
+  const tabs = `<div class="seg" role="group" aria-label="View"><button data-d="cal" aria-pressed="${diaryTab === 'cal'}">Calendar</button><button data-d="events" aria-pressed="${diaryTab === 'events'}">IPO Events</button></div>`;
+  let html, top = '';
+  if (diaryTab === 'cal') {
+    const list = []; for (let d = month + '-01'; d.slice(0, 7) === month; d = plus(d, 1)) list.push(d);
+    if (month >= now.slice(0, 7)) for (let n = 0; n < 7; n++) list.push(plus(list[list.length - 1], 1)); // the first days of the next month, so that the end of a month is not a wall
+    const names = (l) => (l || []).map((i) => `<button data-e="${esc(i.key || '')}" data-name="${esc(i.name)}">${esc(shortName(i.name))}</button>`).join('');
+    top = `<div class="dnav"><h3>${monthName(month)}</h3>${month === now.slice(0, 7) ? '' : '<button class="btn" data-now="1">Today</button>'}${ARROWS('month')}</div>`;
+    html = `<div class="dtable"><div class="drow dhead"><span></span>${STEPS.map(([, c, t]) => `<span class="${c}">${t}</span>`).join('')}</div>${list.map((d) => {
+      const e = map[d], off = closedDay(d);
+      return `<div class="drow ${d === now ? 'now' : ''} ${d.slice(0, 7) === month ? '' : 'after'}"><span class="dd"><b>${Number(d.slice(8))}</b><small>${DAYS[weekday(d)].slice(0, 3)}</small></span>${off && !e ? `<i class="off">Holiday — ${esc(off)}</i>` : STEPS.map(([, c]) => `<span class="dc ${c}">${names(e && e[c])}</span>`).join('')}</div>`;
+    }).join('')}</div>`;
+  } else {
+    const first = plus(picked, -weekday(picked)), week = [0, 1, 2, 3, 4, 5, 6].map((n) => plus(first, n)), e = map[picked] || {}, off = closedDay(picked);
+    const rows = STEPS.flatMap(([, c, , t]) => (e[c] || []).map((i) => `<button class="erow" data-e="${esc(i.key || '')}" data-name="${esc(i.name)}"><span class="lg" aria-hidden="true">${esc(i.name[0])}${i.logo ? `<img src="${esc(i.logo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ''}</span><span class="who"><b>${esc(i.name)}</b><small>${i.sme ? 'SME' : 'Mainboard'} · ${day(i.open)} – ${day(i.close)}</small></span><span class="tag ${c}">${t}</span></button>`));
+    html = `<section class="pcard week"><div class="dnav"><h3>${monthName(picked.slice(0, 7))}</h3>${picked === now ? '' : '<button class="btn" data-now="1">Today</button>'}${ARROWS('week')}</div><div class="wdays">${week.map((d) => `<button data-day="${d}" aria-pressed="${d === picked}" class="${d === now ? 'now' : ''} ${closedDay(d) ? 'free' : ''}" aria-label="${longDay(d)}"><small>${DAYS[weekday(d)].slice(0, 3)}</small><b>${Number(d.slice(8))}</b><span class="dots">${STEPS.map(([, c]) => (dig(map, d, c) ? `<i class="${c}"></i>` : '')).join('')}</span></button>`).join('')}</div></section>
+    <div class="dnav small"><h3>${longDay(picked)}</h3>${rows.length ? '<button class="ic" data-ics="1" aria-label="Save to the phone calendar"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14"/></svg></button><button class="ic" data-share="1" aria-label="Share"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="m8.7 10.9 6.1-3.6M8.7 13.1l6.1 3.6"/></svg></button>' : ''}</div>
+    ${rows.length ? `<section class="pcard flush">${rows.join('')}</section>` : `<section class="pcard none2"><b>${off ? `Holiday — ${esc(off)}` : 'No IPO events'}</b><p>${off ? 'The stock market is closed on this day.' : 'Nothing opens, closes, is allotted or lists on this day.'}</p></section>`}`;
+  }
+  $('diaryBody').innerHTML = `<div class="dtop">${tabs}${top}</div>${html}<p class="note">Current IPOs come from the same checked list as the rest of the app, older ones and holidays from NSE. For older IPOs NSE publishes no allotment date. New dates appear by themselves.</p>`; fx('toggles');
+}
+const toToday = () => { const r = $('diaryBody').querySelector('.drow.now'); $('diary').scrollTop = r ? Math.max(0, r.offsetTop - $('diary').clientHeight * .5) : 0; };
+async function loadEv() { if (Date.now() - evAt < 18e5) return; try { const j = await api('/api/events'); if (Array.isArray(j.ipos)) { ev = j; evAt = Date.now(); store.set('ev', j); if ($('diary').open) { const y = $('diary').scrollTop; diaryHtml(); $('diary').scrollTop = y; } } } catch (e) { /* the stored dates stay */ } }
+function openDiary(key, quiet) { month = picked = ''; $('diaryBody').arrived = null; diaryHtml(); show($('diary'), '', quiet); if (diaryTab === 'cal') toToday(); arrive('diary', 'x', true); loadEv(); }
+const eventText = (d) => { const e = byDay()[d] || {}; return `IPO events on ${longDay(d)}\n` + STEPS.filter(([, c]) => e[c]).map(([, c, , t]) => `${t}: ${e[c].map((i) => i.name).join(', ')}`).join('\n'); };
+function saveIcs(d) { // one all-day entry for each event; the phone's own calendar opens the file
+  const e = byDay()[d] || {}, flat = (x) => x.replace(/-/g, ''), safe = (t) => t.replace(/([,;\\])/g, '\\$1');
+  const lines = STEPS.flatMap(([, c, , t]) => (e[c] || []).flatMap((i) => ['BEGIN:VEVENT', `UID:${flat(d)}-${c}-${i.name.replace(/\W/g, '')}@gmpboard`, `DTSTAMP:${flat(today())}T000000Z`, `DTSTART;VALUE=DATE:${flat(d)}`, `DTEND;VALUE=DATE:${flat(plus(d, 1))}`, `SUMMARY:${safe(`${i.name} IPO: ${t}`)}`, 'END:VEVENT']));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GMP Board//EN', ...lines, 'END:VCALENDAR', ''].join('\r\n')], { type: 'text/calendar' }));
+  a.download = `ipo-events-${d}.ics`; $('diaryBody').appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Open the file to add it to your calendar');
+}
+$('diary').onclick = (e) => {
+  if (e.target === $('diary')) return hide($('diary'));
+  const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
+  if (s.a === 'close') return hide($('diary'));
+  if (s.e !== undefined) { const i = s.e && rowOf(s.e); if (i) return openSheet(i.key); const o = dated().find((x) => x.name === s.name); return toast(o ? `${o.name}: ${day(o.open)} – ${day(o.close)}${o.listing ? `, listed ${day(o.listing)}` : ''}` : s.name); }
+  if (s.ics) return saveIcs(picked);
+  if (s.share) { const t = eventText(picked), link = location.origin + '/calendar'; if (navigator.share) navigator.share({ title: 'IPO events', text: t, url: link }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(`${t}\n${link}`).then(() => toast('Copied')); return; }
+  if (s.d) { diaryTab = s.d; store.set('diaryTab', diaryTab); } else if (s.day) picked = s.day; else if (s.now) month = picked = '';
+  else if (s.step) { if (diaryTab === 'cal') { const d = new Date(month + '-15'); d.setUTCMonth(d.getUTCMonth() + Number(s.step)); month = d.toISOString().slice(0, 7); } else picked = plus(picked, 7 * s.step); }
+  const y = $('diary').scrollTop; diaryHtml(); if (diaryTab === 'cal' && (s.d || s.now)) toToday(); else $('diary').scrollTop = s.step && diaryTab === 'cal' ? 0 : y;
+};
+$('dates').onclick = () => openDiary();
+
+/* ---------- notifications: the bell and the phone ---------- */
+let bell = store.get('bell', { key: null, notes: [] }), notesAt = 0, seenAt = store.get('bellSeen', ''), pushBusy = false, pushSay = '';
+if (!seenAt) { seenAt = new Date(Date.now() - 864e5).toISOString(); store.set('bellSeen', seenAt); }
+const SIGNS = { soon: ['k-soon', '<rect x="4" y="5.5" width="16" height="15" rx="3.5"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/>'], open: ['k-open', '<path d="M5 12.5 10 17.5 19 7.5"/>'], close: ['k-close', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'], allot: ['k-allot', '<path d="M4 7h16v4a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v11"/>'], list: ['k-list', '<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>'], price: ['k-list', '<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>'] };
+function countNotes() { const n = bell.notes.filter((x) => x.at > seenAt).length, c = $('ringCount'); c.hidden = !n; c.textContent = n > 9 ? '9+' : n; $('ring').setAttribute('aria-label', n ? `Notifications, ${n} new` : 'Notifications'); }
+async function loadNotes() {
+  notesAt = Date.now();
+  try {
+    const j = await api('/api/notify'); if (!Array.isArray(j.notes)) return;
+    const newest = dig(bell.notes, 0, 'at') || '', fresh = newest ? j.notes.filter((n) => n.at > newest) : []; bell = j; store.set('bell', j); countNotes();
+    if ($('bell').open) bellHtml(); else if (fresh.length && !document.hidden) toast(fresh.length === 1 ? fresh[0].title : `${fresh.length} new notifications`);
+  } catch (e) { /* the stored ones stay */ }
+}
+const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1), installed = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
+function pushState() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !window.Notification) return isApple && !installed() ? 'ios' : 'none';
+  return Notification.permission === 'denied' ? 'denied' : store.get('push', false) && Notification.permission === 'granted' ? 'on' : 'off';
+}
+const PUSH = { on: ['Phone notifications are on', 'You get a message when an IPO opens, closes, is allotted or lists, also while the app is closed.'], off: ['Get notifications on this phone', 'A message when an IPO opens, closes, is allotted or lists, also while the app is closed.'], denied: ['Notifications are blocked', 'Tap the icon beside the address, open the permissions of this site and allow notifications. Then come back here.'], ios: ['First add the app to the Home Screen', 'On iPhone: tap Share, then Add to Home Screen, and open GMP Board from there. Then turn notifications on here.'], none: ['Not possible in this browser', 'Open the app in Chrome, Edge, Firefox or Safari to get messages on the phone. The list below works everywhere.'] };
+function bellHtml() {
+  const s = pushState(), [head, text] = PUSH[s], groups = []; for (const n of bell.notes) { const d = new Date(Date.parse(n.at) + 198e5).toISOString().slice(0, 10), g = groups[groups.length - 1]; if (g && g.d === d) g.l.push(n); else groups.push({ d, l: [n] }); }
+  $('bellBody').innerHTML = `<section class="pcard pushcard ${s}"><b>${head}</b><p>${esc(pushSay || text)}</p>${s === 'off' ? `<button class="btn main" data-push="on" ${pushBusy ? 'disabled' : ''}>${pushBusy ? `${spinner}Turning on…` : 'Turn on'}</button>` : s === 'on' ? '<div class="bt"><button data-push="test">Send a test</button><button data-push="off">Turn off</button></div>' : ''}</section>
+  ${groups.length ? groups.map((g) => `<h4>${g.d === today() ? 'Today' : g.d === plus(today(), -1) ? 'Yesterday' : longDay(g.d)}</h4><section class="pcard flush">${g.l.map((n) => `<button class="nrow ${n.at > bellFrom ? 'new' : ''}" data-url="${esc(n.url)}"><span class="sign ${(SIGNS[n.kind] || SIGNS.soon)[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${(SIGNS[n.kind] || SIGNS.soon)[1]}</svg></span><span class="who"><b>${esc(n.title)}</b><small>${esc(n.body)}</small></span><time>${clockOf(n.at)}</time></button>`).join('')}</section>`).join('') : '<section class="pcard none2"><b>No notifications yet</b><p>They are kept here for 30 days.</p></section>'}`;
+}
+let bellFrom = seenAt; // what was new when the page was opened stays marked until it is closed
+function openBell(key, quiet) {
+  bellFrom = seenAt; pushSay = ''; $('bellBody').arrived = null; bellHtml(); show($('bell'), '', quiet); arrive('bell', 'x', true); loadNotes().then(seen); seen();
+}
+function seen() { if (!$('bell').open || !bell.notes.length) return; seenAt = bell.notes[0].at > seenAt ? bell.notes[0].at : seenAt; store.set('bellSeen', seenAt); countNotes(); }
+const within = (job, ms) => Promise.race([job, new Promise((_, no) => setTimeout(() => no(new Error('late')), ms))]);
+const keyBytes = (k) => Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((k.length + 3) % 4)), (c) => c.charCodeAt(0));
+/** Signs this phone up at its push service and tells the server the address. Also done quietly at each start, because such an address can expire. */
+async function signUp() {
+  if (!bell.key) await loadNotes(); if (!bell.key) throw new Error('server');
+  const reg = await within(navigator.serviceWorker.ready, 10000), key = keyBytes(bell.key); let sub = await reg.pushManager.getSubscription();
+  const old = sub && sub.options && sub.options.applicationServerKey; if (sub && old && String(new Uint8Array(old)) !== String(key)) { await sub.unsubscribe(); sub = null; }
+  sub = sub || await within(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }), 45000);
+  await api('/api/notify', { action: 'on', sub: sub.toJSON() }); store.set('push', true); return sub;
+}
+async function pushAct(what) {
+  if (pushBusy) return; pushBusy = true; pushSay = ''; bellHtml();
+  try {
+    if (what === 'on') { const p = await Notification.requestPermission(); if (p === 'granted') { await signUp(); toast('Notifications are on'); } else pushSay = p === 'denied' ? '' : 'Tap Turn on again and choose Allow.'; }
+    else {
+      const reg = await within(navigator.serviceWorker.ready, 10000), sub = await reg.pushManager.getSubscription();
+      if (what === 'test') { const s = sub || await signUp(), j = await api('/api/notify', { action: 'test', endpoint: s.endpoint }); toast(j.sent ? 'Sent. It arrives in a moment.' : 'Could not be sent. Turn notifications off and on again.'); }
+      else { store.set('push', false); if (sub) { await api('/api/notify', { action: 'off', endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); } toast('Notifications are off'); }
+    }
+  } catch (e) { pushSay = navigator.brave ? 'Brave blocks this at first. Open brave://settings/privacy, switch on "Use Google services for push messaging", restart Brave and try again.' : `That did not work. ${/server|reach|answer/i.test(e.message) ? 'The server did not answer.' : 'The browser refused.'} Please try again.`; }
+  pushBusy = false; bellHtml();
+}
+$('bell').onclick = (e) => {
+  if (e.target === $('bell')) return hide($('bell'));
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a === 'close') return hide($('bell')); if (b.dataset.a === 'refresh') return loadNotes().then(seen); if (b.dataset.push) return pushAct(b.dataset.push);
+  if (b.dataset.url) { const [first, name] = b.dataset.url.split('/').filter(Boolean), id = Object.keys(PAGES).find((k) => PAGES[k] === first), i = merged().find((x) => x.slug === name); if (id && i && allowed(id, i)) openPage(id, i.key); else toast('This IPO is no longer in the list.'); }
+};
+$('ring').onclick = () => openBell();
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (dig(e.data, 'note')) loadNotes(); });
+countNotes(); setTimeout(() => { if (pushState() === 'on') signUp().catch(() => {}); }, 6000);
 let infoBusy = null, infoKey = null, infoErr = '';
 const infoData = {}; // key → details, with the second source under .extra
 const shortDay = once((d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }));
@@ -876,33 +1015,37 @@ document.addEventListener('click', (e) => { // links to other sites: say so at o
 addEventListener('online', () => refresh()); addEventListener('offline', () => toast('You are offline. Showing the last figures.'));
 const layers = []; // open dialogs, lowest first; history has one entry for each
 /* ---------- addresses: every tab and every page of an IPO has its own ---------- */
-const PATHS = { upcoming: 'upcoming', open: 'open-closed', listed: 'allotted-listed', watch: 'watchlist', pan: 'pan' }, PAGES = { sheet: 'ipo', info: 'more-info', subs: 'subscription', allot: 'allotment' };
+const PATHS = { upcoming: 'upcoming', open: 'open-closed', listed: 'allotted-listed', watch: 'watchlist', pan: 'pan' }, PAGES = { sheet: 'ipo', info: 'more-info', subs: 'subscription', allot: 'allotment' }, PLAIN = { diary: 'calendar', bell: 'notifications' }; // PLAIN: pages that do not belong to one IPO
 const rowOf = (key) => merged().find((i) => i.key === key);
-const topPage = () => layers.filter((d) => PAGES[d.id]).pop();
+const canOpen = (x) => !!(PLAIN[x[0]] || (PAGES[x[0]] && rowOf(x[1])));
+const topPage = () => layers.filter((d) => PAGES[d.id] || PLAIN[d.id]).pop();
 /** Writes the address and the title of what is on the screen; push = true makes a new step for the Back button. */
 function mark(push) {
   const d = topPage(), i = d && rowOf(d.at);
-  history[push ? 'pushState' : 'replaceState']({ tab, stack: layers.map((x) => [x.id, x.at || '']) }, '', d ? `/${PAGES[d.id]}/${dig(i, 'slug') || d.at}` : '/' + PATHS[tab]);
+  history[push ? 'pushState' : 'replaceState']({ tab, stack: layers.map((x) => [x.id, x.at || '']) }, '', d ? (PLAIN[d.id] ? '/' + PLAIN[d.id] : `/${PAGES[d.id]}/${dig(i, 'slug') || d.at}`) : '/' + PATHS[tab]);
   entitle();
 }
 function entitle() {
   const d = topPage(), i = d && rowOf(d.at), kind = d && { sheet: '', info: ' – More Info', subs: ' – Subscription', allot: ' – Allotment' }[d.id];
-  document.title = (i ? i.name + kind : TABS.find((t) => t[0] === tab)[1]) + ' · GMP Board';
+  document.title = (d && PLAIN[d.id] ? { diary: 'Calendar', bell: 'Notifications' }[d.id] : i ? i.name + kind : TABS.find((t) => t[0] === tab)[1]) + ' · GMP Board';
 }
-const openPage = (id, key, quiet) => ({ sheet: openSheet, info: openInfo, subs: openSubs, allot: openAllot }[id](key, quiet));
+const openPage = (id, key, quiet) => ({ sheet: openSheet, info: openInfo, subs: openSubs, allot: openAllot, diary: openDiary, bell: openBell }[id](key, quiet));
 let wanted = null; // the page the address asks for, until the list with that IPO is here
 {
   const s = history.state, [first, name] = location.pathname.split('/').filter(Boolean), is = (o) => Object.keys(o).find((k) => o[k] === first);
-  if (s && s.stack && PATHS[s.tab]) { tab = s.tab; wanted = { stack: s.stack.filter((x) => PAGES[x[0]]) }; } // a reload: the steps below are still there
+  if (s && s.stack && PATHS[s.tab]) { tab = s.tab; wanted = { stack: s.stack.filter((x) => PAGES[x[0]] || PLAIN[x[0]]) }; } // a reload: the steps below are still there
   else if (name && is(PAGES)) wanted = { id: is(PAGES), name };
+  else if (is(PLAIN)) { const last = store.get('tab', ''); tab = PATHS[last] ? last : tab; wanted = { id: is(PLAIN), plain: true }; }
   else { const last = store.get('tab', ''); tab = is(PATHS) || (!first && PATHS[last] ? last : tab); mark(false); } // the plain address opens the tab used last
 }
+const allowed = (id, i) => id === 'sheet' || (id === 'info' ? !!i.slug : id === 'allot' ? canAllot(i) : canSubs(i));
 /** Opens the wanted page as soon as its IPO is known. sure = true: the list is up to date, so an unknown IPO really is not there. */
 function land(sure) {
   if (!wanted) return;
   const w = wanted, i = w.id && merged().find((x) => x.slug === w.name || x.key === w.name);
-  if (w.stack && w.stack.every((x) => rowOf(x[1]))) { wanted = null; for (const [id, key] of w.stack) openPage(id, key, true); return mark(false); }
-  if (i && (w.id === 'sheet' || (w.id === 'info' ? i.slug : w.id === 'allot' ? canAllot(i) : canSubs(i)))) {
+  if (w.plain) { wanted = null; mark(false); return openPage(w.id, ''); }
+  if (w.stack && w.stack.every(canOpen)) { wanted = null; for (const [id, key] of w.stack) openPage(id, key, true); return mark(false); }
+  if (i && allowed(w.id, i)) {
     wanted = null; const t = i.stage === 'Upcoming' ? 'upcoming' : DONE.includes(i.stage) ? 'listed' : 'open';
     if (t !== tab) goTab(t, true);
     mark(false); return openPage(w.id, i.key); // the tab lies below, so Back leads to the list
@@ -917,7 +1060,7 @@ function hide(d) {
 }
 let settled = 0; // taps meant for the page before must not press something on the page that just appeared
 function show(d, key, quiet) { d.at = key; if (d.open) return; settled = Date.now() + 400; layers.push(d); document.documentElement.classList.add('locked'); if (!quiet) mark(true); d.showModal(); d.scrollTop = 0; }
-for (const id of ['sheet', 'info', 'subs', 'notice', 'allot', 'card']) $(id).addEventListener('close', () => {
+for (const id of ['sheet', 'info', 'subs', 'notice', 'allot', 'card', 'diary', 'bell']) $(id).addEventListener('close', () => {
   if ($(id).open) return; // opened again meanwhile
   settled = Date.now() + 300; if (![...document.querySelectorAll('dialog')].some((d) => d.open)) document.documentElement.classList.remove('locked');
   if ($('toast').parentNode === $(id)) document.body.appendChild($('toast'));
@@ -925,7 +1068,7 @@ for (const id of ['sheet', 'info', 'subs', 'notice', 'allot', 'card']) $(id).add
   const n = layers.length - k; layers.splice(k); history.go(-n);
 });
 addEventListener('popstate', () => { // Back and Forward: closes and opens what lies between here and there
-  const s = history.state || {}, want = (s.stack || []).filter((x) => PAGES[x[0]] && rowOf(x[1])); let same = 0; wanted = null;
+  const s = history.state || {}, want = (s.stack || []).filter(canOpen); let same = 0; wanted = null;
   while (same < layers.length && same < want.length && layers[same].id === want[same][0]) same++;
   while (layers.length > same) { const d = layers.pop(); if (want.some((x) => x[0] === d.id)) d.close(); else hide(d); }
   if (PATHS[s.tab] && s.tab !== tab) { goTab(s.tab, true); store.set('tab', s.tab); }
@@ -994,7 +1137,7 @@ $('sheet').onclick = (e) => {
   sheet(); const b = $('sheetBody').querySelector(`[data-a="${a}"]`); if (b) b.focus();
 };
 render(); land(false);
-const after = () => { land(!failed); keepFresh(); };
+const after = () => { land(!failed); keepFresh(); if (Date.now() - notesAt > 18e4) loadNotes(); };
 refresh().then(after); calendar();
 // Nobody has to press anything: every minute, 15 s after a failure or while checks are still running, and whenever the app comes back to the front.
 let again = 0;

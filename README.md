@@ -37,7 +37,14 @@ The app shows the error and tries again by itself.
 - `store:` in the Vercel logs: the database did not answer; the app goes on without it.
 
 ## Addresses
-Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, `/pan`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`, `/allotment/<name>`. `/` leads to the tab used last (`/open-closed` on the first visit). The chosen board and sort order are remembered on the device. All of them are `public/index.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES` in `index.html`.
+Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, `/pan`, `/calendar`, `/notifications`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`, `/allotment/<name>`. `/` leads to the tab used last (`/open-closed` on the first visit). The chosen board and sort order are remembered on the device. All of them are `public/index.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES`/`PLAIN` in `index.html`.
+
+## Calendar and notifications
+- Calendar: current IPOs from the checked list, about a year of older ones and the market holidays from NSE (`/api/events`). NSE publishes no allotment dates, so older IPOs have none.
+- Events (`lib/notify.js`): dates announced, opens, closes, allotment out, lists today, listed at a price. Only confirmed facts. Each is written once to the table `gmp_note` (45 days) and shown behind the bell.
+- Messages to phones use Web Push. The key pair is made on the first start and kept in `gmp_secret`; addresses of phones are in `gmp_push` (no name, no PAN). Several IPOs of one kind make one message.
+- Vercel's timer calls `/api/tick` twice an hour from 8:30 am to 11:30 pm IST (30 daily jobs, because the free plan allows each job once a day, at any minute of its hour). Every opening of the app does the same check.
+- A local run uses tables named `gmp_dev_…` and never messages real phones.
 
 ## Look and movement
 - `public/index.html` is the whole app. `public/motion.js` holds the 3D chart (plain WebGL, no library) and all animation. The app works without it, and on slow phones or with "reduce motion" switched on it uses a light version by itself.
