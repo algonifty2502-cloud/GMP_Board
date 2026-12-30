@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import allotment from '../api/allotment.js';
-import { checkAllotment, PAN, parseBigshare, parseKfin, parseMufg, resetChecks } from '../lib/check.js';
-import { resetListings } from '../lib/listings.js';
+import { checkAllotment, PAN, parseBigshare, parseKfin, parseMufg, parseSkyline, resetChecks } from '../lib/check.js';
+import { allotmentUrl, resetListings } from '../lib/listings.js';
 import { resetSource } from '../lib/source.js';
 import { useStore } from '../lib/store.js';
 import { mockFetch } from './fixtures.js';
@@ -24,6 +24,14 @@ test('Bigshare and KFin answers', () => {
   assert.equal(parseBigshare({ Status: 'NOTFOUND' }).status, 'none'); assert.equal(parseBigshare({ Status: 'RATELIMIT' }).status, 'busy'); assert.equal(parseBigshare({ Status: 'OK', ALLOTED: 'SOMETHING NEW' }).status, 'error');
   assert.equal(parseBigshare({ Status: 'OK', MatchCount: 2, APPLIED: '1', ALLOTED: '0', Records: [{ APPLIED: '10', ALLOTED: '0' }, { APPLIED: '10', ALLOTED: '10' }] }).allotted, 10);
   assert.deepEqual(parseKfin({ data: [{ App_Shares: '50', All_Shares: '0' }] }), { status: 'not', allotted: 0, applied: 50 }); assert.equal(parseKfin([{ App_Shares: 50, All_Shares: 50 }]).status, 'allotted'); assert.equal(parseKfin({ message: 'x' }).status, 'error');
+});
+test('Skyline: read only when the column is unmistakable; the Integrated link leads to the public page', () => {
+  const page = (head, ...rows) => `<div class="tablediv"><table class="searchapp"><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`, head = ['Name', 'Shares Applied', 'Application Amount', 'Shares Alloted', 'Amount Adjusted', 'Reason for Non Allotment'];
+  assert.deepEqual(parseSkyline(page(head, ['X', '1,200', '1,29,600', '1,200', '1,29,600', ''])), { status: 'allotted', allotted: 1200, applied: 1200 });
+  assert.deepEqual(parseSkyline(page(head, ['X', '1200', '129600', '0', '0', 'Lottery'])), { status: 'not', allotted: 0, applied: 1200 });
+  assert.equal(parseSkyline('<p class="error_message"> No record found.<br></p>').status, 'none'); assert.equal(parseSkyline(page(head, ['X', '1200', '', '', '', ''])).status, 'error');
+  assert.equal(parseSkyline(page(['Name', 'Status'], ['X', 'Allotted'])).status, 'error'); assert.equal(parseSkyline('<p>Maintenance</p>').status, 'error');
+  assert.equal(allotmentUrl('Integrated Registry Management Services Pvt.Ltd.'), 'https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx');
 });
 test('check: right company, not published yet, gone, other registrar, registrar down', async () => {
   resetChecks(); const sent = [];

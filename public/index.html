@@ -637,7 +637,7 @@ function arrive(id, key, ready) { const b = $(id + 'Body'); if (ready && $(id).o
 function openSubs(key, quiet) { subsKey = key; $('subsBody').arrived = null; subsErr = ''; subsMode = 'times'; subsHtml(); show($('subs'), key, quiet); $('subs').scrollTop = 0; arrive('subs', key, subsData[key]); loadSubs(); }
 /* ---------- PAN cards and allotment: both stay on this device ---------- */
 let pans = store.get('pans', []), found = store.get('panResults', {}), dropping = null, bare = null, allotKey = null, allotRun = 0, asking = null;
-const PAN = /^[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z]$/, AUTO = /mufg|link ?intime|bigshare|kfin/i; // the registrars in lib/check.js
+const PAN = /^[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z]$/, AUTO = /mufg|link ?intime|bigshare|kfin|skyline/i; // the registrars in lib/check.js
 const hidden = (p) => p.slice(0, 3) + '••••' + p.slice(-3);
 const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>', BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5"/></svg>';
 function pansHtml() {
