@@ -847,7 +847,9 @@ function acctHtml() {
     : `<section class="pcard none2"><b>Log in once</b><p>With your Google account. After that you stay logged in on this device, and your watchlist is the same on your phone and computer.</p>${canLogin ? `<button class="google" data-m="login">${GOOGLE}<span>Continue with Google</span></button>` : '<p>Login is not available right now.</p>'}<p>The app works without a login, too.</p></section>`;
   $('acctBody').innerHTML += '<p class="note">We get your name, email address and photo from Google, never your password. PANs are not part of the account: they stay on this device. <a href="/privacy">Privacy</a></p>';
 }
+let meAt = store.get('meAt', 0);
 async function loadMe() {
+  store.set('meAt', meAt = Date.now());
   try {
     const j = await api('/api/me'); canLogin = !!j.enabled; store.set('canLogin', canLogin);
     if (!canLogin && mine) return; // the server is set up differently at the moment: nothing is thrown away
@@ -883,20 +885,23 @@ $('acct').onclick = async (e) => {
   }
 };
 $('mine').onclick = () => openAcct();
-acctButton(); loadMe();
+/** Asks for the account at the start, but for somebody logged in at most every 15 minutes, unless the watchlist is on the screen. */
+function checkMe() { let signing = false; try { signing = !!sessionStorage.getItem('signing'); } catch (e) { /* no storage */ } if (!mine || signing || store.get('watchNew', false) || Date.now() - meAt > (tab === 'watch' ? 12e4 : 9e5)) loadMe(); }
+acctButton(); setTimeout(checkMe, 0); // once the tab is known
 
 /* ---------- notifications: the bell and the phone ---------- */
-let bell = store.get('bell', { key: null, notes: [] }), notesAt = 0, seenAt = store.get('bellSeen', ''), pushBusy = false, pushSay = '';
+let bell = store.get('bell', { key: null, notes: [] }), notesAt = 0, seenAt = store.get('bellSeen', ''), pushBusy = false, pushSay = '', bellWait = false;
 if (!seenAt) { seenAt = new Date(Date.now() - 864e5).toISOString(); store.set('bellSeen', seenAt); }
 const SIGNS = { soon: ['k-soon', '<rect x="4" y="5.5" width="16" height="15" rx="3.5"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/>'], open: ['k-open', '<path d="M5 12.5 10 17.5 19 7.5"/>'], close: ['k-close', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'], allot: ['k-allot', '<path d="M4 7h16v4a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v11"/>'], list: ['k-list', '<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>'], price: ['k-list', '<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>'] };
 function countNotes() { const n = bell.notes.filter((x) => x.at > seenAt).length, c = $('ringCount'); c.hidden = !n; c.textContent = n > 9 ? '9+' : n; $('ring').setAttribute('aria-label', n ? `Notifications, ${n} new` : 'Notifications'); }
-async function loadNotes() {
-  notesAt = Date.now();
+async function loadNotes(looking) { // looking: somebody is looking, or a message has just come
+  notesAt = Date.now(); bellWait = true;
   try {
-    const j = await api('/api/notify'); if (!Array.isArray(j.notes)) return;
+    const j = await api('/api/notify' + (looking ? '?fresh=1' : '')); if (!Array.isArray(j.notes)) return;
     const newest = dig(bell.notes, 0, 'at') || '', fresh = newest ? j.notes.filter((n) => n.at > newest) : []; bell = j; store.set('bell', j); countNotes();
-    if ($('bell').open) bellHtml(); else if (fresh.length && !document.hidden) toast(fresh.length === 1 ? fresh[0].title : `${fresh.length} new notifications`);
+    if ($('bell').open) { bellWait = false; bellHtml(); } else if (fresh.length && !document.hidden) toast(fresh.length === 1 ? fresh[0].title : `${fresh.length} new notifications`);
   } catch (e) { /* the stored ones stay */ }
+  if (bellWait) { bellWait = false; if ($('bell').open) bellHtml(); }
 }
 const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1), installed = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
 function pushState() {
@@ -907,22 +912,22 @@ const PUSH = { on: ['Phone notifications are on', 'You get a message when an IPO
 function bellHtml() {
   const s = pushState(), [head, text] = PUSH[s], groups = []; for (const n of bell.notes) { const d = new Date(Date.parse(n.at) + 198e5).toISOString().slice(0, 10), g = groups[groups.length - 1]; if (g && g.d === d) g.l.push(n); else groups.push({ d, l: [n] }); }
   $('bellBody').innerHTML = `<section class="pcard pushcard ${s}"><b>${head}</b><p>${esc(pushSay || text)}</p>${s === 'off' ? `<button class="btn main" data-push="on" ${pushBusy ? 'disabled' : ''}>${pushBusy ? `${spinner}Turning on…` : 'Turn on'}</button>` : s === 'on' ? '<div class="bt"><button data-push="test">Send a test</button><button data-push="off">Turn off</button></div>' : ''}</section>
-  ${groups.length ? groups.map((g) => `<h4>${g.d === today() ? 'Today' : g.d === plus(today(), -1) ? 'Yesterday' : longDay(g.d)}</h4><section class="pcard flush">${g.l.map((n) => `<button class="nrow ${n.at > bellFrom ? 'new' : ''}" data-url="${esc(n.url)}"><span class="sign ${(SIGNS[n.kind] || SIGNS.soon)[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${(SIGNS[n.kind] || SIGNS.soon)[1]}</svg></span><span class="who"><b>${esc(n.title)}</b><small>${esc(n.body)}</small></span><time>${clockOf(n.at)}</time></button>`).join('')}</section>`).join('') : '<section class="pcard none2"><b>No notifications yet</b><p>They are kept here for 30 days.</p></section>'}`;
+  ${groups.length ? groups.map((g) => `<h4>${g.d === today() ? 'Today' : g.d === plus(today(), -1) ? 'Yesterday' : longDay(g.d)}</h4><section class="pcard flush">${g.l.map((n) => `<button class="nrow ${n.at > bellFrom ? 'new' : ''}" data-url="${esc(n.url)}"><span class="sign ${(SIGNS[n.kind] || SIGNS.soon)[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${(SIGNS[n.kind] || SIGNS.soon)[1]}</svg></span><span class="who"><b>${esc(n.title)}</b><small>${esc(n.body)}</small></span><time>${clockOf(n.at)}</time></button>`).join('')}</section>`).join('') : bellWait ? `<section class="pcard none2" role="status">${spinner}<p>Getting the notifications…</p></section>` : '<section class="pcard none2"><b>No notifications yet</b><p>They are kept here for 30 days.</p></section>'}`;
 }
 let bellFrom = seenAt; // what was new when the page was opened stays marked until it is closed
 function openBell(key, quiet) {
-  bellFrom = seenAt; pushSay = ''; $('bellBody').arrived = null; bellHtml(); show($('bell'), '', quiet); arrive('bell', 'x', true); loadNotes().then(seen); seen();
+  bellFrom = seenAt; pushSay = ''; $('bellBody').arrived = null; bellHtml(); show($('bell'), '', quiet); arrive('bell', 'x', true); loadNotes(true).then(seen); seen();
 }
 function seen() { if (!$('bell').open || !bell.notes.length) return; seenAt = bell.notes[0].at > seenAt ? bell.notes[0].at : seenAt; store.set('bellSeen', seenAt); countNotes(); }
 const within = (job, ms) => Promise.race([job, new Promise((_, no) => setTimeout(() => no(new Error('late')), ms))]);
 const keyBytes = (k) => Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((k.length + 3) % 4)), (c) => c.charCodeAt(0));
-/** Signs this phone up at its push service and tells the server the address. Also done quietly at each start, because such an address can expire. */
+/** Signs this phone up at its push service and tells the server the address. Repeated quietly once a day, or when the address has changed. */
 async function signUp() {
   if (!bell.key) await loadNotes(); if (!bell.key) throw new Error('server');
   const reg = await within(navigator.serviceWorker.ready, 10000), key = keyBytes(bell.key); let sub = await reg.pushManager.getSubscription();
   const old = sub && sub.options && sub.options.applicationServerKey; if (sub && old && String(new Uint8Array(old)) !== String(key)) { await sub.unsubscribe(); sub = null; }
   sub = sub || await within(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }), 45000);
-  await api('/api/notify', { action: 'on', sub: sub.toJSON() }); store.set('push', true); return sub;
+  await api('/api/notify', { action: 'on', sub: sub.toJSON() }); store.set('push', true); store.set('pushAt', { at: Date.now(), to: sub.endpoint }); return sub;
 }
 async function pushAct(what) {
   if (pushBusy) return; pushBusy = true; pushSay = ''; bellHtml();
@@ -939,12 +944,15 @@ async function pushAct(what) {
 $('bell').onclick = (e) => {
   if (e.target === $('bell')) return hide($('bell'));
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.a === 'close') return hide($('bell')); if (b.dataset.a === 'refresh') return loadNotes().then(seen); if (b.dataset.push) return pushAct(b.dataset.push);
+  if (b.dataset.a === 'close') return hide($('bell')); if (b.dataset.a === 'refresh') return loadNotes(true).then(seen); if (b.dataset.push) return pushAct(b.dataset.push);
   if (b.dataset.url) { const [first, name] = b.dataset.url.split('/').filter(Boolean), id = Object.keys(PAGES).find((k) => PAGES[k] === first), i = merged().find((x) => x.slug === name); if (id && i && allowed(id, i)) openPage(id, i.key); else toast('This IPO is no longer in the list.'); }
 };
 $('ring').onclick = () => openBell();
-if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (dig(e.data, 'note')) loadNotes(); });
-countNotes(); setTimeout(() => { if (pushState() === 'on') signUp().catch(() => {}); }, 6000);
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (dig(e.data, 'note')) loadNotes(true); });
+countNotes(); setTimeout(async () => {
+  if (pushState() !== 'on') return;
+  try { const sub = await (await within(navigator.serviceWorker.ready, 10000)).pushManager.getSubscription(), last = store.get('pushAt', {}); if (!sub || last.to !== sub.endpoint || Date.now() - last.at > 864e5) await signUp(); } catch (e) { /* next time */ }
+}, 6000);
 let infoBusy = null, infoKey = null, infoErr = '';
 const infoData = {}; // key → details, with the second source under .extra
 const shortDay = once((d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }));
@@ -1131,7 +1139,7 @@ addEventListener('popstate', () => { // Back and Forward: closes and opens what 
   entitle();
 });
 function goTab(t, quiet) {
-  const moved = t !== tab; if (!quiet) wanted = null;
+  const moved = t !== tab; if (!quiet) wanted = null; if (moved && t === 'watch' && mine) setTimeout(checkMe, 0);
   const order = TABS.map((x) => x[0]), from = order.indexOf(tab);
   tab = t; $('out').shown = null; scrollTo(0, 0); render(true); fx('tab', from, order.indexOf(t)); if (moved && !quiet) { mark(true); store.set('tab', t); }
 }

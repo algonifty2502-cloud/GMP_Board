@@ -28,6 +28,7 @@ Everything updates by itself; nothing is entered by hand. A figure is shown only
 - Allotment chance is an estimate (applications ÷ winners) until the published result from chittorgarh.com replaces it.
 - The open app asks every minute, after 15 seconds if something failed. Live figures older than 15 minutes disappear.
 - What has been checked is kept in the Neon database (table `gmp_state`, 45 days), because Vercel's servers are short-lived. Without `DATABASE_URL` the app still works, but each new server checks everything again.
+- Neon's free plan counts the hours in which the database is awake (it sleeps after 5 quiet minutes). So confirmed results are written at once and everything else at most every 30 minutes; open apps do not reach the database, except to log in, change the watchlist or open the bell.
 - Optional: set `IPOGURU_API_KEY` (free key from ipoguru.in/developer/login) to add upcoming IPOs and the lower price band. That API has no GMP.
 
 ## If it stops loading

@@ -38,8 +38,8 @@ test('notify: written and sent once, dead phones are forgotten, others stay', as
   useDelivery(async (s, text) => { if (s.endpoint === 'gone') throw Object.assign(new Error('x'), { statusCode: 410 }); if (s.endpoint === 'busy') throw Object.assign(new Error('x'), { statusCode: 500 }); sent.push(JSON.parse(text)); });
   assert.deepEqual(await notify([row({})], at('09:00')), { fresh: 1, sent: 1 }); assert.deepEqual(await notify([row({})], at('09:30')), { fresh: 0, sent: 0 });
   resetNotify(); assert.deepEqual(await notify([row({})], at('09:40')), { fresh: 0, sent: 0 }, 'another server does not send it again'); assert.equal(sent.length, 1); assert.deepEqual([...db.push.keys()], ['one', 'busy']);
-  const n = await notes(); assert.equal(n.notes.length, 1); assert.equal(n.key, db.secret.get('vapid').publicKey); assert.equal(JSON.stringify(n).includes(db.secret.get('vapid').privateKey), false, 'the private key stays on the server');
-  assert.deepEqual(await notify([row({ slug: 'cd-ipo' })], NaN).catch(() => 'threw'), { fresh: 0, sent: 0, failed: true }); useStore(null); assert.deepEqual(await notes(), { key: null, notes: [] });
+  const n = await notes(); assert.equal(n.notes.length, 1); const asked = db.ran.length; await notes(); await notes(true); assert.equal(db.ran.length, asked, 'open apps do not wake the database'); assert.equal(n.key, db.secret.get('vapid').publicKey); assert.equal(JSON.stringify(n).includes(db.secret.get('vapid').privateKey), false, 'the private key stays on the server');
+  assert.deepEqual(await notify([row({ slug: 'cd-ipo' })], NaN).catch(() => 'threw'), { fresh: 0, sent: 0, failed: true }); useStore(null); assert.deepEqual(await notes(true), { key: null, notes: [] });
 });
 test('only real push services are accepted', () => {
   assert.ok(validSub(SUB)); assert.ok(validSub({ ...SUB, endpoint: 'https://updates.push.services.mozilla.com/wpush/v2/x' })); assert.ok(validSub({ ...SUB, endpoint: 'https://web.push.apple.com/x' }));
