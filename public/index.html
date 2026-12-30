@@ -610,7 +610,7 @@ async function loadFinal(key, ipo) {
 }
 /** The first figures of an opened page arrive with movement; later refreshes just replace them. */
 function arrive(id, key, ready) { const b = $(id + 'Body'); if (ready && $(id).open && b.arrived !== key) { b.arrived = key; fx('page', b); } }
-function openSubs(key) { subsKey = key; $('subsBody').arrived = null; subsErr = ''; subsMode = 'times'; subsHtml(); show($('subs')); $('subs').scrollTop = 0; arrive('subs', key, subsData[key]); loadSubs(); }
+function openSubs(key, quiet) { subsKey = key; $('subsBody').arrived = null; subsErr = ''; subsMode = 'times'; subsHtml(); show($('subs'), key, quiet); $('subs').scrollTop = 0; arrive('subs', key, subsData[key]); loadSubs(); }
 let infoBusy = null, infoKey = null, infoErr = '';
 const infoData = {}; // key → details, with the second source under .extra
 const shortDay = once((d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }));
@@ -691,7 +691,7 @@ async function loadInfo() {
   } catch (e) { /* the page stands without it */ }
   infoData[key].extraDone = true; draw();
 }
-function openInfo(key) { infoKey = key; $('infoBody').arrived = null; infoErr = ''; $('infoBody').innerHTML = ''; infoHtml(); show($('info')); $('info').scrollTop = 0; arrive('info', key, infoData[key]); loadInfo(); }
+function openInfo(key, quiet) { infoKey = key; $('infoBody').arrived = null; infoErr = ''; $('infoBody').innerHTML = ''; infoHtml(); show($('info'), key, quiet); $('info').scrollTop = 0; arrive('info', key, infoData[key]); loadInfo(); }
 async function refresh() {
   if (busy) return; busy = true; let moved = []; $('refresh').classList.add('spin'); busyOn($('bar'), true);
   try {
@@ -734,8 +734,41 @@ document.addEventListener('click', (e) => { // links to other sites: say so at o
   toast(`Opening ${a.hostname.replace(/^www\./, '')}…`, true);
 });
 addEventListener('online', () => refresh()); addEventListener('offline', () => toast('You are offline. Showing the last figures.'));
-history.replaceState(null, ''); // a reload keeps the old entry, but no dialog is open any more
 const layers = []; // open dialogs, lowest first; history has one entry for each
+/* ---------- addresses: every tab and every page of an IPO has its own ---------- */
+const PATHS = { upcoming: 'upcoming', open: 'open-closed', listed: 'allotted-listed', watch: 'watchlist' }, PAGES = { sheet: 'ipo', info: 'more-info', subs: 'subscription' };
+const rowOf = (key) => merged().find((i) => i.key === key);
+const topPage = () => layers.filter((d) => PAGES[d.id]).pop();
+/** Writes the address and the title of what is on the screen; push = true makes a new step for the Back button. */
+function mark(push) {
+  const d = topPage(), i = d && rowOf(d.at);
+  history[push ? 'pushState' : 'replaceState']({ tab, stack: layers.map((x) => [x.id, x.at || '']) }, '', d ? `/${PAGES[d.id]}/${dig(i, 'slug') || d.at}` : '/' + PATHS[tab]);
+  entitle();
+}
+function entitle() {
+  const d = topPage(), i = d && rowOf(d.at), kind = d && { sheet: '', info: ' – More Info', subs: ' – Subscription' }[d.id];
+  document.title = (i ? i.name + kind : TABS.find((t) => t[0] === tab)[1]) + ' · GMP Board';
+}
+const openPage = (id, key, quiet) => ({ sheet: openSheet, info: openInfo, subs: openSubs }[id](key, quiet));
+let wanted = null; // the page the address asks for, until the list with that IPO is here
+{
+  const s = history.state, [first, name] = location.pathname.split('/').filter(Boolean), is = (o) => Object.keys(o).find((k) => o[k] === first);
+  if (s && s.stack && PATHS[s.tab]) { tab = s.tab; wanted = { stack: s.stack.filter((x) => PAGES[x[0]]) }; } // a reload: the steps below are still there
+  else if (name && is(PAGES)) wanted = { id: is(PAGES), name };
+  else { tab = is(PATHS) || tab; mark(false); }
+}
+/** Opens the wanted page as soon as its IPO is known. sure = true: the list is up to date, so an unknown IPO really is not there. */
+function land(sure) {
+  if (!wanted) return;
+  const w = wanted, i = w.id && merged().find((x) => x.slug === w.name || x.key === w.name);
+  if (w.stack && w.stack.every((x) => rowOf(x[1]))) { wanted = null; for (const [id, key] of w.stack) openPage(id, key, true); return mark(false); }
+  if (i && (w.id === 'sheet' || (w.id === 'info' ? i.slug : canSubs(i)))) {
+    wanted = null; const t = i.stage === 'Upcoming' ? 'upcoming' : DONE.includes(i.stage) ? 'listed' : 'open';
+    if (t !== tab) goTab(t, true);
+    mark(false); return openPage(w.id, i.key); // the tab lies below, so Back leads to the list
+  }
+  if (sure) { wanted = null; mark(false); toast('This page is not available.'); }
+}
 const canLeave = !!(window.CSS && CSS.supports('transition-behavior', 'allow-discrete'));
 function hide(d) {
   if (!d.open || d.classList.contains('closing')) return;
@@ -743,17 +776,26 @@ function hide(d) {
   d.classList.add('closing'); setTimeout(() => { d.classList.remove('closing'); d.close(); }, 230);
 }
 let settled = 0; // taps meant for the page before must not press something on the page that just appeared
-function show(d) { if (d.open) return; settled = Date.now() + 400; layers.push(d); document.documentElement.classList.add('locked'); history.pushState({ depth: layers.length }, ''); d.showModal(); d.scrollTop = 0; }
+function show(d, key, quiet) { d.at = key; if (d.open) return; settled = Date.now() + 400; layers.push(d); document.documentElement.classList.add('locked'); if (!quiet) mark(true); d.showModal(); d.scrollTop = 0; }
 for (const id of ['sheet', 'info', 'subs', 'notice']) $(id).addEventListener('close', () => {
+  if ($(id).open) return; // opened again meanwhile
   settled = Date.now() + 300; if (![...document.querySelectorAll('dialog')].some((d) => d.open)) document.documentElement.classList.remove('locked');
   if ($('toast').parentNode === $(id)) document.body.appendChild($('toast'));
   const k = layers.indexOf($(id)); if (k < 0) return; // Back already took it off
   const n = layers.length - k; layers.splice(k); history.go(-n);
 });
-addEventListener('popstate', () => { const depth = dig(history.state, 'depth') || 0; while (layers.length > depth) hide(layers.pop()); });
-function goTab(t) {
+addEventListener('popstate', () => { // Back and Forward: closes and opens what lies between here and there
+  const s = history.state || {}, want = (s.stack || []).filter((x) => PAGES[x[0]] && rowOf(x[1])); let same = 0; wanted = null;
+  while (same < layers.length && same < want.length && layers[same].id === want[same][0]) same++;
+  while (layers.length > same) { const d = layers.pop(); if (want.some((x) => x[0] === d.id)) d.close(); else hide(d); }
+  if (PATHS[s.tab] && s.tab !== tab) goTab(s.tab, true);
+  want.forEach(([id, key], n) => { if (n >= same || layers[n].at !== key) openPage(id, key, true); });
+  entitle();
+});
+function goTab(t, quiet) {
+  const moved = t !== tab; if (!quiet) wanted = null;
   const order = TABS.map((x) => x[0]), from = order.indexOf(tab);
-  tab = t; $('out').shown = null; scrollTo(0, 0); render(true); fx('tab', from, order.indexOf(t));
+  tab = t; $('out').shown = null; scrollTo(0, 0); render(true); fx('tab', from, order.indexOf(t)); if (moved && !quiet) mark(true);
 }
 $('out').addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
 $('tabs').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) goTab(b.dataset.t); };
@@ -786,7 +828,7 @@ $('filters').onclick = (e) => {
 };
 $('refresh').onclick = async () => { if (busy) return toast('Already updating…', true); await refresh(); toast(failed ? 'Could not refresh. ' + failed : 'Figures are up to date'); };
 $('sky').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) openSheet(b.dataset.k); };
-function openSheet(key) { shown = key; lots = dig(merged().find((i) => i.key === shown), 'sme') ? 2 : 1; sheet(); show($('sheet')); }
+function openSheet(key, quiet) { shown = key; lots = dig(merged().find((i) => i.key === shown), 'sme') ? 2 : 1; sheet(); show($('sheet'), key, quiet); }
 $('out').onclick = (e) => { if (e.target.closest('[data-a=refresh]')) { failed = ''; render(); return refresh(); } const go = e.target.closest('[data-go]'); if (go) return go.dataset.go === tab ? $('out').querySelector('section').scrollIntoView() : goTab(go.dataset.go); const w = e.target.closest('[data-w]'); if (w) return w.closest('.ipo').gone ? undefined : toggleWatch(w.dataset.w); const s = e.target.closest('[data-s]'); if (s) return openSubs(s.dataset.s); const n = e.target.closest('[data-i]'); if (n) return openInfo(n.dataset.i); const b = e.target.closest('[data-k]'); if (b) openSheet(b.dataset.k); };
 $('info').onclick = (e) => {
   if (e.target === $('info')) return hide($('info')); // a click outside, on wide screens
@@ -811,12 +853,14 @@ $('sheet').onclick = (e) => {
   else if (a === 'star') toggleWatch(shown); else return;
   sheet(); const b = $('sheetBody').querySelector(`[data-a="${a}"]`); if (b) b.focus();
 };
-render(); refresh().then(() => keepFresh()); calendar();
+render(); land(false);
+const after = () => { land(!failed); keepFresh(); };
+refresh().then(after); calendar();
 // Nobody has to press anything: every minute, 15 s after a failure or while checks are still running, and whenever the app comes back to the front.
 let again = 0;
 function keepFresh() {
   clearTimeout(again); const soon = failed || rowsNow().some((i) => Object.keys(i.why || {}).some((k) => i.why[k] === 'checking'));
-  again = setTimeout(() => { if (document.hidden) return keepFresh(); refresh().then(keepFresh, keepFresh); }, soon ? 15000 : 60000);
+  again = setTimeout(() => { if (document.hidden) return keepFresh(); refresh().then(after, after); }, soon ? 15000 : 60000);
 }
 keepFresh();
 setInterval(() => { if (!document.hidden && Date.now() - got > FRESH) render(); }, 30000); // old figures disappear even if nothing answers
@@ -828,6 +872,7 @@ window.fxReady = () => render(); // motion.js has loaded
  * closing the tab or the app clears it, and the next opening shows the notice again.
  */
 function notice() {
+  if (wanted) return void setTimeout(notice, 500); // first the page the address asks for
   if (!matchMedia('(max-width:759px),(max-height:480px)').matches) return;
   try { if (sessionStorage.getItem('noticed')) return; sessionStorage.setItem('noticed', '1'); } catch (e) { return; } // no storage: better never than on every refresh
   const text = document.querySelector('footer p').cloneNode(true); text.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
