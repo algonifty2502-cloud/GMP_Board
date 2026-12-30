@@ -46,7 +46,7 @@ Every page has its own link, which can be shared, reloaded and used with Back an
 - Events (`lib/notify.js`): dates announced, opens, closes, allotment out, lists today, listed at a price. Only confirmed facts. Each is written once to the table `gmp_note` (45 days) and shown behind the bell.
 - Messages to phones use Web Push. The key pair is made on the first start and kept in `gmp_secret`; addresses of phones are in `gmp_push` (no name, no PAN). Several IPOs of one kind make one message.
 - Vercel's timer calls `/api/tick` twice an hour from 8:30 am to 11:30 pm IST (30 daily jobs, because the free plan allows each job once a day, at any minute of its hour). Every opening of the app does the same check.
-- A local run uses tables named `gmp_dev_…` and never messages real phones.
+- A local run uses tables of its own, named `gmp_dev_…`: it never messages real phones and never writes into the live data.
 
 ## Login
 - Google only and optional. The client ID is in `lib/account.js` (it is public); `GOOGLE_CLIENT_ID` overrides it, and a local run shows the login only when that is set. In Google Cloud: Google Auth Platform → Clients → Web application, authorised redirect URI `https://gmpboard.vercel.app/api/auth` (for a local run also `http://localhost:3000/api/auth`), audience External and published. Only the client ID is needed, no secret.
