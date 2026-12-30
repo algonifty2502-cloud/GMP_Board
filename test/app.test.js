@@ -6,7 +6,7 @@ import subscription from '../api/subscription.js';
 import { parseAllotment, resetAllotment } from '../lib/allotment.js';
 import { parseExtra, parseInfo, resetDetails } from '../lib/details.js';
 import details from '../api/details.js';
-import { allotmentUrl, parseCards, parseListingDetail, parseSubscription, resetListings } from '../lib/listings.js';
+import { allotmentUrl, parseCards, parseListingDetail, parseSubscription, resetListings, sizeText } from '../lib/listings.js';
 import { boaMain, boaSme, cardsHtml, ipojiDetail, extraHtml, fallbackHtml, infoHtml, listHtml, mockFetch, subscriptionHtml } from './fixtures.js';
 
 const NOW = Date.parse('2026-12-30T14:30:00+05:30');
@@ -55,6 +55,10 @@ test('listing cards: InvITs, and postponed issues are left out, undated ones hav
   assert.deepEqual([c[2].listing, c[2].listingPrice, c[2].listingExchange], ['2026-12-30', 153, 'NSE']);
   assert.deepEqual([c[3].priceMin, c[3].price, c[3].listing, c[3].listingPrice], [null, 84, '2026-12-30', null], 'listed, price not out yet');
 });
+test('issue size: one short form for everything the source writes', () => {
+  const want = { '₹435 Cr': '₹435 Cr', '₹3672.8 Cr': '₹3,672.8 Cr', 'Approx 3500 Crores': '₹3,500 Cr approx', '₹7,600 Crores Approx.': '₹7,600 Cr approx', '₹960 Crores Fresh + 17.86 Crore shares OFS': '₹960 Cr + OFS', 'Rs. 500 crore and an offer for sale of 14 crore equity shares from selling shareholders': '₹500 Cr + OFS', '99,74,61,456 shares (agg. up to ₹[.] Cr)': '99.75 Cr shares', '66,80,56,100 shares of ₹2(agg. up to ₹[.] Cr)': '66.81 Cr shares', '74,45,000 shares (agg. up to ₹[.] Cr)': '74.45 lakh shares', '': null, 'TBA': null, '₹[.] Cr': null };
+  for (const [k, v] of Object.entries(want)) assert.equal(sizeText(k), v, k);
+});
 test('listing detail and registrar links', () => {
   assert.deepEqual(parseListingDetail(ipojiDetail('Dec 28, 2026', 'Dec 30, 2026', 'MUFG Intime India Pvt.Ltd.', '153.0(NSE)')), { allotment: '2026-12-28', listing: '2026-12-30', registrar: 'MUFG Intime India Pvt.Ltd.', listingPrice: 153, listingExchange: 'NSE', size: null, shares: null });
   const z = parseListingDetail('<div>Issue size ₹429.07 Cr</div><li>Total issue size</li><li>1,61,91,500 shares (aggregating up to ₹429.07 crore)</li>'); assert.deepEqual([z.size, z.shares], [429.07, 16191500]);
@@ -77,7 +81,7 @@ test('closed IPO that drops off the source list stays; an open one does not', as
 test('upcoming IPOs without dates are included once, with issue size', async () => {
   resetSource(); resetListings(); globalThis.fetch = mockFetch().f;
   const d = await loadIpos(NOW);
-  assert.deepEqual(d.ipos.filter((i) => i.name === 'SK Finance').map((i) => [i.open, i.gmp, i.issueSize]), [[null, null, '₹2200 Crores Approx']]);
+  assert.deepEqual(d.ipos.filter((i) => i.name === 'SK Finance').map((i) => [i.open, i.gmp, i.issueSize]), [[null, null, '₹2,200 Cr approx']]);
 });
 test('same IPO under another name is matched by dates and price, not shown twice', async () => {
   fresh(); globalThis.fetch = mockFetch().f; const d = await settled();
