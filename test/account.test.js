@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import auth from '../api/auth.js';
 import meApi from '../api/me.js';
-import { callback, cleanWatch, readToken, resetAccount, safeBack } from '../lib/account.js';
+import { callback, cleanName, cleanWatch, readToken, resetAccount, safeBack } from '../lib/account.js';
 import { useStore } from '../lib/store.js';
 
 const ID = '1234-abc.apps.googleusercontent.com', { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }), other = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -15,7 +15,7 @@ function setUp() {
   const user = new Map(), session = new Map();
   useStore(async (q, p = []) => {
     if (/^insert into \w+_user/.test(q)) user.set(p[0], { watch: [], ...user.get(p[0]), id: p[0], email: p[1], name: p[2], picture: p[3] }); if (/^insert into \w+_session/.test(q)) session.set(p[0], p[1]);
-    if (/^select u\.id/.test(q)) { const u = user.get(session.get(p[0])); return u ? [{ ...u, old: false }] : []; } if (/^update \w+_user set watch/.test(q)) user.get(p[0]).watch = JSON.parse(p[1]);
+    if (/^select u\.id/.test(q)) { const u = user.get(session.get(p[0])); return u ? [{ ...u, old: false }] : []; } if (/^update \w+_user set watch/.test(q)) user.get(p[0]).watch = JSON.parse(p[1]); if (/^update \w+_user set first/.test(q)) Object.assign(user.get(p[0]), { first: p[1], last: p[2] });
     if (/^delete from \w+_session where hash/.test(q)) session.delete(p[0]); if (/^delete from \w+_user/.test(q)) { user.delete(p[0]); for (const [k, v] of session) if (v === p[0]) session.delete(k); } return [];
   });
   return { user, session };
@@ -37,6 +37,8 @@ test('login: there and back once, watchlist, logout, delete', async () => {
   const me = await call(meApi, { headers: { cookie } }); assert.deepEqual([me.body.user.name, me.body.user.email, me.body.user.watch], ['Asha b', 'a@example.test', []]); assert.notEqual(me.body.user.id, '42');
   const post = (body, headers = {}) => call(meApi, { method: 'POST', body, headers: { cookie, ...headers } });
   assert.deepEqual((await post({ action: 'watch', watch: ['abc', 'abc', '<x>', 5] })).body.watch, ['abc']); assert.deepEqual((await call(meApi, { headers: { cookie } })).body.user.watch, ['abc']);
+  assert.deepEqual((await post({ action: 'name', first: ' Asha  Ben ', last: 'પટેલ' })).body, { first: 'Asha Ben', last: 'પટેલ' }); const named = (await call(meApi, { headers: { cookie } })).body.user; assert.deepEqual([named.first, named.last, named.name], ['Asha Ben', 'પટેલ', 'Asha b']);
+  assert.equal((await post({ action: 'name', first: 'Asha', last: ' ' })).code, 400); assert.equal((await call(meApi, { method: 'POST', body: { action: 'name', first: 'A', last: 'B' } })).code, 401);
   assert.equal((await post({ action: 'watch', watch: 'x' })).code, 400); assert.equal((await post({ action: 'delete' }, { origin: 'https://evil.test' })).code, 403); assert.equal((await call(meApi, { method: 'POST', body: { action: 'watch', watch: [] } })).code, 401);
   await post({ action: 'logout' }); assert.equal((await call(meApi, { headers: { cookie } })).body.user, null); assert.equal(db.user.size, 1);
   const again = jar((await answer({})).head['Set-Cookie']); assert.deepEqual((await call(meApi, { headers: { cookie: again } })).body.user.watch, ['abc'], 'the list is still there after the next login');
@@ -46,4 +48,5 @@ test('login is hidden without a client ID; odd addresses are not followed', asyn
   setUp(); delete process.env.GOOGLE_CLIENT_ID; assert.deepEqual((await call(meApi, {})).body, { enabled: false, user: null }); assert.equal((await call(auth, { url: '/api/auth' })).head.Location, '/account');
   process.env.VERCEL_ENV = 'production'; assert.equal((await call(meApi, {})).body.enabled, true, 'the live site needs no setting'); delete process.env.VERCEL_ENV; useStore(null);
   assert.deepEqual(['/watchlist', '//evil.test', 'https://evil.test', '/a\nb', null].map(safeBack), ['/watchlist', '/', '/', '/', '/']); assert.equal(callback({ headers: { host: 'evil.test' } }), 'https://gmpboard.vercel.app/api/auth'); assert.equal(cleanWatch(null), null);
+  assert.deepEqual(["D'Souza", 'Mary-Ann', 'S. K.', 'राम', '', 'x1', '<b>', 'a@b', 'a'.repeat(41), null].map(cleanName), ["D'Souza", 'Mary-Ann', 'S. K.', 'राम', null, null, null, null, null, null]);
 });
