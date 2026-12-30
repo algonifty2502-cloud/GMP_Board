@@ -6,7 +6,7 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
   // Every address of the app is the same page, so one stored copy serves them all.
-  const key = e.request.mode === 'navigate' && /^\/($|(upcoming|open-closed|allotted-listed|watchlist|ipo|more-info|subscription)(\/|$))/.test(u.pathname) ? '/' : e.request;
+  const key = e.request.mode === 'navigate' && /^\/($|(upcoming|open-closed|allotted-listed|watchlist|pan|ipo|more-info|subscription|allotment)(\/|$))/.test(u.pathname) ? '/' : e.request;
   const net = fetch(e.request).then((r) => {
     if (r.ok) { const copy = r.clone(); caches.open(C).then((c) => c.put(key, copy)); }
     return r;

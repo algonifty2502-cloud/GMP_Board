@@ -42,7 +42,7 @@ header{position:sticky;top:0;z-index:3;padding-top:0px;padding-top:env(safe-area
 .tog button[aria-pressed=true]{background:var(--card);font-weight:600;box-shadow:0 1px 4px #0000001f}
 :root[data-theme=dark] .tog button[aria-pressed=true],:root[data-theme=dark] .seg button[aria-pressed=true]{background:#5b5b64}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tog button[aria-pressed=true],:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:#5b5b64}}
 /* Tabs: a floating bar under the thumb on phones, in the header on wide screens */
-nav{position:fixed;z-index:4;left:12px;right:12px;bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:26px;border:1px solid var(--edge);box-shadow:0 10px 34px #00000030}
+nav{position:fixed;z-index:4;left:12px;right:12px;bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;display:grid;grid-template-columns:1fr 1.25fr 1.35fr 1fr .85fr;padding:5px;border-radius:26px;border:1px solid var(--edge);box-shadow:0 10px 34px #00000030}
 nav button{position:relative;display:grid;justify-items:center;gap:2px;padding:7px 0 6px;border-radius:21px;font-size:11px;font-weight:500;letter-spacing:-.01em;color:var(--mute);transition:background .25s,color .25s}
 nav button[aria-selected=true]{background:var(--tint-bg);color:var(--tint);font-weight:600}
 .cnt{position:absolute;top:3px;left:calc(50% + 7px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d92d20;color:#fff;font-size:11px;line-height:18px;font-weight:600;text-align:center}
@@ -125,7 +125,7 @@ dialog.page{max-width:760px;height:100vh;height:100dvh;max-height:none;border-ra
 @media(min-width:480px){.tog button{padding:0 16px;font-size:14px}.filters{padding:8px 16px 10px}}
 @media(min-width:760px){
 .top{padding:12px 16px 4px 22px}.ttl{min-height:48px}.filters{padding:8px 20px 12px}main{padding:16px 20px 48px}
-nav{top:11px;top:calc(11px + env(safe-area-inset-top));bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:none;grid-template-columns:repeat(4,auto);gap:2px;border:0;box-shadow:none;background:var(--fill);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:16px;padding:3px}
+nav{top:11px;top:calc(11px + env(safe-area-inset-top));bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:none;grid-template-columns:repeat(5,auto);gap:2px;border:0;box-shadow:none;background:var(--fill);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:16px;padding:3px}
 nav button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:13px;font-size:14px}nav button svg{display:none}.cnt{position:static;background:#d92d20}
 .tiles{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);margin:0;padding:0;overflow:visible}
 dialog{margin:auto;border-radius:28px;max-height:86vh;max-height:86dvh;transform:translateY(40px) scale(.97);opacity:0;transition:transform .32s var(--ease),opacity .25s,overlay .32s allow-discrete,display .32s allow-discrete}dialog[open]{opacity:1}
@@ -262,6 +262,16 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 .na{color:var(--mute);font-weight:500;font-size:14px;letter-spacing:0}.gm .r .na{font-size:15px}.rsn{display:block;margin-top:5px;font-size:12.5px;line-height:1.35;color:var(--mute)}.dt .na{color:inherit;font-size:12px}
 .gr b,.gr b i{white-space:nowrap}.gr b.two{font-size:21px;line-height:30px}.gr b.two i{font-size:14px}.gr b .na{white-space:normal}
 @media(max-width:374px){.gr{gap:6px}.gr small{font-size:11.5px}.gr b{font-size:20px;line-height:30px}.gr b i,.gr b.two i{font-size:12.5px}.gr b.two{font-size:16px}.gr .r{font-size:15px}.gr .r i{font-size:12px}}
+@media(max-width:339px){.gr b.two i{display:block;line-height:1.2}.gr b.two{line-height:1.3}.gr .r .na{white-space:normal;display:inline-block;line-height:1.2}}
+.panpage .filters,.panpage #tools,.panpage #find{display:none}
+.panpage .top{padding-bottom:12px}.allot .bt{padding:6px 0 0}.allot .hero .note{margin:8px 0 0}@media(max-width:759px){.panpage #out{padding-bottom:90px}}
+#fab{position:fixed;z-index:4;right:20px;bottom:100px;bottom:calc(100px + env(safe-area-inset-bottom));width:60px;height:60px;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(var(--btn1),var(--btn2));box-shadow:0 1px 0 #ffffff66 inset,0 5px 0 var(--btn3),0 14px 22px -6px #0a5be080;transition:transform .12s,box-shadow .12s;animation:fab .45s var(--ease)}#fab[hidden]{display:none}#fab svg{width:28px;height:28px;stroke-width:2.4}#fab:active{transform:translateY(4px);box-shadow:0 1px 0 #ffffff40 inset,0 1px 0 var(--btn3)}@keyframes fab{from{transform:scale(0) rotate(-90deg)}}
+@media(min-width:760px){#fab{right:32px;bottom:84px}}@media(prefers-reduced-motion:reduce){#fab{animation:none}}
+.pancard{display:flex;align-items:center;gap:4px;min-height:96px;padding:16px 10px 16px 18px;border-radius:22px;background:linear-gradient(135deg,var(--tint-bg),transparent 70%),var(--card);box-shadow:var(--deep)}.who{flex:1;min-width:0;display:block}.who b,.who small{display:block;overflow:hidden;text-overflow:ellipsis}.who small{color:var(--mute);font-size:13px}.pancard .who b{font-size:21px;font-weight:700;letter-spacing:.06em;margin-top:3px;font-variant-numeric:tabular-nums}
+.sure{display:flex;gap:8px;padding-right:8px}.sure .btn{padding:0 13px}.btn.red{background:var(--down-bg);color:var(--down)}
+.arow{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:68px}.arow+.arow{border-top:1px solid var(--line)}.arow .who b{font-size:16px;font-weight:600}.arow .btn{flex:none;padding:0 14px}.ans{flex:none;max-width:58%;text-align:right;color:var(--mute)}.ans b{display:inline-block;padding:5px 11px;border-radius:10px;background:var(--fill);font-size:14px;font-weight:650}.ans small{display:block;margin-top:4px;font-size:12.5px}.ans.u b{background:var(--up-bg);color:var(--up)}.ans.d b{background:var(--down-bg);color:var(--down)}
+.sum{text-align:center}.sum b{font-size:22px;letter-spacing:-.02em}.sum.yes{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--card);color:var(--up)}@media(prefers-reduced-motion:no-preference){.sum{animation:pop .45s var(--ease)}@keyframes pop{from{opacity:0;transform:scale(.86)}}}
+#cardForm label{display:block;margin:14px 2px 0;font-size:14px;font-weight:600}#cardForm label small{font-weight:400;color:var(--mute)}#cardForm input{display:block;width:100%;height:50px;margin-top:6px;border:0;border-radius:14px;padding:0 14px;font-size:17px;font-weight:500;background:var(--fill);box-shadow:var(--groove)}#cardForm input:focus{outline:0;box-shadow:var(--groove),0 0 0 3px var(--tint)}#panNo{letter-spacing:.08em}#panErr{min-height:19px;margin:5px 4px 0;font-size:13px;color:var(--down)}#cardForm .btn{width:100%;min-height:50px;margin-top:20px;color:#fff;background:linear-gradient(var(--btn1),var(--btn2));font-size:16px}.btn.wide{width:100%}
 .none2{display:grid;justify-items:center;gap:8px;padding:26px 20px;text-align:center}.none2 b{font-size:20px}.none2 p{color:var(--mute);font-size:14px;line-height:1.5}.none2 .btn{flex:none;min-width:150px;margin:8px 0 4px}
 </style>
 </head>
@@ -283,7 +293,13 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 <footer class="glass"><p>All info for education purpose only. GMP is an unofficial grey-market quote. It can differ between sites and does not guarantee the listing price. GMP from <span id="src">ipoview.in</span> and ipowiz.in; where the two do not agree, the card says so. Allotment, listing and subscription data from <a href="https://www.ipoji.com/">IPO Ji</a>, checked against NSE or a second site. Other figures that cannot be confirmed are not shown. Updates by itself every minute.<span id="credit"></span></p></footer>
 <dialog id="info" class="page info" aria-label="More information"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>More information</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="infoBody"></div></dialog>
 <dialog id="subs" class="page subs" aria-label="Subscription details"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Subscription</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="subsBody"></div></dialog>
+<dialog id="allot" class="page allot" aria-label="Allotment"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Allotment</b><button class="ic" data-a="refresh" aria-label="Check again"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="allotBody"></div></dialog>
+<button id="fab" data-a="addpan" aria-label="Add a PAN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <script src="/motion.js" defer></script>
+<dialog id="card" aria-labelledby="cardTitle"><form class="sh" id="cardForm" novalidate><div class="hd"><h3 id="cardTitle">Add a PAN</h3><button type="button" class="ic" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<label>PAN<input id="panNo" maxlength="10" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCPE1234F" aria-describedby="panErr"></label><p id="panErr" role="alert"></p>
+<label>Name <small>(your own note, for example Papa)</small><input id="panName" maxlength="30" autocomplete="off" placeholder="Optional"></label>
+<button class="btn">Save</button><p class="note">Saved only on this device. It goes to an IPO's registrar when you open the Allotment page of that IPO, and nowhere else.</p></form></dialog>
 <dialog id="notice" aria-labelledby="noticeTitle" aria-describedby="noticeText"><div class="nt"><span class="tri" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>!</b></span><h3 id="noticeTitle">Please note</h3><p id="noticeText"></p><button class="btn" data-a="close" autofocus>Close</button></div></dialog>
 <div id="toast" role="status"></div>
 <dialog id="sheet" aria-label="IPO details"><div class="sh" id="sheetBody"></div></dialog>
@@ -307,7 +323,7 @@ const day = once((d) => (d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-I
 const today = () => new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10); // IST
 const gain = (i) => (i.listingPrice && i.price ? ((i.listingPrice - i.price) / i.price) * 100 : null);
 const at = (d, hm) => Date.parse(`${d}T${hm}:00+05:30`);
-const TABS = [['upcoming', 'Upcoming', '<rect x="4" y="5.5" width="16" height="15" rx="3.5"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/>'], ['open', 'Open/Closed', '<path d="M3 13h4l3-8 4.5 14 2.5-6h4"/>'], ['listed', 'Allotted/Listed', '<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.6 2.6 4.9-5.4"/>'], ['watch', 'Watchlist', '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>']];
+const TABS = [['upcoming', 'Upcoming', '<rect x="4" y="5.5" width="16" height="15" rx="3.5"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/>'], ['open', 'Open/Closed', '<path d="M3 13h4l3-8 4.5 14 2.5-6h4"/>'], ['listed', 'Allotted/Listed', '<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.6 2.6 4.9-5.4"/>'], ['watch', 'Watchlist', '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'], ['pan', 'PAN', '<rect x="3" y="5.5" width="18" height="13" rx="3"/><circle cx="8.5" cy="11" r="1.8"/><path d="M5.8 15.6c.6-1.4 4.8-1.4 5.4 0M14 10.2h4M14 13.8h4"/>']];
 const STAR = '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 /** Writes only when something changed, so the minute refresh does not make the page flicker. */
 const put = (el, html) => { if (el.shown === html) return false; el.shown = html; el.innerHTML = html; return true; };
@@ -356,6 +372,7 @@ const infoButton = (i) => (i.slug ? `<button data-i="${esc(i.key)}" aria-label="
 const subsButton = (i, total) => (canSubs(i) ? `<button class="main" data-s="${esc(i.key)}">Subscription${total && dig(i, 'subs', 'total') != null ? `<small>${i.subs.total.toLocaleString('en-IN')}×</small>` : ''}</button>` : '');
 const actions = (i) => (i.slug ? `<div class="bt">${infoButton(i)}${subsButton(i, true)}</div>` : '');
 const DONE = ['Allotment due', 'Allotment out', 'Listed today', 'Listed']; // the stages of the Allotted/Listed tab
+const canAllot = (i) => DONE.includes(i.stage) && i.slug && i.allotmentUrl;
 /** The one weekday between allotment and listing. With a holiday in between there are two candidates: then only a published date is shown. */
 function refundDay(i) {
   const known = dig(infoData, i.key, 'extra', 'refund');
@@ -414,7 +431,7 @@ function rowHtml(i) {
   <span class="dt"><span>OPEN ON<i>${full(i.open)}</i></span><span>CLOSE ON<i>${full(i.close)}</i></span></span>
   ${i.allotment || i.listing ? `<span class="ds">${dates.map(([k, d]) => `<span>${k}<i>${d ? shortDay(d) : '–'}</i></span>`).join('')}</span>` : ''}</button>
   ${starButton(i)}
-  <div class="bt">${infoButton(i)}${subsButton(i, filter.sort === 'subs')}${DONE.includes(s) && i.allotmentUrl ? `<a href="${esc(i.allotmentUrl)}" target="_blank" rel="noopener noreferrer">Allotment</a>` : ''}</div></article>`;
+  <div class="bt">${infoButton(i)}${subsButton(i, filter.sort === 'subs')}${canAllot(i) ? `<button data-r="${esc(i.key)}">Allotment</button>` : ''}</div></article>`;
 }
 /** The day in four tiles, always all four, from the same rows as the list. Each one opens what it talks about. */
 function tilesHtml(all) {
@@ -455,7 +472,7 @@ function render(quick) {
   const q = $('q').value.trim().toLowerCase(), b = filter.board, s = filter.sort;
   const val = { gmp: (i) => { const n = dig(loose(i), 'n'); return or(pct(i), n != null && i.price ? n / i.price * 100 : -1e9); }, subs: (i) => or(dig(i, 'subs', 'total'), -1) }[s];
   const all = merged().filter((i) => i.name.toLowerCase().includes(q) && (!b || (b === 'sme') === !!i.sme));
-  const groups = { upcoming: ['Upcoming'], open: ['Open', 'Closed'], listed: ['Listed today', 'Allotment out', 'Allotment due', 'Listed'], watch: ['Open', 'Upcoming', 'Closed', 'Allotment due', 'Allotment out', 'Listed today', 'Listed'] }[tab];
+  const groups = { upcoming: ['Upcoming'], open: ['Open', 'Closed'], listed: ['Listed today', 'Allotment out', 'Allotment due', 'Listed'], watch: ['Open', 'Upcoming', 'Closed', 'Allotment due', 'Allotment out', 'Listed today', 'Listed'], pan: [] }[tab];
   const parts = groups.map((g) => {
     const l = all.filter((i) => i.stage === g && (tab !== 'watch' || watch.includes(i.key)))
       .sort(val ? (x, y) => val(y) - val(x) : g === 'Listed' ? (x, y) => String(y.listing || y.close).localeCompare(String(x.listing || x.close)) : (x, y) => (g === 'Upcoming' ? 1 : -1) * String(x.open || (g === 'Upcoming' ? '9' : '')).localeCompare(String(y.open || (g === 'Upcoming' ? '9' : ''))));
@@ -465,7 +482,7 @@ function render(quick) {
   let room = quick ? (tab === 'upcoming' ? 12 : innerWidth < 760 ? 4 : 9) : Infinity;
   const rows = parts.map((p) => { const now = p.l.slice(0, room); room -= now.length; return now.map(rowHtml); });
   const sections = () => parts.map((p, k) => `<section><h2>${p.g} <small>${p.l.length}</small></h2><div class="list">${rows[k].join('')}</div></section>`).join('');
-  const html = sections();
+  const html = tab === 'pan' ? pansHtml() : sections(); document.documentElement.classList.toggle('panpage', tab === 'pan'); $('fab').hidden = tab !== 'pan';
   const at0 = document.activeElement && document.activeElement.closest('#out button'), had = at0 && Object.entries(at0.dataset)[0];
   const top = tab === 'open' && !q && data ? tilesHtml(all) : '';
   const drawn = put($('out'), top + (html || (data ? `<p class="none">${q ? 'No IPO matches this search.' : b ? `No ${b === 'sme' ? 'SME' : 'mainboard'} IPO here right now.` : tab === 'watch' ? 'Tap the star on any IPO to keep it here.' : 'No IPOs at this stage right now.'}</p>` : failed ? failedHtml('Could not load the IPOs. ' + failed) : waiting('Getting live IPO data…'))));
@@ -502,7 +519,7 @@ function sheet() {
   ${actions(i)}
   ${i.stage === 'Upcoming' && i.issueSize ? `<h4>Issue</h4><dl>${r('Issue size', esc(i.issueSize))}</dl>` : ''}
   <h4>Dates</h4><dl>${i.open ? '' : r('Open', 'Not announced')}${r('Open', day(i.open))}${r('Close', day(i.close))}${r('Allotment', day(i.allotment))}${r('Listing', day(i.listing))}${r('Registrar', i.registrar ? esc(i.registrar) : null)}</dl>
-  ${due && i.allotmentUrl ? `<a class="btn" href="${esc(i.allotmentUrl)}" target="_blank" rel="noopener noreferrer">Check allotment</a><p class="note">Opens the registrar's own site, or BSE's. Enter your PAN only there.</p>` : ''}
+  ${due && canAllot(i) ? `<button class="btn wide" data-r="${esc(i.key)}">Check allotment</button>` : ''}
   ${h.length > 1 ? `<h4>GMP changes seen on this phone</h4><dl>${h.map(([t, g]) => r(new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }), signed(g))).join('')}</dl>` : ''}`;
 }
 /* Waiting. Every request shows a moving line at the top of its page; an empty page also says what it is waiting for. */
@@ -526,10 +543,10 @@ function toast(text, wheel) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = ''; }, wheel ? 3000 : 1800);
 }
 /** One request, given up after 25 s so that nothing can wait for ever. */
-async function api(url) {
+async function api(url, body) {
   const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 25000);
   try {
-    const res = await fetch(url, c ? { signal: c.signal } : {}), j = await res.json();
+    const res = await fetch(url, Object.assign(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}, c ? { signal: c.signal } : {})), j = await res.json();
     if (!res.ok) throw new Error(j.error);
     return j;
   } catch (e) {
@@ -618,6 +635,81 @@ async function loadFinal(key, ipo) {
 /** The first figures of an opened page arrive with movement; later refreshes just replace them. */
 function arrive(id, key, ready) { const b = $(id + 'Body'); if (ready && $(id).open && b.arrived !== key) { b.arrived = key; fx('page', b); } }
 function openSubs(key, quiet) { subsKey = key; $('subsBody').arrived = null; subsErr = ''; subsMode = 'times'; subsHtml(); show($('subs'), key, quiet); $('subs').scrollTop = 0; arrive('subs', key, subsData[key]); loadSubs(); }
+/* ---------- PAN cards and allotment: both stay on this device ---------- */
+let pans = store.get('pans', []), found = store.get('panResults', {}), dropping = null, bare = null, allotKey = null, allotRun = 0, asking = null;
+const PAN = /^[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z]$/, AUTO = /mufg|link ?intime|bigshare|kfin/i; // the registrars in lib/check.js
+const hidden = (p) => p.slice(0, 3) + '••••' + p.slice(-3);
+const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>', BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5"/></svg>';
+function pansHtml() {
+  if (!pans.length) return '<section><div class="pcard none2"><b>No PAN added yet</b><p>Add the PAN of each person who applies. On the Allotment page of an IPO you then see at once who got shares.</p><button class="btn" data-a="addpan">Add a PAN</button><p>Saved only on this device.</p></div></section>';
+  return `<section><h2>My PAN cards <small>${pans.length}</small></h2><div class="list">${pans.map((p) => `<article class="pancard"><span class="who"><small>${esc(p.name || 'PAN card')}</small><b>${bare === p.id ? esc(p.pan) : hidden(p.pan)}</b></span>${dropping === p.id
+    ? `<span class="sure"><button class="btn" data-keep="1">Keep</button><button class="btn red" data-drop="${esc(p.id)}">Remove</button></span>`
+    : `<button class="ic" data-eye="${esc(p.id)}" aria-pressed="${bare === p.id}" aria-label="Show the whole PAN of ${esc(p.name || 'this card')}">${EYE}</button><button class="ic" data-bin="${esc(p.id)}" aria-label="Remove ${esc(p.name || 'this PAN')}">${BIN}</button>`}</article>`).join('')}</div><p class="note">Saved only on this device. A PAN goes to an IPO's registrar when you open the Allotment page of that IPO.</p></section>`;
+}
+function panClick(e) { // true: it was a tap on something of the PAN tab
+  const has = (k) => { const b = e.target.closest(`[data-${k}]`); return b && b.dataset[k]; }; let k;
+  if (e.target.closest('[data-a=addpan]')) { openCard(); return true; }
+  if ((k = has('eye'))) bare = bare === k ? null : k; else if ((k = has('bin'))) dropping = k; else if (has('keep')) dropping = null;
+  else if ((k = has('drop'))) { pans = pans.filter((p) => p.id !== k); for (const s of Object.keys(found)) delete found[s][k]; dropping = null; store.set('pans', pans); store.set('panResults', found); toast('Removed'); } else return false;
+  render(); return true;
+}
+function openCard() { $('panNo').value = $('panName').value = $('panErr').textContent = ''; show($('card')); $('panNo').focus(); }
+$('panNo').oninput = (e) => { const b = e.target, at0 = b.selectionStart, v = b.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v !== b.value) { b.value = v; b.setSelectionRange(at0, at0); } $('panErr').textContent = ''; };
+$('cardForm').onsubmit = (e) => {
+  e.preventDefault(); const pan = $('panNo').value.trim().toUpperCase(), wrong = !PAN.test(pan) ? 'This is not a valid PAN. It looks like ABCPE1234F.' : pans.some((p) => p.pan === pan) ? 'This PAN is already in your list.' : '';
+  $('panErr').textContent = wrong; if (wrong) return $('panNo').focus();
+  pans = [...pans, { id: String(Date.now()), name: $('panName').value.trim(), pan }]; store.set('pans', pans);
+  hide($('card')); render(); toast('Saved on this device'); if ($('allot').open) { allotHtml(); checkAll(); }
+};
+$('card').onclick = (e) => { if (e.target === $('card') || e.target.closest('[data-a=close]')) hide($('card')); };
+$('fab').onclick = openCard;
+const ANSWERS = { allotted: ['Allotted', 'u'], not: ['Not allotted', 'd'], none: ['No application', ''], waiting: ['Result not out yet', ''], gone: ['Not available', ''], busy: ['Try again soon', ''], error: ['Could not check', ''] };
+function allotHtml() {
+  const i = rowOf(allotKey); if (!i) return;
+  const auto = AUTO.test(i.registrar || ''), mine = found[i.slug] || {}, got = pans.filter((p) => dig(mine, p.id, 'status') === 'allotted'), known = pans.filter((p) => ['allotted', 'not'].includes(dig(mine, p.id, 'status'))), all = pans.map((p) => dig(mine, p.id, 'status'));
+  const line = (p) => {
+    const r = mine[p.id], busy = asking === p.id, a = r && ANSWERS[r.status];
+    const more = !r || busy ? '' : r.status === 'allotted' ? `${r.allotted.toLocaleString('en-IN')}${r.applied ? ` of ${r.applied.toLocaleString('en-IN')}` : ''} shares` : r.status === 'not' && r.applied ? `Applied for ${r.applied.toLocaleString('en-IN')} shares` : r.status === 'none' ? 'Nothing found for this PAN' : '';
+    return `<div class="arow"><span class="who"><b>${esc(p.name || 'PAN card')}</b><small>${hidden(p.pan)}</small></span>${auto
+      ? `<span class="ans ${busy || !a ? '' : a[1]}">${busy ? `${spinner}<b>Checking…</b>` : `<b>${a ? a[0] : 'Waiting…'}</b>`}${more ? `<small>${more}</small>` : ''}</span>` : `<button class="btn" data-copy="${esc(p.id)}">Copy PAN</button>`}</div>`;
+  };
+  const said = !pans.length || !auto ? '' : all.includes('waiting') ? 'The registrar has not published the result of this IPO yet. Open this page again later.' : all.includes('gone') ? 'The registrar no longer offers this IPO, so the result cannot be checked any more.' : all.some((s) => s === 'busy' || s === 'error') && !asking ? 'The registrar did not answer every check. Tap the round arrow to try again.' : '';
+  $('allotBody').innerHTML = `<section class="hero"><div class="cap">Allotment</div><h3>${esc(i.name)}</h3><p class="note">${esc(i.registrar || 'Registrar not announced')}${i.allotment ? ` · ${day(i.allotment)}` : ''}</p></section>
+  ${known.length ? `<section class="pcard sum ${got.length ? 'yes' : ''}"><b>${got.length ? `${got.length} of ${known.length} got shares` : `No shares for ${known.length === 1 ? 'this PAN' : `these ${known.length} PANs`}`}</b></section>` : ''}
+  ${said ? `<section class="pcard"><p>${said}</p></section>` : ''}
+  ${pans.length && !auto ? `<section class="pcard none2"><b>Check on the registrar's site</b><p>This registrar cannot be asked automatically. Copy a PAN below, then open the official page and paste it there.</p></section>` : ''}
+  ${pans.length ? `<section class="pcard flush">${pans.map(line).join('')}</section>` : '<section class="pcard none2"><b>No PAN added yet</b><p>Add a PAN once. Every allotment is then checked by itself on this page.</p></section>'}
+  <div class="bt"><button data-a="addpan">Add a PAN</button><a href="${esc(i.allotmentUrl)}" target="_blank" rel="noopener noreferrer">Official page</a></div>
+  <p class="note">${auto ? 'The answer comes from the registrar. Your PAN is sent there for this check and is not stored on our server. ' : ''}The official page and your demat account are what counts.</p>`;
+}
+/** Asks for one PAN after the other. An answer that is final is kept; force asks again for all. */
+async function checkAll(force) {
+  const i = rowOf(allotKey), run = ++allotRun; if (!i || !AUTO.test(i.registrar || '')) return;
+  const box = found[i.slug] = found[i.slug] || {}, draw = () => { if (run === allotRun && $('allot').open) allotHtml(); };
+  const due = pans.filter((p) => { const r = box[p.id]; return force || !r || !(['allotted', 'not'].includes(r.status) || (r.status === 'none' && Date.now() - r.at < 6e5)); });
+  if (!due.length) return; busyOn($('allot'), true);
+  for (const p of due) {
+    if (run !== allotRun) return;
+    asking = p.id; draw(); let r;
+    try { r = await api('/api/allotment', { slug: i.slug, pan: p.pan }); } catch (e) { r = { status: 'error' }; }
+    if (run !== allotRun) return;
+    if (!pans.some((x) => x.id === p.id)) continue;
+    const old = box[p.id]; r.at = Date.now(); if (!ANSWERS[r.status]) r.status = 'error';
+    if (!(old && ['allotted', 'not'].includes(old.status) && !['allotted', 'not'].includes(r.status))) box[p.id] = r; // a failed check does not erase a known result
+    if (r.status === 'waiting' || r.status === 'gone') { for (const x of due) if (!box[x.id]) box[x.id] = r; break; } // true for every PAN: the others need not be sent
+  }
+  asking = null; busyOn($('allot'), false); store.set('panResults', found); draw();
+}
+function openAllot(key, quiet) { allotKey = key; asking = null; allotRun++; busyOn($('allot'), false); $('allotBody').arrived = null; allotHtml(); show($('allot'), key, quiet); $('allot').scrollTop = 0; arrive('allot', key, true); checkAll(); }
+function copyPan(p) {
+  const done = () => toast('PAN copied'), old = () => { const t = document.createElement('textarea'); t.value = p.pan; $('allotBody').appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { toast(p.pan); } t.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.pan).then(done, old); else old();
+}
+$('allot').onclick = (e) => {
+  if (e.target === $('allot')) return hide($('allot'));
+  const c = e.target.closest('[data-copy]'); if (c) return copyPan(pans.find((p) => p.id === c.dataset.copy));
+  const a = dig(e.target.closest('[data-a]'), 'dataset', 'a'); if (a === 'close') hide($('allot')); else if (a === 'refresh') checkAll(true); else if (a === 'addpan') openCard();
+};
 let infoBusy = null, infoKey = null, infoErr = '';
 const infoData = {}; // key → details, with the second source under .extra
 const shortDay = once((d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }));
@@ -743,7 +835,7 @@ document.addEventListener('click', (e) => { // links to other sites: say so at o
 addEventListener('online', () => refresh()); addEventListener('offline', () => toast('You are offline. Showing the last figures.'));
 const layers = []; // open dialogs, lowest first; history has one entry for each
 /* ---------- addresses: every tab and every page of an IPO has its own ---------- */
-const PATHS = { upcoming: 'upcoming', open: 'open-closed', listed: 'allotted-listed', watch: 'watchlist' }, PAGES = { sheet: 'ipo', info: 'more-info', subs: 'subscription' };
+const PATHS = { upcoming: 'upcoming', open: 'open-closed', listed: 'allotted-listed', watch: 'watchlist', pan: 'pan' }, PAGES = { sheet: 'ipo', info: 'more-info', subs: 'subscription', allot: 'allotment' };
 const rowOf = (key) => merged().find((i) => i.key === key);
 const topPage = () => layers.filter((d) => PAGES[d.id]).pop();
 /** Writes the address and the title of what is on the screen; push = true makes a new step for the Back button. */
@@ -753,10 +845,10 @@ function mark(push) {
   entitle();
 }
 function entitle() {
-  const d = topPage(), i = d && rowOf(d.at), kind = d && { sheet: '', info: ' – More Info', subs: ' – Subscription' }[d.id];
+  const d = topPage(), i = d && rowOf(d.at), kind = d && { sheet: '', info: ' – More Info', subs: ' – Subscription', allot: ' – Allotment' }[d.id];
   document.title = (i ? i.name + kind : TABS.find((t) => t[0] === tab)[1]) + ' · GMP Board';
 }
-const openPage = (id, key, quiet) => ({ sheet: openSheet, info: openInfo, subs: openSubs }[id](key, quiet));
+const openPage = (id, key, quiet) => ({ sheet: openSheet, info: openInfo, subs: openSubs, allot: openAllot }[id](key, quiet));
 let wanted = null; // the page the address asks for, until the list with that IPO is here
 {
   const s = history.state, [first, name] = location.pathname.split('/').filter(Boolean), is = (o) => Object.keys(o).find((k) => o[k] === first);
@@ -769,7 +861,7 @@ function land(sure) {
   if (!wanted) return;
   const w = wanted, i = w.id && merged().find((x) => x.slug === w.name || x.key === w.name);
   if (w.stack && w.stack.every((x) => rowOf(x[1]))) { wanted = null; for (const [id, key] of w.stack) openPage(id, key, true); return mark(false); }
-  if (i && (w.id === 'sheet' || (w.id === 'info' ? i.slug : canSubs(i)))) {
+  if (i && (w.id === 'sheet' || (w.id === 'info' ? i.slug : w.id === 'allot' ? canAllot(i) : canSubs(i)))) {
     wanted = null; const t = i.stage === 'Upcoming' ? 'upcoming' : DONE.includes(i.stage) ? 'listed' : 'open';
     if (t !== tab) goTab(t, true);
     mark(false); return openPage(w.id, i.key); // the tab lies below, so Back leads to the list
@@ -784,7 +876,7 @@ function hide(d) {
 }
 let settled = 0; // taps meant for the page before must not press something on the page that just appeared
 function show(d, key, quiet) { d.at = key; if (d.open) return; settled = Date.now() + 400; layers.push(d); document.documentElement.classList.add('locked'); if (!quiet) mark(true); d.showModal(); d.scrollTop = 0; }
-for (const id of ['sheet', 'info', 'subs', 'notice']) $(id).addEventListener('close', () => {
+for (const id of ['sheet', 'info', 'subs', 'notice', 'allot', 'card']) $(id).addEventListener('close', () => {
   if ($(id).open) return; // opened again meanwhile
   settled = Date.now() + 300; if (![...document.querySelectorAll('dialog')].some((d) => d.open)) document.documentElement.classList.remove('locked');
   if ($('toast').parentNode === $(id)) document.body.appendChild($('toast'));
@@ -835,7 +927,7 @@ $('filters').onclick = (e) => {
 $('refresh').onclick = async () => { if (busy) return toast('Already updating…', true); await refresh(); toast(failed ? 'Could not refresh. ' + failed : 'Figures are up to date'); };
 $('sky').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) openSheet(b.dataset.k); };
 function openSheet(key, quiet) { shown = key; lots = dig(merged().find((i) => i.key === shown), 'sme') ? 2 : 1; sheet(); show($('sheet'), key, quiet); }
-$('out').onclick = (e) => { if (e.target.closest('[data-a=refresh]')) { failed = ''; render(); return refresh(); } const go = e.target.closest('[data-go]'); if (go) return go.dataset.go === tab ? $('out').querySelector('section').scrollIntoView() : goTab(go.dataset.go); const w = e.target.closest('[data-w]'); if (w) return w.closest('.ipo').gone ? undefined : toggleWatch(w.dataset.w); const s = e.target.closest('[data-s]'); if (s) return openSubs(s.dataset.s); const n = e.target.closest('[data-i]'); if (n) return openInfo(n.dataset.i); const b = e.target.closest('[data-k]'); if (b) openSheet(b.dataset.k); };
+$('out').onclick = (e) => { if (tab === 'pan' && panClick(e)) return; const r = e.target.closest('[data-r]'); if (r) return openAllot(r.dataset.r); if (e.target.closest('[data-a=refresh]')) { failed = ''; render(); return refresh(); } const go = e.target.closest('[data-go]'); if (go) return go.dataset.go === tab ? $('out').querySelector('section').scrollIntoView() : goTab(go.dataset.go); const w = e.target.closest('[data-w]'); if (w) return w.closest('.ipo').gone ? undefined : toggleWatch(w.dataset.w); const s = e.target.closest('[data-s]'); if (s) return openSubs(s.dataset.s); const n = e.target.closest('[data-i]'); if (n) return openInfo(n.dataset.i); const b = e.target.closest('[data-k]'); if (b) openSheet(b.dataset.k); };
 $('info').onclick = (e) => {
   if (e.target === $('info')) return hide($('info')); // a click outside, on wide screens
   const a = e.target.closest('[data-n]');
@@ -851,6 +943,7 @@ $('subs').onclick = (e) => {
   else if (b.dataset.m) { subsMode = b.dataset.m; subsHtml(); $('subsBody').querySelector(`[data-m=${subsMode}]`).focus({ preventScroll: true }); }
 };
 $('sheet').onclick = (e) => {
+  const r = e.target.closest('[data-r]'); if (r) return openAllot(r.dataset.r);
   const s = e.target.closest('[data-s]'); if (s) return openSubs(s.dataset.s);
   const n = e.target.closest('[data-i]'); if (n) return openInfo(n.dataset.i);
   const a = e.target === $('sheet') ? 'close' : dig(e.target.closest('[data-a]'), 'dataset', 'a');

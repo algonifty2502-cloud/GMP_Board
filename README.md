@@ -37,7 +37,7 @@ The app shows the error and tries again by itself.
 - `store:` in the Vercel logs: the database did not answer; the app goes on without it.
 
 ## Addresses
-Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`. `/` leads to the tab used last (`/open-closed` on the first visit). The chosen board and sort order are remembered on the device. All of them are `public/index.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES` in `index.html`.
+Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, `/pan`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`, `/allotment/<name>`. `/` leads to the tab used last (`/open-closed` on the first visit). The chosen board and sort order are remembered on the device. All of them are `public/index.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES` in `index.html`.
 
 ## Look and movement
 - `public/index.html` is the whole app. `public/motion.js` holds the 3D chart (plain WebGL, no library) and all animation. The app works without it, and on slow phones or with "reduce motion" switched on it uses a light version by itself.
@@ -48,5 +48,6 @@ Every page has its own link, which can be shared, reloaded and used with Back an
 ## Limits
 - The GMP change marker (▲▼) and history are recorded on your phone, only from the times you open the app.
 - Closing time is assumed to be 5 pm IST.
-- The app does not check your own allotment. "Check allotment" opens the registrar's site (or BSE's), where you enter your PAN.
+- Allotment by PAN is asked at the registrar's own public page (`lib/check.js`): MUFG Intime, Bigshare and KFin. These are not official interfaces and can change at any time. Purva has a CAPTCHA, and Skyline, Cameo, Integrated and others are not built in: there the app copies the PAN and opens the official page.
+- PANs and results are stored only in the browser (`localStorage`). `/api/allotment` passes a PAN on in the request body; it does not store or log it and does not return the holder's name.
 - Anyone with the URL can open the site. It asks search engines not to index it. Keep the link to yourself.

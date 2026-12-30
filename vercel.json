@@ -5,8 +5,8 @@
   "functions": { "api/*.js": { "maxDuration": 60 } },
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/(upcoming|open-closed|allotted-listed|watchlist)", "destination": "/index.html" },
-    { "source": "/(ipo|more-info|subscription)/:name", "destination": "/index.html" }
+    { "source": "/(upcoming|open-closed|allotted-listed|watchlist|pan)", "destination": "/index.html" },
+    { "source": "/(ipo|more-info|subscription|allotment)/:name", "destination": "/index.html" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
