@@ -7,7 +7,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node server.js", "pages": "node tools/pages.mjs",
+    "start": "node server.js", "pages": "node tools/pages.mjs", "owner": "node --env-file=.env tools/owner.mjs",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {

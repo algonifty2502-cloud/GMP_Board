@@ -38,22 +38,24 @@ The other three were larger issues. Lalbaba Engineering (+25.6%) and Carlsberg I
 ## When nobody quoted anything
 For 11 IPOs there was no quote at all. Three opened higher, three exactly at the offer price and five lower. The worst was Hotel Polo Towers with −10.4%.
 ## What we take from it
-- One lonely GMP figure for a small IPO is close to worthless. This is why our cards say "1 source only" or "sources differ".
+- One lonely GMP figure for a small IPO is close to worthless.
 - High subscription is no protection. Meta Tech Ventures was subscribed 64 times and still opened 20% down.
 - Two weeks prove nothing about the next IPO. They only show how often the crowd was wrong, even in a calm month.` },
-{ slug: 'how-gmp-board-checks-its-figures', title: 'How GMP Board checks its figures', lead: 'Every figure needs a second source. If there is none, the app says so instead of guessing.', text: `
-Most IPO sites copy numbers from one another, and a mistake travels with them. We try to do it differently: a figure is only shown as confirmed when a second source agrees that does not belong to the first.
+{ slug: 'how-gmp-board-checks-its-figures', title: 'How GMP Board checks its figures', lead: 'Dates, prices and subscription need a second source. The GMP comes from the site that was closest to real listings.', text: `
+Most IPO sites copy numbers from one another, and a mistake travels with them. We try to do it differently: a figure is only shown when a second source agrees that does not belong to the first. The GMP is the one exception.
 | Figure | It is checked against |
 | Dates and offer price | The issue lists of the National Stock Exchange |
 | Listing price | NSE's daily price file; on the day itself, and for issues on BSE only, a second website |
 | Subscription | Its own arithmetic, then the bids at NSE or a second website |
-| GMP | A second website, because no official figure exists |
+| GMP | Cannot be confirmed by anyone. We take it from one site, see below |
 | Company figures | Two websites that publish them separately |
 ## What the labels mean
 - **Data not available:** no source confirmed the figure, or the last update is too old.
-- **none quoted:** no site has a GMP for this IPO. We show ₹0, but it is not a forecast.
-- **1 source only:** one site quotes a GMP and the other does not. Be careful with it.
-- **sources differ:** both quote one, but too far apart. We show both ends.
+- **Not quoted yet:** nobody has named a GMP for this IPO.
+- **₹0:** the source lists the IPO without a premium. This often means that nobody trades it, so it is not a forecast.
+- **The time beside the GMP:** when the source last updated its list.
+## Where the GMP comes from
+There is no official GMP, so we tested the sites that publish one. For 27 IPOs that listed in December 2026 we compared the last figure with the real opening price. [ipowiz.in](https://www.ipowiz.in/) came closest, with an average miss of 5.3% of the offer price. We show its figure only, and do not mix it with others. It is still a guess: some IPOs opened 20% away from it.
 ## A real example
 For some SME IPOs, a widely read site counted the shares reserved for the market maker as if wealthy investors had asked for them. That made the subscription look higher than it was. For Apar Advertisers it said 10.16 times, while the bids add up to 10.08 times. Our check noticed that the difference was exactly the market maker's 1,26,400 shares, and shows the corrected figure.
 ## What we cannot check

@@ -2,33 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseSubscription, resetListings } from '../lib/listings.js';
 import { checksDone, loadIpos, loadSubscription, resetSource } from '../lib/source.js';
-import { agreeOnGmp, arithmetic, judgeGmp, parseQuotes, reconcile, sameBids, verifyFacts, withoutMaker } from '../lib/verify.js';
+import { arithmetic, liveGmp, parseQuotes, reconcile, sameBids, verifyFacts, withoutMaker } from '../lib/verify.js';
 import { mockFetch, quotesHtml, subscriptionHtml } from './fixtures.js';
 
 const NOW = Date.parse('2026-12-30T14:30:00+05:30');
 const load = async (o) => { resetSource(); resetListings(); globalThis.fetch = mockFetch(o).f; await loadIpos(NOW); await checksDone(); const d = await loadIpos(NOW + 1000); return (n) => d.ipos.find((i) => i.name.startsWith(n)); };
 const table = () => parseSubscription(subscriptionHtml).rows;
 
-test('GMP: shown only when two sites quote one and agree', () => {
-  assert.deepEqual([agreeOnGmp(47, 45, 81).gmp, agreeOnGmp(270, 271, 539).gmp, agreeOnGmp(-5, -4, 100).gmp], [45, 271, -4]);
-  assert.match(agreeOnGmp(5, 60, 265).why, /different/); assert.match(agreeOnGmp(8, 0, 77).why, /Only one/);
-  assert.match(agreeOnGmp(0, 0, 57).why, /No GMP/, 'the 0 both sites print without a quote is not a GMP of 0'); assert.equal(agreeOnGmp(null, null, 57).gmp, null);
+test('GMP: one figure from one site, with its time; never a range or a mixture', () => {
+  const row = { name: 'Conceptia Technologies', key: 'conceptiatechnologies', gmp: 47, price: 81 }, q = parseQuotes(quotesHtml([['Conceptia Technologies', '₹52 +64.2%', 81], ['Other Things', '-₹3', 50]]));
+  assert.deepEqual(liveGmp(row, q, NOW), { gmp: 52, at: '2026-12-30T08:50:00.000Z', why: null }, 'the older figure of the other site plays no part');
+  const exact = parseQuotes(quotesHtml([['Oswal Cables', '₹1 +0.7%', 106]]) + '<script type="application/ld+json">{"name":"What is Oswal Cables IPO GMP today?","acceptedAnswer":{"@type":"Answer","text":"₹0.70 on the ₹106 issue price"}}</script>'); assert.equal(liveGmp({ name: 'Oswal Cables', key: 'oswalcables' }, exact, NOW).gmp, 0.7);
+  assert.equal(liveGmp({ name: 'Other Things', key: 'otherthings' }, q, NOW).gmp, -3); assert.match(liveGmp({ name: 'New One', key: 'newone' }, q, NOW).why, /^No GMP/);
+  assert.match(liveGmp(row, q, NOW + 20 * 3_600_000).why, /too old/); assert.match(liveGmp(row, null, NOW).why, /could not be read/);
 });
-test('GMP: too old, or the second site is silent → not available', () => {
-  const row = { name: 'Conceptia Technologies', key: 'conceptiatechnologies', gmp: 47, price: 81 }, q = parseQuotes(quotesHtml([['Conceptia Technologies', '₹45', 81]]));
-  const good = judgeGmp(row, q, NOW); assert.deepEqual([good.gmp, good.at], [45, '2026-12-30T08:50:00.000Z']);
-  assert.match(judgeGmp(row, q, NOW + 4 * 3_600_000).why, /too old/); assert.match(judgeGmp(row, null, NOW).why, /could not be checked/);
-});
-test('GMP in the app: agreeing, contradicting and never quoted', async () => {
-  const by = await load(); assert.equal(by('Conceptia').gmp, 45);
-  assert.deepEqual([by('Transline').gmp, by('Transline').why.gmp], [null, 'Two sources quote different GMPs.']);
-  assert.deepEqual([by('Shriram').gmp, by('Shriram').why.gmp], [null, 'No GMP has been quoted.']);
-  assert.deepEqual([by('Anjali').gmp, by('Anjali').why.gmp], [null, 'Only one source quotes a GMP.'], 'after listing too');
-});
-test('GMP: what the sites print goes along, marked, when it is not confirmed', async () => {
-  const by = await load();
-  assert.deepEqual([by('Transline').gmpSeen, by('Shriram').gmpSeen, by('Conceptia').gmpSeen], [[5, 60], [0, 0], null]);
-  assert.equal(by('Anjali').gmpSeen.filter(Boolean).length, 1);
+test('GMP in the app: before and after listing', async () => {
+  const by = await load(); assert.deepEqual(['Conceptia', 'Transline', 'Shriram', 'Supreet', 'Anjali'].map((n) => by(n).gmp), [45, 60, 0, 10.5, 0]); assert.ok(by('Conceptia').gmpAt); assert.equal(by('Supreet').gmpAt, null); assert.equal('gmpSeen' in by('Transline'), false);
+  assert.match(by('Carlsberg').why.gmp, /^No GMP/, 'no page there');
 });
 test('subscription: the table has to add up', () => {
   assert.equal(arithmetic(table(), 142), null);

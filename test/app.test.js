@@ -56,7 +56,8 @@ test('listing cards: InvITs, and postponed issues are left out, undated ones hav
   assert.deepEqual([c[3].priceMin, c[3].price, c[3].listing, c[3].listingPrice], [null, 84, '2026-12-30', null], 'listed, price not out yet');
 });
 test('listing detail and registrar links', () => {
-  assert.deepEqual(parseListingDetail(ipojiDetail('Dec 28, 2026', 'Dec 30, 2026', 'MUFG Intime India Pvt.Ltd.', '153.0(NSE)')), { allotment: '2026-12-28', listing: '2026-12-30', registrar: 'MUFG Intime India Pvt.Ltd.', listingPrice: 153, listingExchange: 'NSE' });
+  assert.deepEqual(parseListingDetail(ipojiDetail('Dec 28, 2026', 'Dec 30, 2026', 'MUFG Intime India Pvt.Ltd.', '153.0(NSE)')), { allotment: '2026-12-28', listing: '2026-12-30', registrar: 'MUFG Intime India Pvt.Ltd.', listingPrice: 153, listingExchange: 'NSE', size: null, shares: null });
+  const z = parseListingDetail('<div>Issue size ₹429.07 Cr</div><li>Total issue size</li><li>1,61,91,500 shares (aggregating up to ₹429.07 crore)</li>'); assert.deepEqual([z.size, z.shares], [429.07, 16191500]);
   assert.match(allotmentUrl('Bigshare Services Pvt.Ltd.'), /bigshareonline/);
   assert.match(allotmentUrl(null), /bseindia/, 'unknown registrar → BSE');
 });

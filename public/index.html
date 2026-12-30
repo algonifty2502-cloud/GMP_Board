@@ -279,6 +279,8 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 .hi{padding:26px 22px 18px;text-align:center}.hi img{display:block;margin:0 auto 12px;border-radius:18px;box-shadow:0 5px 0 #0000002e,0 16px 24px -8px #0a5be08c}.hi h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.025em;display:block;padding:0}.hi .sub{margin-top:6px;font-size:15px;line-height:1.45;color:var(--mute)}.hi label,.nameform label{display:block;margin-top:14px;text-align:left;font-size:14px;font-weight:600}.hi input,.nameform input{display:block;width:100%;height:50px;margin-top:6px;border:0;border-radius:14px;padding:0 14px;font-size:17px;font-weight:500;background:var(--fill);box-shadow:var(--groove)}.hi input:focus,.nameform input:focus{outline:0;box-shadow:var(--groove),0 0 0 3px var(--tint)}.hi [aria-invalid=true],.nameform [aria-invalid=true]{box-shadow:var(--groove),0 0 0 2px var(--down)}.err{margin:5px 4px 0;font-size:13px;text-align:left;color:var(--down)}.err:empty{display:none}.hi .google{max-width:none;margin:20px 0 4px}.google[hidden]{display:none}.skip{display:block;width:100%;min-height:46px;font-size:16px;font-weight:600;color:var(--tint)}.skip:active{opacity:.6}.hi label small{font-weight:400;color:var(--mute)}.hi .small{margin-top:4px;font-size:12px;line-height:1.45;color:var(--mute)}.hi a{color:var(--tint)}@media(max-height:660px){.hi{padding:16px 18px 10px}.hi img{width:44px;height:44px;margin-bottom:8px;border-radius:12px}.hi h2{font-size:21px}.hi .sub{margin-top:3px;font-size:14px}.hi label{margin-top:9px}.hi input{height:44px;margin-top:4px}.hi .google{min-height:46px;margin:14px 0 2px}.skip{min-height:42px}}
 .nodialog #hello{top:4vh;bottom:auto;margin:0 auto}
 .namerow{display:flex;align-items:center;padding:12px 8px 12px 16px}.namerow .who b{font-size:17px;font-weight:650;overflow-wrap:anywhere}.nameform label:first-child{margin-top:0}.nameform .bt{margin-top:18px}
+#inst{position:fixed;z-index:12;left:10px;right:10px;top:8px;top:calc(8px + env(safe-area-inset-top));max-width:520px;margin:0 auto;display:flex;align-items:center;gap:11px;padding:11px 6px 11px 12px;border-radius:22px;background:var(--card);box-shadow:var(--deep),0 18px 44px #000000a6;border:1px solid var(--edge);transform:perspective(900px) translateY(-140%) rotateX(50deg);transform-origin:50% 0;opacity:0;transition:transform .5s cubic-bezier(.2,1.2,.35,1),opacity .3s}#inst.on{transform:none;opacity:1}#inst[hidden]{display:none}#inst img{border-radius:12px}#inst div{flex:1;min-width:0}#inst b{display:block;font-size:15.5px;font-weight:700}#inst small{display:block;font-size:12.5px;line-height:1.35;color:var(--mute)}#inst .btn{flex:none;min-height:42px;padding:0 16px;color:#fff;background:linear-gradient(var(--btn1),var(--btn2))}#inst .btn[hidden]{display:none}#inst .ic{flex:none;width:36px}@media(prefers-reduced-motion:reduce){#inst{transition:opacity .2s;transform:none}}
+.more button{display:block;width:100%;padding:15px 16px;text-align:left;font-weight:600;border-bottom:1px solid var(--line)}.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nums div{padding:18px 16px;border-radius:20px;background:var(--card);box-shadow:var(--deep)}.nums b{display:block;font-size:36px;font-weight:750;letter-spacing:-.03em;line-height:1.1}.nums span{font-size:13.5px;color:var(--mute)}.nums .live b{color:var(--up)}.nums .live span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#25b862}.stats h4{margin:8px 4px 0;font-size:18px;font-weight:700}.stats h4 small{color:var(--mute);font-weight:500}.days{display:flex;align-items:flex-end;gap:6px;height:170px;overflow-x:auto}.days div{flex:1;min-width:20px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.days i{width:100%;max-width:34px;min-height:3px;border-radius:7px 7px 3px 3px;background:linear-gradient(var(--btn1),var(--btn2))}.days b{order:-1;font-size:12px}.days small{font-size:11.5px;color:var(--mute)}
 #mine[hidden]{display:none}.face{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--solid);color:#fff;font-size:14px;font-weight:700}.face img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}.face.big{width:84px;height:84px;font-size:34px;box-shadow:var(--deep)}
 .google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:340px;min-height:52px;margin:12px 0 6px;padding:0 18px;border:1px solid #747775;border-radius:26px;background:#fff;color:#1f1f1f;font-size:16.5px;font-weight:600;box-shadow:0 4px 0 #00000022,0 12px 20px -8px #00000055;transition:transform .12s,box-shadow .12s}.google svg{width:22px;height:22px;stroke:none}.google:active{transform:translateY(3px);box-shadow:0 1px 0 #00000022}.google:disabled{opacity:.7}.acct .sbody{gap:14px}.acct .pcard p{line-height:1.5}.acct .bt{padding:0;width:100%}.acct .bt .red{background:var(--down-bg);color:var(--down)}.acct .note a{color:var(--tint)}
 @media(max-width:479px){.top{padding-left:14px;padding-right:6px}.top .ic{width:36px}.top #theme{width:44px}.sw{transform:scale(.82)}.face{width:27px;height:27px}.face.big{width:84px;height:84px}h1{font-size:22px}.stat{font-size:12px}}@media(max-width:359px){.top{padding-left:10px;gap:0}.top .ic{width:33px}.top #theme{width:40px}.sw{transform:scale(.72)}h1{font-size:17px}.stat{font-size:11px}.top svg{width:21px;height:21px}}@media(max-width:319px){#refresh{display:none}}
@@ -313,13 +315,15 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 </div></header>
 <nav class="glass" role="tablist" aria-label="IPO stage" id="tabs"></nav>
 <main class="wrap"><section id="sky" hidden aria-label="Chart: one bar for each IPO"><canvas aria-hidden="true"></canvas><div class="cap"></div><div class="names"></div></section><div id="out"><div class="wait"><span class="coin" aria-hidden="true"><i>₹</i><i></i><i></i><i></i><i></i><i></i><i>₹</i></span><span class="say">Getting live IPO data…</span></div><div class="sk s"></div><div class="sk"></div></div></main>
-<footer class="glass"><p>All info for education purpose only. GMP is an unofficial grey-market quote. It can differ between sites and does not guarantee the listing price. GMP from <span id="src">ipoview.in</span> and ipowiz.in; where the two do not agree, the card says so. Allotment, listing and subscription data from <a href="https://www.ipoji.com/">IPO Ji</a>, checked against NSE or a second site. Other figures that cannot be confirmed are not shown. Updates by itself every minute.<span id="credit"></span></p><p class="links"><a href="/guide">IPO guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></p></footer>
+<footer class="glass"><p>All info for education purpose only. GMP is an unofficial grey-market quote. It can differ between sites and does not guarantee the listing price. GMP from ipowiz.in, the IPO list from <span id="src">ipoview.in</span>. Allotment, listing and subscription data from <a href="https://www.ipoji.com/">IPO Ji</a>, checked against NSE or a second site. Other figures that cannot be confirmed are not shown. Updates by itself every minute.<span id="credit"></span></p><p class="links"><a href="/guide">IPO guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></p></footer>
 <dialog id="info" class="page info" aria-label="More information"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>More information</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="infoBody"></div></dialog>
 <dialog id="subs" class="page subs" aria-label="Subscription details"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Subscription</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="subsBody"></div></dialog>
 <dialog id="allot" class="page allot" aria-label="Allotment"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Allotment</b><button class="ic" data-a="refresh" aria-label="Check again"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="allotBody"></div></dialog>
 <dialog id="diary" class="page diary" aria-label="Calendar and IPO events"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Calendar &amp; Events</b><span></span></div><div class="sbody" id="diaryBody"></div></dialog>
 <dialog id="bell" class="page bell" aria-label="Notifications"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Notifications</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="bellBody"></div></dialog>
 <dialog id="acct" class="page acct" aria-label="Account"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Account</b><span></span></div><div class="sbody" id="acctBody"></div></dialog>
+<dialog id="stats" class="page stats" aria-label="Visitors"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Visitors</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="statsBody"></div></dialog>
+<div id="inst" role="region" aria-label="Install the app" hidden><img src="/icon-192.png" alt="" width="46" height="46"><div><b>Install GMP Board</b><small id="instText"></small></div><button class="btn" id="instGo">Install</button><button class="ic" id="instNo" aria-label="Not now"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <button id="fab" data-a="addpan" aria-label="Add a PAN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <script src="/motion.js" defer></script>
 <dialog id="card" aria-labelledby="cardTitle"><form class="sh" id="cardForm" novalidate><div class="hd"><h3 id="cardTitle">Add a PAN</h3><button type="button" class="ic" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -327,7 +331,7 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 <label>Name <small>(for example Papa; if left empty the app looks for it)</small><input id="panName" maxlength="30" autocomplete="off" placeholder="Optional"></label>
 <button class="btn">Save</button><p class="note">Saved only on this device. It goes only to IPO registrars: when you open an Allotment page, and to find the name if you leave it empty.</p></form></dialog>
 <dialog id="notice" aria-labelledby="noticeTitle" aria-describedby="noticeText"><div class="nt"><span class="tri" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>!</b></span><h3 id="noticeTitle">Please note</h3><p id="noticeText"></p><button class="btn" data-a="close" autofocus>Close</button></div></dialog>
-<dialog id="hello" aria-labelledby="helloTitle"><form class="hi" id="helloForm" novalidate><img src="/icon-192.png" alt="" width="68" height="68"><h2 id="helloTitle">Welcome to GMP Board</h2><p class="sub">Your name is optional. This screen appears only once.</p>
+<dialog id="hello" aria-labelledby="helloTitle"><form class="hi" id="helloForm" novalidate><img src="/icon-192.png" alt="" width="68" height="68"><h2 id="helloTitle">Welcome to GMP Board</h2><p class="sub">Your name is optional. If you enter it, we store it.</p>
 <label>Name <small>(optional)</small><input id="helloFirst" maxlength="40" autocomplete="given-name" autocapitalize="words" spellcheck="false" aria-describedby="helloFirstErr"></label><p class="err" id="helloFirstErr" role="alert"></p>
 <label>Surname <small>(optional)</small><input id="helloLast" maxlength="40" autocomplete="family-name" autocapitalize="words" spellcheck="false" aria-describedby="helloLastErr"></label><p class="err" id="helloLastErr" role="alert"></p>
 <button class="google" id="helloGoogle" autofocus></button>
@@ -370,7 +374,7 @@ const whyText = (i, k) => { const w = dig(i, 'why', k); return w && w !== 'check
 function current(i) {
   if (Date.now() - got < FRESH) return i;
   const live = !i.close || Date.now() < at(i.close, '17:00') + 864e5, old = 'The last update is too old.', why = Object.assign({}, i.why);
-  if (!i.listed) { i.gmp = null; i.gmpAt = null; i.gmpSeen = null; why.gmp = old; } if (live && i.subs) { i.subs = null; why.subs = old; }
+  if (!i.listed) { i.gmp = null; i.gmpAt = null; why.gmp = old; } if (live && i.subs) { i.subs = null; why.subs = old; }
   i.why = why; return i;
 }
 
@@ -424,28 +428,17 @@ function meter(i, p, g) {
   const ring = g != null && p != null ? `<em style="left:${50 + Math.sign(p) * half(p) * .97}%"></em>` : '';
   return `<span aria-hidden="true"><span class="mt"><i class="${tone(v)}" style="${v < 0 ? 'right' : 'left'}:50%;width:${w}%"></i>${ring}</span><span class="sc"><span>−60%</span><span>Offer ${rs(i.price)}</span><span>+60%</span></span></span>`;
 }
-/** What to write when no GMP is confirmed: what the sites print, and how sure that is. Null while it is unknown or too old. */
-function loose(i) {
-  if (i.gmp != null || (!i.gmpSeen && whyOf(i))) return null;
-  const all = (i.gmpSeen || []).filter((n) => n != null), v = all.filter(Boolean).sort((a, b) => a - b);
-  if (!all.length) return { text: 'Not quoted yet', note: '' };
-  if (!v.length) return { text: '₹0', note: 'none quoted', n: 0 };
-  if (v.length === 1 || v[0] === v[1]) return { text: signed(v[0]), note: v.length === 1 ? '1 source only' : 'not confirmed', n: v[0] };
-  return { text: v[0] > 0 ? `+₹${inr.format(v[0])}–${inr.format(v[1])}` : `${signed(v[0])} to ${signed(v[1])}`, note: 'sources differ', n: v[0], hi: v[1] };
-}
+/** An IPO for which nobody has quoted a GMP yet; false while it is unknown or too old. */
+const quiet = (i) => i.gmp == null && (!whyOf(i) || /^No GMP/.test(whyOf(i)));
 const whyOf = (i) => dig(i, 'why', 'gmp');
-const gmpText = (i) => { const l = loose(i); return i.gmp != null ? signed(i.gmp) : l ? (l.text === 'Not quoted yet' ? l.text : `${l.text} (${l.note})`) : whyOf(i) === 'checking' ? 'Checking…' : 'Data not available'; };
-const clockOf = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+const gmpText = (i) => (i.gmp != null ? signed(i.gmp) : quiet(i) ? 'Not quoted yet' : whyOf(i) === 'checking' ? 'Checking…' : 'Data not available');
+const clockOf = (iso) => { const d = new Date(iso), t = { hour: 'numeric', minute: '2-digit' }; return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString('en-IN', t) : d.toLocaleString('en-IN', Object.assign({ day: 'numeric', month: 'short' }, t)); };
 /** The same box on every card: the GMP first (% large, ₹ beside it), the price second, the scale below. */
 function gmpLine(i) {
-  const g = gain(i), ch = change(i), l = loose(i), sold = i.stage === 'Listed' || i.stage === 'Listed today', n = i.gmp != null ? i.gmp : dig(l, 'n'), span = l && l.hi != null;
-  const about = i.gmp == null ? (l ? l.note : '') : i.gmpAt ? clockOf(i.gmpAt) + (ch ? ` ${ch > 0 ? '▲' : '▼'} ${rs(Math.abs(ch))}` : '') : '';
-  const rupees = i.gmp != null ? signed(i.gmp) : l ? l.text : na(whyOf(i)), part = (x) => x / i.price * 100;
-  const share = n == null || !i.price ? '' : !span ? pctS(part(n)) : n > 0 ? `+${part(n).toFixed(0)}–${part(l.hi).toFixed(0)}%` : `${pctS(part(n))} to ${pctS(part(l.hi))}`;
-  const second = g != null ? ['Listed at', `${rs(i.listingPrice)} <i class="${tone(g)}">${pctS(g)}</i>`]
-    : sold ? ['Listed at', na(dig(i, 'why', 'listingPrice'))]
-    : i.price && n != null ? ['Est. listing', rs(i.price + n) + (span ? `–${inr.format(i.price + l.hi)}` : '')] : ['Offer price', i.price ? rs(i.price) : 'Not announced'];
-  return `<span class="gm"><span class="gr"><span><small>${sold ? 'Last GMP' : 'GMP'}${about ? ` · ${about}` : ''}</small><b class="${i.gmp == null ? (span ? 'two' : '') : tone(i.gmp)}">${share ? `${share} <i>${rupees}</i>` : rupees}</b></span><span><small>${second[0]}</small><span class="r">${second[1]}</span></span></span>${i.price ? meter(i, n != null && !span ? n : null, g) : ''}</span>`;
+  const g = gain(i), p = pct(i), ch = change(i), sold = i.stage === 'Listed' || i.stage === 'Listed today', at0 = i.gmpAt ? clockOf(i.gmpAt) : '';
+  const first = i.gmp == null ? `<span class="na">${gmpText(i)}</span>` : p == null ? signed(i.gmp) : `${pctS(p)} <i>${signed(i.gmp)}</i>`;
+  const second = g != null ? ['Listed at', `${rs(i.listingPrice)} <i class="${tone(g)}">${pctS(g)}</i>`] : sold ? ['Listed at', na(dig(i, 'why', 'listingPrice'))] : i.price && i.gmp != null ? ['Est. listing', rs(i.price + i.gmp)] : ['Offer price', i.price ? rs(i.price) : 'Not announced'];
+  return `<span class="gm"><span class="gr"><span><small>${sold ? 'Last GMP' : 'GMP'}${at0 ? ` · ${at0}` : ''}${ch ? ` ${ch > 0 ? '▲' : '▼'} ${rs(Math.abs(ch))}` : ''}</small><b class="${i.gmp == null ? '' : tone(i.gmp)}">${first}</b></span><span><small>${second[0]}</small><span class="r">${second[1]}</span></span></span>${i.price ? meter(i, i.gmp, g) : ''}</span>`;
 }
 const starButton = (i) => `<button class="fav" data-w="${esc(i.key)}" aria-label="${esc(i.name)} in watchlist" aria-pressed="${watch.includes(i.key)}">${STAR}</button>`;
 function rowHtml(i) {
@@ -454,12 +447,13 @@ function rowHtml(i) {
   const status = { Open: 'LIVE', Upcoming: 'UPCOMING', Closed: 'CLOSED', 'Allotment due': 'ALLOTMENT DUE', 'Allotment out': 'ALLOTTED', 'Listed today': 'LISTED TODAY', Listed: 'LISTED' }[s];
   const logo = `<span class="lg" aria-hidden="true">${esc(i.name[0])}${i.logo ? `<img src="${esc(i.logo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ''}</span>`;
   // Nothing but the name is known yet: one short row instead of a card full of "Not announced".
-  if (s === 'Upcoming' && !i.open && !i.price && i.gmp == null) return `<article class="ipo mini"><button class="tap" data-k="${esc(i.key)}"><span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta">Dates awaited · ${loose(i) && loose(i).n ? 'GMP ' + loose(i).text : 'No GMP yet'}</span></span></span></button><div class="bt">${infoButton(i).replace('>More Info<', '>Info<')}</div>${starButton(i)}</article>`;
+  if (s === 'Upcoming' && !i.open && !i.price && i.gmp == null) return `<article class="ipo mini"><button class="tap" data-k="${esc(i.key)}"><span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta">Dates awaited · No GMP yet</span></span></span></button><div class="bt">${infoButton(i).replace('>More Info<', '>Info<')}</div>${starButton(i)}</article>`;
   const dates = [['Allotment', i.allotment], ['Refund', refund], ['Listing', i.listing]];
   return `<article class="ipo"><button class="tap" data-k="${esc(i.key)}">
   <span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta"><span class="pill ${s === 'Open' ? 'live' : ''}">${status}</span>${i.sme ? '<span class="pill">SME</span>' : ''}${s === 'Open' ? `${left(at(i.close, '17:00') - Date.now())} left` : ''}</span></span></span>
   ${gmpLine(i)}
   <span class="of"><span>Offer price</span><span><b>${band || (dig(i, 'why', 'price') ? na() : 'Not announced')}</b>${band && i.lot ? ` · ${i.lot.toLocaleString('en-IN')} × ${min} lot${min > 1 ? 's' : ''}` : ''}</span></span>
+  ${['Open', 'Closed'].includes(s) ? `<span class="of sz"><span>Issue size</span><span><b>${i.issueSize ? esc(i.issueSize) : na()}</b></span></span>` : ''}
   <span class="dt"><span>OPEN ON<i>${full(i.open)}</i></span><span>CLOSE ON<i>${full(i.close)}</i></span></span>
   ${i.allotment || i.listing ? `<span class="ds">${dates.map(([k, d]) => `<span>${k}<i>${d ? shortDay(d) : '–'}</i></span>`).join('')}</span>` : ''}</button>
   ${starButton(i)}
@@ -485,7 +479,7 @@ function tilesHtml(all) {
 let greeted = false;
 /** The bars of the 3D scene: the GMP before listing, the real result after it. */
 function scene(all) {
-  const value = (i) => or(gain(i), or(pct(i), i.price && !i.listed && dig(loose(i), 'n') === 0 ? 0 : null)), most = innerWidth < 480 ? 7 : 12;
+  const value = (i) => or(gain(i), pct(i)), most = innerWidth < 480 ? 7 : 12;
   const pick = { open: (i) => ['Open', 'Closed'].includes(i.stage), listed: (i) => gain(i) != null, watch: (i) => watch.includes(i.key) }[tab];
   const list = pick ? all.filter((i) => pick(i) && value(i) != null).sort((a, b) => String(b.listing || '').localeCompare(String(a.listing || ''))).slice(0, most).sort((a, b) => value(a) - value(b)) : [];
   fx('sky', { open: 'GMP right now', listed: 'Listing result, latest ' + list.length, watch: 'My watchlist' }[tab], list.map((i) => ({ key: i.key, name: i.name, value: value(i), logo: i.logo })), dark());
@@ -502,7 +496,7 @@ function render(quick) {
   put($('tabs'), TABS.map(([k, t, icon]) => `<button role="tab" data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${t.replace('/', '/<wbr>')}${k === 'listed' && fresh ? `<span class="cnt">${fresh}</span>` : ''}</button>`).join(''));
   for (const b of $('tabs').querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.t === tab);
   const q = $('q').value.trim().toLowerCase(), b = filter.board, s = filter.sort;
-  const val = { gmp: (i) => { const n = dig(loose(i), 'n'); return or(pct(i), n != null && i.price ? n / i.price * 100 : -1e9); }, subs: (i) => or(dig(i, 'subs', 'total'), -1) }[s];
+  const val = { gmp: (i) => or(pct(i), -1e9), subs: (i) => or(dig(i, 'subs', 'total'), -1) }[s];
   const all = merged().filter((i) => i.name.toLowerCase().includes(q) && (!b || (b === 'sme') === !!i.sme));
   const groups = { upcoming: ['Upcoming'], open: ['Open', 'Closed'], listed: ['Listed today', 'Allotment out', 'Allotment due', 'Listed'], watch: ['Open', 'Upcoming', 'Closed', 'Allotment due', 'Allotment out', 'Listed today', 'Listed'], pan: [] }[tab];
   const parts = groups.map((g) => {
@@ -549,7 +543,7 @@ function sheet() {
   <dl>${g == null ? (i.stage.startsWith('Listed') ? r('Listing price', na(dig(i, 'why', 'listingPrice')) + (whyText(i, 'listingPrice') ? `<small class="rsn">${esc(whyText(i, 'listingPrice'))}</small>` : '')) : '') : r('Listing price', `${rs(i.listingPrice)} (${pctS(g)})${i.listingExchange ? ` · ${i.listingExchange}` : ''}`)}${r(g == null ? 'GMP' : 'Last GMP', gmpText(i) + (p == null ? '' : ` (${pctS(p)})`))}${r('Est. listing', p == null || g != null ? null : rs(i.price + i.gmp))}
   ${sz ? `<dt style="align-content:center">Lots (${i.lot.toLocaleString('en-IN')} shares each)</dt><dd class="lots"><button data-a="less" aria-label="One lot less">−</button><span>${lots}</span><button data-a="more" aria-label="One lot more">+</button></dd>${r('Amount', rs(sz * i.price))}${g == null ? r('Est. gain if allotted', i.gmp == null ? null : signed(sz * i.gmp)) : r('Gain at listing price', signed(sz * (i.listingPrice - i.price)))}` : ''}</dl>
   ${actions(i)}
-  ${i.stage === 'Upcoming' && i.issueSize ? `<h4>Issue</h4><dl>${r('Issue size', esc(i.issueSize))}</dl>` : ''}
+  ${['Upcoming', 'Open', 'Closed'].includes(i.stage) && i.issueSize ? `<h4>Issue</h4><dl>${r('Issue size', esc(i.issueSize))}</dl>` : ''}
   <h4>Dates</h4><dl>${i.open ? '' : r('Open', 'Not announced')}${r('Open', day(i.open))}${r('Close', day(i.close))}${r('Allotment', day(i.allotment))}${r('Listing', day(i.listing))}${r('Registrar', i.registrar ? esc(i.registrar) : null)}</dl>
   ${due && canAllot(i) ? `<button class="btn wide" data-r="${esc(i.key)}">Check allotment</button>` : ''}
   ${h.length > 1 ? `<h4>GMP changes seen on this phone</h4><dl>${h.map(([t, g]) => r(new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }), signed(g))).join('')}</dl>` : ''}`;
@@ -846,6 +840,8 @@ $('diary').onclick = (e) => {
 };
 $('dates').onclick = () => openDiary();
 
+/** Notes for the way to Google and back. Some browsers empty the memory of the tab on that way, so they lie in the device's, for ten minutes. */
+const note = { put(k, v) { store.set('note-' + k, { v, at: Date.now() }); }, get(k) { const n = store.get('note-' + k, null); return n && Date.now() - n.at < 6e5 ? n.v : null; }, drop(k) { store.set('note-' + k, null); } };
 /* ---------- the first visit offers login and a name, once; both can be skipped ---------- */
 let person = store.get('person', null);
 const fullName = () => (person ? [person.first, person.last].filter(Boolean).join(' ') : '');
@@ -859,7 +855,7 @@ function readName(a, b) {
   }
   if (first) { first.focus(); return null; } return out;
 }
-function keepName(n) { person = n.first || n.last ? n : null; store.set('person', person); store.set('nameNew', true); }
+function keepName(n) { person = n.first || n.last ? n : null; store.set('person', person); store.set('nameNew', true); store.set('nameShare', true); count(true); }
 const greeting = () => $('hello').open;
 function hello() {
   if (person || mine || store.get('greeted', false)) return; // only on the very first visit
@@ -873,7 +869,7 @@ $('hello').addEventListener('close', () => { if (!layers.length) document.docume
 for (const id of ['helloFirst', 'helloLast']) $(id).oninput = () => { $(id + 'Err').textContent = ''; $(id).removeAttribute('aria-invalid'); };
 $('helloForm').onsubmit = (e) => { e.preventDefault(); const n = readName('helloFirst', 'helloLast'); if (!n) return; if (n.first || n.last) keepName(n); toGoogle($('helloGoogle')); setTimeout(() => { if (greeting()) helloDone(); }, 8000); };
 $('helloSkip').onclick = () => { const n = readName('helloFirst', 'helloLast'); if (!n) return; if (n.first || n.last) { keepName(n); toast(`Welcome, ${n.first || n.last}`); } helloDone(); };
-function toGoogle(b) { try { sessionStorage.setItem('signing', '1'); } catch (x) { /* no greeting then */ } b.disabled = true; b.querySelector('span').textContent = 'Opening Google…'; location.href = '/api/auth?back=' + (greeting() ? location.pathname : '/' + PATHS[tab]); }
+function toGoogle(b) { note.put('signing', 1); b.disabled = true; b.querySelector('span').textContent = 'Opening Google…'; location.href = '/api/auth?back=' + (greeting() ? location.pathname : '/' + PATHS[tab]); }
 
 /* ---------- account: login with Google keeps the watchlist the same on every device ---------- */
 let mine = store.get('mine', null), canLogin = store.get('canLogin', false), acctAsk = false, acctName = false, watchTimer = 0;
@@ -888,7 +884,7 @@ function acctHtml() {
   <section class="pcard"><p>You stay logged in on this device. Your watchlist is the same wherever you log in with this Google account.</p></section>
   ${acctAsk ? '<section class="pcard none2"><b>Delete this account?</b><p>Your name, email address, photo and the watchlist on our server are removed at once. What is stored on this device stays here.</p><div class="bt"><button data-m="keep">Keep it</button><button class="red" data-m="delete">Delete</button></div></section>' : '<div class="bt"><button data-m="logout">Log out</button><button data-m="ask">Delete account</button></div>'}`
     : `${nameHtml()}<section class="pcard none2"><b>Log in once</b><p>With your Google account. After that you stay logged in on this device, and your watchlist is the same on your phone and computer.</p>${canLogin ? `<button class="google" data-m="login">${GOOGLE}<span>Continue with Google</span></button>` : '<p>Login is not available right now.</p>'}<p>The app works without a login, too.</p></section>`;
-  $('acctBody').innerHTML += '<section class="pcard flush more"><a href="/guide">IPO guides<small>GMP, allotment and listing in plain words</small></a><a href="/about">About GMP Board</a><a href="/contact">Contact</a></section><p class="note">We get your name, email address and photo from Google, never your password. PANs are not part of the account: they stay on this device. <a href="/privacy">Privacy</a></p>';
+  $('acctBody').innerHTML += `<section class="pcard flush more">${mine && mine.owner ? '<button data-m="stats">Visitors<small>How many people use the app. Only you see this.</small></button>' : ''}<a href="/guide">IPO guides<small>GMP, allotment and listing in plain words</small></a><a href="/about">About GMP Board</a><a href="/contact">Contact</a></section><p class="note">We get your name, email address and photo from Google, never your password. PANs are not part of the account: they stay on this device. <a href="/privacy">Privacy</a></p>`;
 }
 let meAt = store.get('meAt', 0);
 async function loadMe() {
@@ -896,7 +892,7 @@ async function loadMe() {
   try {
     const j = await api('/api/me'); canLogin = !!j.enabled; store.set('canLogin', canLogin);
     if (!canLogin && mine) return; // the server is set up differently at the moment: nothing is thrown away
-    mine = j.user ? { id: j.user.id, name: j.user.name, email: j.user.email, picture: j.user.picture } : null; store.set('mine', mine);
+    mine = j.user ? { id: j.user.id, name: j.user.name, email: j.user.email, picture: j.user.picture, owner: !!j.user.owner || !!(mine && mine.owner && mine.id === j.user.id && Date.now() - meAt < 6e4) } : null; store.set('mine', mine);
     if (j.user) {
       if (store.get('nameNew', false) || (person && !j.user.first && !j.user.last)) sendName(); else if (j.user.first || j.user.last) { person = { first: j.user.first || '', last: j.user.last || '' }; store.set('person', person); }
       if (greeting()) helloDone();
@@ -906,7 +902,9 @@ async function loadMe() {
       else if (String(there) !== String(watch)) { watch = there; store.set('watch', watch); }
       render();
     }
-    let was = false; try { was = !!sessionStorage.getItem('signing'); sessionStorage.removeItem('signing'); } catch (e) { /* no storage: no greeting */ }
+    const was = !!note.get('signing'); note.drop('signing');
+    if (was && mine) offerInstall(true);
+    if (mine) await useKey();
     if (was) toast(mine ? `Welcome, ${person ? person.first || person.last : (mine.name || mine.email || '').split(' ')[0]}` : 'You are not logged in. Please try again.');
   } catch (e) { /* offline: the last known state stays */ }
   $('helloGoogle').hidden = !canLogin && meAt > 0 && store.get('canLogin', null) === false;
@@ -923,6 +921,7 @@ $('acct').onclick = async (e) => {
   if (e.target === $('acct')) return hide($('acct'));
   const b = e.target.closest('button'); if (!b) return; const m = b.dataset.m;
   if (b.dataset.a === 'close') return hide($('acct'));
+  if (m === 'stats') return openStats();
   if (m === 'login') { setTimeout(() => { if ($('acct').open) acctHtml(); }, 8000); return toGoogle(b); }
   if (m === 'name' || m === 'noname') { acctName = m === 'name'; acctHtml(); if (acctName) $('myFirst').focus(); return; }
   if (m === 'ask' || m === 'keep') { acctAsk = m === 'ask'; return acctHtml(); }
@@ -935,8 +934,70 @@ $('acct').onclick = async (e) => {
 $('acct').addEventListener('submit', (e) => { e.preventDefault(); const n = readName('myFirst', 'myLast'); if (!n) return; keepName(n); acctName = false; acctButton(); acctHtml(); toast(person ? 'Name saved' : 'Name removed'); sendName(); });
 $('mine').onclick = () => openAcct();
 /** Asks for the account at the start, but for somebody logged in at most every 15 minutes, unless the watchlist is on the screen. */
-function checkMe() { let signing = false; try { signing = !!sessionStorage.getItem('signing'); } catch (e) { /* no storage */ } if (!mine || signing || store.get('watchNew', false) || Date.now() - meAt > (tab === 'watch' ? 12e4 : 9e5)) loadMe(); }
+function checkMe() { if (!mine || note.get('signing') || store.get('watchNew', false) || Date.now() - meAt > (tab === 'watch' ? 12e4 : 9e5)) loadMe(); }
 acctButton(); setTimeout(checkMe, 0); // once the tab is known
+
+/* ---------- counting visits, and the offer to install the app on phones ---------- */
+const robot = /bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent) && !window.countRobots;
+let device = store.get('device', ''), opens = store.get('opens', 0), newVisit = false;
+if (!/^[a-f0-9]{32}$/.test(device)) { device = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join(''); store.set('device', device); }
+try { newVisit = !sessionStorage.getItem('opened'); sessionStorage.setItem('opened', '1'); } catch (e) { /* no storage: not counted */ }
+if (newVisit) store.set('opens', ++opens);
+/** Tells the server that the app is in use. The database hears of it once a day, and when a name or the installation is new. */
+function count(now) {
+  if (robot) return; const inst = installed(), last = store.get('counted', {}), body = { id: device };
+  if (now || last.day !== today() || last.inst !== inst) { Object.assign(body, { open: true, opens, installed: inst }); if (store.get('nameShare', false)) Object.assign(body, { named: true, first: person ? person.first : '', last: person ? person.last : '' }); }
+  api('/api/me?do=visit', body).then(() => { if (body.open) store.set('counted', { day: today(), inst }); }, () => {});
+}
+setTimeout(count, 2500); setInterval(() => { if (!document.hidden) count(); }, 12e4);
+let asking4 = null, offered = false; // asking4: the browser's own install question, kept until somebody taps Install
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); asking4 = e; });
+addEventListener('appinstalled', () => { store.set('installed', true); closeInstall(); count(true); });
+const phone = () => matchMedia('(pointer:coarse) and (max-width:900px)').matches;
+function closeInstall() { $('inst').classList.remove('on'); setTimeout(() => { $('inst').hidden = true; }, 350); }
+/** On phones: on the first visit, after a login, and on every tenth visit; never inside the installed app, and once a visit. */
+function offerInstall(login) {
+  if (offered || !phone() || installed() || store.get('installed', false) || !(login || (newVisit && (opens === 1 || opens % 10 === 0)))) return; offered = true;
+  let tries = 0; (function wait() { // until nothing else is on the screen
+    if (greeting() || layers.length || document.hidden) { if (++tries < 200) setTimeout(wait, 700); return; }
+    const own = !!asking4; $('instText').textContent = own ? 'Opens like an app, with alerts' : isApple ? 'Tap Share, then "Add to Home Screen"' : 'Browser menu ⋮, then "Install app"'; $('instGo').hidden = !own;
+    $('inst').hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => $('inst').classList.add('on')));
+  })();
+}
+$('instNo').onclick = closeInstall;
+$('instGo').onclick = async () => { const q = asking4; closeInstall(); if (!q) return; asking4 = null; q.prompt(); try { if ((await q.userChoice).outcome === 'accepted') store.set('installed', true); } catch (e) { /* the browser has closed its question */ } };
+setTimeout(() => offerInstall(false), 2500);
+
+/* ---------- the owner's page ---------- */
+let ownerKey = (/^#key=([\w-]{10,60})$/.exec(location.hash) || [])[1] || ''; // from the private link; taken before the address is rewritten
+let nums = null, numsSay = '', numsTimer = 0;
+const whenText = (iso) => { const d = new Date(iso); return d.toDateString() === new Date().toDateString() ? clockOf(iso) : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); };
+function statsHtml() {
+  const box = (n, t, cls) => `<div class="${cls || ''}"><b>${Number(n || 0).toLocaleString('en-IN')}</b><span>${t}</span></div>`, most = nums ? Math.max(1, ...nums.days.map((d) => d.n)) : 1;
+  $('statsBody').innerHTML = !nums ? (numsSay ? `<section class="pcard none2"><b>${esc(numsSay)}</b>${mine ? '' : '<p>Log in with your own Google account first, then open this page again.</p>'}</section>` : waiting('Counting…')) : `<div class="nums">${box(nums.now, 'using it right now', 'live')}${box(nums.today, 'people today')}${box(nums.week, 'people in 7 days')}${box(nums.total, 'people so far')}</div>
+  ${kvHtml([['New today', nums.fresh], ['Installed as an app', nums.installed], ['Logged in with Google', nums.logins], ['Phones with notifications', nums.phones], ['Counted since', nums.since ? longDay(String(nums.since).slice(0, 10)) : '–']])}
+  <h4>New people each day</h4><section class="pcard days">${nums.days.map((d) => `<div><i style="height:${Math.round(d.n / most * 100)}%"></i><b>${d.n}</b><small>${Number(d.day.slice(8))}</small></div>`).join('') || '<p>Nobody yet.</p>'}</section>
+  <h4>Names <small>${nums.named}</small></h4>${nums.names.length ? `<section class="pcard flush">${nums.names.map((n) => `<div class="arow"><span class="who"><b>${esc([n.first, n.last].filter(Boolean).join(' '))}</b><small>First visit ${whenText(n.at)} · opened ${n.opens}×${n.installed ? ' · installed' : ''}</small></span><small>${whenText(n.seen_at)}</small></div>`).join('')}</section>` : '<section class="pcard"><p>Nobody has entered a name yet.</p></section>'}
+  <p class="note">One device counts as one person. "Right now" means in the last three minutes and is approximate. Names can be anything people type in.</p>`;
+}
+async function loadStats() {
+  const key = ownerKey; ownerKey = '';
+  try {
+    if (key) { await api('/api/me?do=claim', { key }); if (mine) { mine.owner = true; store.set('mine', mine); } toast('This page now belongs to your account'); }
+    nums = await api('/api/me?do=stats'); numsSay = '';
+  } catch (e) { if (!nums) numsSay = e.message; if (key && !mine) note.put('claim', key); }
+  if ($('stats').open) statsHtml(); clearTimeout(numsTimer); if (nums) numsTimer = setTimeout(() => { if ($('stats').open && !document.hidden) loadStats(); }, 3e4);
+}
+/** The private link was opened before the login: the key waits in this tab until it has worked or turned out to be used up. */
+let keyBusy = false;
+async function useKey() {
+  if (keyBusy) return; const key = note.get('claim'); if (!key) return;
+  keyBusy = true;
+  try { await api('/api/me?do=claim', { key }); mine.owner = true; store.set('mine', mine); openStats(); } catch (e) { toast(e.message); if (!/has been used/.test(e.message)) return; } finally { keyBusy = false; }
+  note.drop('claim');
+}
+function openStats(key, quiet) { $('statsBody').arrived = null; statsHtml(); show($('stats'), '', quiet); arrive('stats', 'x', true); loadStats(); }
+$('stats').onclick = (e) => { if (e.target === $('stats')) return hide($('stats')); const a = dig(e.target.closest('[data-a]'), 'dataset', 'a'); if (a === 'close') hide($('stats')); else if (a === 'refresh') loadStats(); };
 
 /* ---------- notifications: the bell and the phone ---------- */
 let bell = store.get('bell', { key: null, notes: [] }), notesAt = 0, seenAt = store.get('bellSeen', ''), pushBusy = false, pushSay = '', bellWait = false;
@@ -1051,7 +1112,7 @@ function infoHtml() {
   const i = merged().find((x) => x.key === infoKey), d = infoData[infoKey]; if (!i) return;
   const opened = new Set([...$('infoBody').querySelectorAll('details[open] summary')].map((e) => e.textContent)); // keep what the reader opened
   const band = i.price ? (i.priceMin && i.priceMin !== i.price ? `₹${i.priceMin}–${i.price}` : rs(i.price)) : null;
-  const facts = [['Type', i.sme ? 'SME' : 'Mainboard'], ['Status', i.stage], ['Open', i.open && day(i.open)], ['Close', i.close && day(i.close)], ['Price band', band], ['Lot size', i.lot && `${i.lot.toLocaleString('en-IN')} shares`], ['Allotment', i.allotment && day(i.allotment)], ['Listing', i.listing && day(i.listing)], ['GMP', gmpText(i)], ['Issue size', !i.open && i.issueSize]].filter(([, v]) => v);
+  const facts = [['Type', i.sme ? 'SME' : 'Mainboard'], ['Status', i.stage], ['Open', i.open && day(i.open)], ['Close', i.close && day(i.close)], ['Price band', band], ['Lot size', i.lot && `${i.lot.toLocaleString('en-IN')} shares`], ['Allotment', i.allotment && day(i.allotment)], ['Listing', i.listing && day(i.listing)], ['GMP', gmpText(i)], ['Issue size', i.issueSize]].filter(([, v]) => v);
   const sec = d ? infoSections(i, d) : [];
   $('infoBody').innerHTML = `<section class="hero"><div class="cap">IPO at a glance</div><h3>${esc(i.name)}</h3></section>
   <dl class="glance">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -1127,7 +1188,7 @@ document.addEventListener('click', (e) => { // links to other sites: say so at o
 addEventListener('online', () => refresh()); addEventListener('offline', () => toast('You are offline. Showing the last figures.'));
 const layers = []; // open dialogs, lowest first; history has one entry for each
 /* ---------- addresses: every tab and every page of an IPO has its own ---------- */
-const PATHS = { upcoming: 'upcoming', open: 'open-closed', listed: 'allotted-listed', watch: 'watchlist', pan: 'pan' }, PAGES = { sheet: 'ipo', info: 'more-info', subs: 'subscription', allot: 'allotment' }, PLAIN = { diary: 'calendar', bell: 'notifications', acct: 'account' }; // PLAIN: pages that do not belong to one IPO
+const PATHS = { upcoming: 'upcoming', open: 'open-closed', listed: 'allotted-listed', watch: 'watchlist', pan: 'pan' }, PAGES = { sheet: 'ipo', info: 'more-info', subs: 'subscription', allot: 'allotment' }, PLAIN = { diary: 'calendar', bell: 'notifications', acct: 'account', stats: 'stats' }; // PLAIN: pages that do not belong to one IPO
 const rowOf = (key) => merged().find((i) => i.key === key);
 const canOpen = (x) => !!(PLAIN[x[0]] || (PAGES[x[0]] && rowOf(x[1])));
 const topPage = () => layers.filter((d) => PAGES[d.id] || PLAIN[d.id]).pop();
@@ -1139,15 +1200,15 @@ function mark(push) {
 }
 function entitle() {
   const d = topPage(), i = d && rowOf(d.at), kind = d && { sheet: ': GMP, price and dates', info: ': company details', subs: ' subscription status', allot: ' allotment status' }[d.id];
-  document.title = (d && PLAIN[d.id] ? { diary: 'IPO calendar', bell: 'Notifications', acct: 'Account' }[d.id] : i ? `${i.name} IPO${kind}` : { upcoming: 'Upcoming IPOs', open: 'IPO GMP today: open and closed IPOs', listed: 'IPO allotment status and listing price', watch: 'Watchlist', pan: 'My PAN cards' }[tab]) + ' · GMP Board';
+  document.title = (d && PLAIN[d.id] ? { diary: 'IPO calendar', bell: 'Notifications', acct: 'Account', stats: 'Visitors' }[d.id] : i ? `${i.name} IPO${kind}` : { upcoming: 'Upcoming IPOs', open: 'IPO GMP today: open and closed IPOs', listed: 'IPO allotment status and listing price', watch: 'Watchlist', pan: 'My PAN cards' }[tab]) + ' · GMP Board';
   // For search engines: what the page is about, its one address, and that personal pages are not to be listed.
-  const own = d ? ['bell', 'acct'].includes(d.id) : ['watch', 'pan'].includes(tab), tag = (sel, make) => { let e = document.head.querySelector(sel); if (!e) { e = document.createElement(make[0]); e.setAttribute(make[1], make[2]); document.head.appendChild(e); } return e; };
+  const own = d ? ['bell', 'acct', 'stats'].includes(d.id) : ['watch', 'pan'].includes(tab), tag = (sel, make) => { let e = document.head.querySelector(sel); if (!e) { e = document.createElement(make[0]); e.setAttribute(make[1], make[2]); document.head.appendChild(e); } return e; };
   tag('meta[name=robots]', ['meta', 'name', 'robots']).content = own ? 'noindex' : 'index,follow';
   tag('link[rel=canonical]', ['link', 'rel', 'canonical']).href = 'https://gmpboard.vercel.app' + (location.pathname === '/open-closed' ? '/' : location.pathname);
   const about = $('about'); if (!about.dataset.site) about.dataset.site = about.content;
   about.content = !i ? about.dataset.site : `${i.name} IPO${i.price ? `, offer price ${i.priceMin && i.priceMin !== i.price ? `₹${i.priceMin}–${i.price}` : rs(i.price)}` : ''}${i.open && i.close ? `, open ${day(i.open)} to ${day(i.close)}` : ''}. GMP, subscription, allotment status and listing, compared with a second source.`;
 }
-const openPage = (id, key, quiet) => ({ sheet: openSheet, info: openInfo, subs: openSubs, allot: openAllot, diary: openDiary, bell: openBell, acct: openAcct }[id](key, quiet));
+const openPage = (id, key, quiet) => ({ sheet: openSheet, info: openInfo, subs: openSubs, allot: openAllot, diary: openDiary, bell: openBell, acct: openAcct, stats: openStats }[id](key, quiet));
 let wanted = null; // the page the address asks for, until the list with that IPO is here
 {
   const s = history.state, [first, name] = location.pathname.split('/').filter(Boolean), is = (o) => Object.keys(o).find((k) => o[k] === first);
@@ -1178,7 +1239,7 @@ function hide(d) {
 }
 let settled = 0; // taps meant for the page before must not press something on the page that just appeared
 function show(d, key, quiet) { d.at = key; if (d.open) return; settled = Date.now() + 400; layers.push(d); document.documentElement.classList.add('locked'); if (!quiet) mark(true); d.showModal(); d.scrollTop = 0; }
-for (const id of ['sheet', 'info', 'subs', 'notice', 'allot', 'card', 'diary', 'bell', 'acct']) $(id).addEventListener('close', () => {
+for (const id of ['sheet', 'info', 'subs', 'notice', 'allot', 'card', 'diary', 'bell', 'acct', 'stats']) $(id).addEventListener('close', () => {
   if ($(id).open) return; // opened again meanwhile
   settled = Date.now() + 300; if (![...document.querySelectorAll('dialog')].some((d) => d.open)) document.documentElement.classList.remove('locked');
   if ($('toast').parentNode === $(id)) document.body.appendChild($('toast'));

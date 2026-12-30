@@ -34,7 +34,7 @@ http.createServer(async (req, res) => {
   if (p === '/api/contact') return contact(req, res);
   if (p === '/sitemap.xml') return sitemap(req, res);
   if (p === '/api/tick') return tick(req, res);
-  const page = p === '/' || /^\/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|(ipo|more-info|subscription|allotment)\/[^/]+)$/.test(p); // as in vercel.json
+  const page = p === '/' || /^\/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|stats|(ipo|more-info|subscription|allotment)\/[^/]+)$/.test(p); // as in vercel.json
   const file = path.join(root, page ? 'index.html' : p === '/guide' ? 'guide/index.html' : /^\/(privacy|about|contact|guide\/[a-z0-9-]+)$/.test(p) ? `${p}.html` : p);
   if (!file.startsWith(root + path.sep)) return res.status(403).end();
   try { const b = await readFile(file); res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream'); res.end(b); }

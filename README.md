@@ -19,10 +19,11 @@ Everything updates by itself; nothing is entered by hand. A figure is shown only
 | Dates, offer price | ipoview.in, ipoji.com | NSE's issue list agrees; NSE's dates win. BSE-only issues: the two sites agree |
 | Listing price | ipoji.com | NSE's daily price file agrees. On the day itself, and for BSE SME: ipowatch.in or ipoplatform.com agrees |
 | Subscription | ipoji.com | the table adds up, and the shares bid for match NSE or ipoview.in |
-| GMP | ipoview.in and ipowiz.in | always, if a site prints one. Confirmed when both quote one within ₹2 or 3% of the offer price, not older than 3 hours. Otherwise the card says "none quoted", "1 source only" or "sources differ" |
+| GMP | ipowiz.in only | always, with its time, up to 18 hours old. One figure, no range and no average. Chosen because it was closest to the real listing price in a test with 27 IPOs (30 December 2026) |
+| Issue size | ipoji.com | number of shares × price gives the same amount (within 3%) |
 | Company figures | chittorgarh.com and ipoji.com | a figure on both sites is the same on both |
 
-- The rules are in `lib/verify.js`. GMP has no official source, so agreement of two independent sites is the best check there is.
+- The rules are in `lib/verify.js`. GMP has no official source, so nothing can confirm it; the choice of the site is explained at the top of the GMP part.
 - If ipoview.in fails, the list comes from mainboardgmp.com. Both appear to be run by the same people, so this is a backup and not counted as a check.
 - One source only, not checked: company text, objects, peers, risks, contacts, allotment date, refund and demat dates, and company figures that only one of the two sites prints.
 - Allotment chance is an estimate (applications ÷ winners) until the published result from chittorgarh.com replaces it.
@@ -57,6 +58,12 @@ Every page has its own link, which can be shared, reloaded and used with Back an
 - Texts are in `content/`, the page frame in `tools/pages.mjs`, the style in `public/page.css`. After a change run `npm run pages` and commit the result: Vercel runs no build step.
 - Rules in the guides were checked on the date in `content/guides.mjs`. Open point: SEBI has approved lowering the smallest SME application to ₹1 lakh; once it is in force, change `mainboard-vs-sme-ipo`, `ipo-investor-categories`, `how-ipo-allotment-works` and the "2 lots" on SME cards.
 - Messages from `/contact` are in the Neon table `gmp_message` (one year).
+
+## Visitors and the install notice
+- `lib/visit.js`: each device has a random number. The database (`gmp_visitor`) hears of it once a day, and when a name or the installation is new; "right now" is kept in memory only and is approximate. No IP address is stored.
+- `/stats` shows the numbers and names to the owner only. `npm run owner` prints a link that makes the logged-in account the owner; it works once, for two days.
+- Vercel's free plan allows twelve files in `api/`, and there are twelve. Visits and numbers therefore go through `/api/me?do=…`; put new endpoints there, too.
+- Phones are offered to install the app on the first visit, after a login and on every tenth visit, never inside the installed app.
 
 ## Look and movement
 - `public/index.html` is the whole app. `public/motion.js` holds the 3D chart (plain WebGL, no library) and all animation. The app works without it, and on slow phones or with "reduce motion" switched on it uses a light version by itself.

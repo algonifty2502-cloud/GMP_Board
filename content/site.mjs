@@ -3,7 +3,7 @@ export const site = {
   guides: 'Short, plain explanations of how IPOs work in India: applying, allotment, listing, and what the numbers on the way really mean.',
   pages: [
     { slug: 'about', title: 'About GMP Board', lead: 'A small, free tool that shows IPOs in India and admits what it does not know.', text: `
-GMP Board began with an annoyance: three websites, three different figures for the same IPO, and none of them said how sure it was. So this app compares sources before it shows a number, and writes "Data not available" where they cannot confirm it. How that works is described in [how we check our figures](/guide/how-gmp-board-checks-its-figures).
+GMP Board began with an annoyance: three websites, three different figures for the same IPO, and none of them said how sure it was. So this app compares sources before it shows a date, a price or a subscription figure, and writes "Data not available" where they cannot confirm it. How that works is described in [how we check our figures](/guide/how-gmp-board-checks-its-figures).
 ## What you find here
 - Open, closed, allotted, listed and upcoming IPOs, mainboard and SME, with dates, price and subscription
 - An allotment check for several PANs at once
@@ -38,9 +38,11 @@ Please do not send PANs, passwords, bank details or application numbers. We cann
 })();
 </script>` },
     { slug: 'privacy', title: 'Privacy', lead: 'What is stored, where, and how you get rid of it.', text: `
-GMP Board shows public information about IPOs in India. It works without an account and has no advertising or tracking.
+GMP Board shows public information about IPOs in India. It works without an account, has no advertising, and passes nothing about you to others for advertising.
 ## Your name
-- The first time you open the app, you can enter your name and surname, or skip this. They are stored on your device. Without a login they are not sent to us.
+- The first time you open the app, you can enter your name and surname, or skip this. A name that you enter is stored on your device and in our database, also without a login. You can change or remove it under Account; removing it there removes it from our database, too.
+## Counting visits
+- We count how many people use the app. For this, your device gets a random number. With it we store the days of the first and the last visit, how often the app was opened and whether it is installed. We do not store your IP address or what you look at.
 ## If you log in with Google
 - We receive your name, email address and photo from Google. We never see your password.
 - We store them with the name you entered and your watchlist, to show the same list on all your devices. We use them for nothing else and pass them to nobody.
