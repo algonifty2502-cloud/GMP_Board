@@ -269,13 +269,13 @@ window.motion = (() => {
       const dpr = Math.min(window.devicePixelRatio || 1, lite ? 1 : 2), cw = Math.round(w * dpr), ch = Math.round(h * dpr);
       if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
       gl.viewport(0, 0, cw, ch); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      const span = bars.length * 1.15, roll = lite ? 0 : clamp(scrollY / 900, 0, .35), end = span / 2 + .25, xs = bars.map((b, i) => (i - (bars.length - 1) / 2) * 1.15), points = [];
+      const span = bars.length * pitch, roll = lite ? 0 : clamp(scrollY / 900, 0, .35), end = span / 2 + .25, xs = bars.map((b, i) => (i - (bars.length - 1) / 2) * pitch), points = [];
       for (const x of [-end, end]) for (const z of [-.88, .88]) points.push([x, 0, z], [x, -.24, z]);
       bars.forEach((b, i) => { const t = Math.max(.14, b.tall); for (const x of [-.39, .39]) for (const z of [-.39, .39]) points.push([xs[i] + x, t, z]); points.push([xs[i], -.25, .95]); });
       const m = camera(clamp(rest() + turn, -.9, .85), .4 + roll, points, span); gl.uniformMatrix4fv(u.m, false, m); gl.uniform3fv(u.eye, m.eye);
       const cube = (x, y, z, sx, sy, sz, r, col, a, shadow) => { gl.uniform3f(u.at, x, y, z); gl.uniform3f(u.size, sx, sy, sz); gl.uniform1f(u.r, r); gl.uniform3fv(u.col, col); gl.uniform1f(u.a, a); gl.uniform1f(u.shadow, shadow ? 1 : 0); gl.drawElements(gl.TRIANGLES, count3, gl.UNSIGNED_SHORT, 0); };
       cube(0, -.13, 0, span + .5, .22, 1.75, .1, isDark ? [.16, .17, .21] : [.86, .89, .95], 1);
-      gl.depthMask(false); bars.forEach((b, i) => cube((i - (bars.length - 1) / 2) * 1.15 + .1, .0, .12, 1.25, .01, 1.35, .001, [0, 0, 0], isDark ? .6 : .3, true)); gl.depthMask(true);
+      gl.depthMask(false); bars.forEach((b, i) => cube((i - (bars.length - 1) / 2) * pitch + .1, .0, .12, 1.25, .01, 1.35, .001, [0, 0, 0], isDark ? .6 : .3, true)); gl.depthMask(true);
       bars.forEach((b, i) => {
         const p = clamp(grow * 1.5 - i * .5 / bars.length, 0, 1), k = 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2), tall = Math.max(.14, b.tall * k), x = xs[i]; // slightly past the goal, then back
         cube(x, tall / 2, 0, .78, tall, .78, Math.min(.12, tall / 2.2), COLORS[b.tone][isDark ? 1 : 0], 1);
@@ -300,7 +300,8 @@ window.motion = (() => {
       draw(); if (more) ask();
     }
     const ask = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop); };
-    const size = () => { w = box.clientWidth; h = canvas.clientHeight; bars.forEach((b) => { b.picW = b.pic.offsetWidth; b.numW = b.num.offsetWidth; b.numH = b.num.offsetHeight; }); };
+    let pitch = 1.15; // from bar to bar; on wide screens they stand further apart, so that the row fills the width
+    const size = () => { w = box.clientWidth; h = canvas.clientHeight; pitch = 1.15 * clamp(w / (h * 3), 1, 1.8); bars.forEach((b) => { b.picW = b.pic.offsetWidth; b.numW = b.num.offsetWidth; b.numH = b.num.offsetHeight; }); };
 
     let x0 = null, moved = false;
     box.addEventListener('pointerdown', (e) => { x0 = e.clientX; moved = false; pull = 1; });

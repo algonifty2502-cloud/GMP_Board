@@ -5,12 +5,14 @@
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head>
 <body><header class="top"><div><a class="back" id="back" href="/" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Back</span></a><a class="name" href="/">GMP Board</a><a href="/guide">Guides</a></div></header><script>document.getElementById('back').onclick=function(e){if(history.length>1&&document.referrer.indexOf(location.origin+'/')===0){e.preventDefault();history.back()}}</script>
 <main>
-<h1>Contact</h1><p class="lead">A wrong figure, an idea, a question about the app? Write to us.</p>
-<p>Please do not send PANs, passwords, bank details or application numbers. We cannot see or change an allotment: for that, the registrar of the IPO is the right address. It is listed under More Info.</p>
+<div class="head"><div class="say"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg><div><h1>Contact</h1><p class="lead">A wrong figure, an idea, a question about the app? Write to us.</p></div></div></div>
+<div class="ask"><section><p>Please do not send PANs, passwords, bank details or application numbers. We cannot see or change an allotment: for that, the registrar of the IPO is the right address. It is listed under More Info.</p>
+<h2>What helps us</h2>
+<ul><li>The name of the IPO and the figure that is wrong</li><li>A link to a page that shows the right one</li><li>For a problem with the app: your phone or browser</li></ul></section>
 <form id="f" novalidate><label>Message<textarea id="m" maxlength="3000" required></textarea></label>
 <label>Email <small>(only if you want an answer)</small><input id="e" type="email" maxlength="200" autocomplete="email"></label>
 <label class="trap" aria-hidden="true">Leave this empty<input id="w" tabindex="-1" autocomplete="off"></label>
-<button id="b">Send</button><p id="said" role="status"></p></form>
+<button id="b">Send</button><p id="said" role="status"></p></form></div>
 </main>
 <footer><a href="/">Live IPOs</a><a href="/guide">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></footer>
 <script>

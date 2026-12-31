@@ -2,7 +2,7 @@
 export const site = {
   guides: 'Short, plain explanations of how IPOs work in India: applying, allotment, listing, and what the numbers on the way really mean.',
   pages: [
-    { slug: 'about', title: 'About GMP Board', lead: 'A small, free tool that shows IPOs in India and admits what it does not know.', text: `
+    { slug: 'about', icon: 'chart', icons: ['search', 'person', 'info', 'pen'], title: 'About GMP Board', lead: 'A small, free tool that shows IPOs in India and admits what it does not know.', text: `
 GMP Board began with an annoyance: three websites, three different figures for the same IPO, and none of them said how sure it was. So this app compares sources before it shows a date, a price or a subscription figure, and writes "Data not available" where they cannot confirm it. How that works is described in [how we check our figures](/guide/how-gmp-board-checks-its-figures).
 ## What you find here
 - Open, closed, allotted, listed and upcoming IPOs, mainboard and SME, with dates, price and subscription
@@ -15,8 +15,12 @@ GMP Board is an independent personal project. It does not belong to a broker, a 
 It is not investment advice, and we recommend no IPO. The grey market premium in particular is an unofficial figure without any guarantee; please read [what GMP is](/guide/what-is-gmp) before you give it any weight.
 ## Mistakes
 They happen. If a figure or an explanation is wrong, [tell us](/contact), best with a link to the right one.` },
-    { slug: 'contact', title: 'Contact', lead: 'A wrong figure, an idea, a question about the app? Write to us.', text: `
-Please do not send PANs, passwords, bank details or application numbers. We cannot see or change an allotment: for that, the registrar of the IPO is the right address. It is listed under More Info.`,
+    { slug: 'contact', icon: 'mail', title: 'Contact', lead: 'A wrong figure, an idea, a question about the app? Write to us.', text: `
+Please do not send PANs, passwords, bank details or application numbers. We cannot see or change an allotment: for that, the registrar of the IPO is the right address. It is listed under More Info.
+## What helps us
+- The name of the IPO and the figure that is wrong
+- A link to a page that shows the right one
+- For a problem with the app: your phone or browser`,
       extra: `
 <form id="f" novalidate><label>Message<textarea id="m" maxlength="3000" required></textarea></label>
 <label>Email <small>(only if you want an answer)</small><input id="e" type="email" maxlength="200" autocomplete="email"></label>
@@ -45,7 +49,7 @@ Please do not send PANs, passwords, bank details or application numbers. We cann
   };
 })();
 </script>` },
-    { slug: 'privacy', wide: true, title: 'Privacy', lead: 'What is stored, where, and how you get rid of it.', text: `
+    { slug: 'privacy', icon: 'shield', icons: ['person', 'chart', 'key', 'card', 'bell', 'mail', 'server'], facts: [['PAN', 'Stored only on your device'], ['Password', 'We never see it'], ['Advertising', 'None in the app'], ['Your account', 'Delete it at any time']], title: 'Privacy', lead: 'What is stored, where, and how you get rid of it.', text: `
 GMP Board shows public information about IPOs in India. It works without an account, has no advertising, and passes nothing about you to others for advertising.
 ## Your name
 - The first time you open the app, you can enter your name and surname, or skip this. A name that you enter is stored on your device and in our database, also without a login. You can change or remove it under Account; removing it there removes it from our database, too.

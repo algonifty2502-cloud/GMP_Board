@@ -157,7 +157,6 @@ dialog.page{height:92vh;height:92dvh;border-radius:28px;transform:translateY(40p
 .tell .mk{flex:none;width:30px;height:30px;margin:2px 11px 0 0;border-radius:50%;background:#0a5be0}.tell.ok .mk{background:#12834a}.tell.bad .mk{background:#c4261d}.tell .mk svg{display:block;width:30px;height:30px;padding:6px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .tell .tx{flex:1;min-width:0;padding-top:1px}.tell b{display:block;font-size:15px;font-weight:650;line-height:1.3}.tell small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mute);overflow-wrap:anywhere}.tell .go{min-height:40px;margin-top:9px;padding:0 16px;border-radius:14px;background:var(--solid);color:#fff;font-size:14px;font-weight:600}.tell .x{flex:none;width:40px;height:40px;margin:-5px 0;color:var(--mute);font-size:20px;line-height:1}
 @media(min-width:760px){#tells,#tells.low{top:84px;justify-items:end;padding-right:20px}}
-@media(min-width:1700px){.wrap{max-width:1560px}}@media(min-width:2400px){.wrap{max-width:2160px}}
 @supports(padding:max(0px)){header .wrap{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}}
 @media(forced-colors:active){.mt i,.mt em,.dots i,.bar span{forced-color-adjust:none}.ipo,.pcard,.tile{border:1px solid}}
 /* Browsers that lack one thing or another */
@@ -302,6 +301,14 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 .nrow .sign{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--b);color:var(--c)}.nrow .who b{font-size:15.5px;font-weight:650;line-height:1.3}.nrow .who small{margin-top:2px;line-height:1.4}.nrow time{flex:none;align-self:flex-start;padding-top:2px;font-size:12px;color:var(--mute)}.nrow.new{background:var(--tint-bg)}.bell h4{margin:18px 4px 8px;font-size:17px;font-weight:700}
 .pushcard b{display:block;color:var(--text);font-size:18px;letter-spacing:-.01em}.pushcard p{margin-top:5px;font-size:14px;line-height:1.5;color:var(--mute)}.pushcard .btn{width:100%;margin-top:14px;min-height:48px;flex-direction:row;gap:9px;color:#fff;background:linear-gradient(var(--btn1),var(--btn2));font-size:16px}.pushcard .bt{padding:12px 0 0}.pushcard.on{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--card)}
 .none2{display:grid;justify-items:center;gap:8px;padding:26px 20px;text-align:center}.none2 b{font-size:20px}.none2 p{color:var(--mute);font-size:14px;line-height:1.5}.none2 .btn{flex:none;min-width:150px;margin:8px 0 4px}
+/* Tablets and computers: the tabs use the whole width; pages that open on top keep their own size */
+@media(min-width:760px){:root{--gut:clamp(22px,3vw,76px)}.wrap{max-width:none}.top{padding-left:var(--gut);padding-right:calc(var(--gut) - 10px)}.filters,main,footer{padding-left:var(--gut);padding-right:var(--gut)}}
+@media(min-width:1500px){.list{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}}@media(min-width:1000px){.list:has(>:nth-child(3)){grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}.list+.list{margin-top:14px}
+@media(min-width:1000px){.solo{display:grid;grid-template-columns:minmax(330px,20%) minmax(0,1fr);gap:0 14px;align-items:start}.solo>h2{grid-column:1/-1}.solo>.list{grid-template-columns:minmax(0,1fr)}.solo>.list+.list{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
+/* What lies behind an open page is out of focus */
+dialog::backdrop{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .42s,-webkit-backdrop-filter .42s,backdrop-filter .42s,overlay .42s allow-discrete,display .42s allow-discrete}dialog[open]::backdrop{background:#00000073;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}@media(min-width:760px){dialog[open]::backdrop{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}@starting-style{dialog[open]::backdrop{background:#0000;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+.lite dialog[open]::backdrop{background:#0009;-webkit-backdrop-filter:none;backdrop-filter:none}.nodialog.locked body::after{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#hello[open]::backdrop{background:#000000b3}
+@media(prefers-reduced-transparency:reduce){dialog[open]::backdrop{background:#000000d9;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -513,9 +520,11 @@ function render(quick) {
     return { g, l };
   }).filter((p) => p.l.length);
   // A changed tab first builds only what fits on the screen, so that it moves at once; the rest follows in small lots.
-  let room = quick ? (tab === 'upcoming' ? 12 : innerWidth < 760 ? 4 : 9) : Infinity;
+  let room = quick ? (tab === 'upcoming' ? innerWidth < 760 ? 12 : 25 : innerWidth < 760 ? 4 : 15) : Infinity;
   const rows = parts.map((p) => { const now = p.l.slice(0, room); room -= now.length; return now.map(rowHtml); });
-  const sections = () => parts.map((p, k) => `<section><h2>${p.g} <small>${p.l.length}</small></h2><div class="list">${rows[k].join('')}</div></section>`).join('');
+  // Short cards (no dates yet) stand in a list of their own, so that a long card beside them does not stretch them.
+  const isMini = (x) => x.startsWith('<article class="ipo mini"'), kinds = (l) => [l.filter((x) => !isMini(x)), l.filter(isMini)];
+  const sections = () => parts.map((p, k) => { const [long, short] = kinds(rows[k]); return `<section class="${long.length === 1 && short.length > 2 ? 'solo' : ''}"><h2>${p.g} <small>${p.l.length}</small></h2>${[long, short].filter((x) => x.length).map((x) => `<div class="list">${x.join('')}</div>`).join('')}</section>`; }).join('');
   const html = tab === 'pan' ? pansHtml() : sections(); document.documentElement.classList.toggle('panpage', tab === 'pan'); $('fab').hidden = tab !== 'pan';
   const at0 = document.activeElement && document.activeElement.closest('#out button'), had = at0 && Object.entries(at0.dataset)[0];
   const top = tab === 'open' && !q && data ? tilesHtml(all) : '';
@@ -526,12 +535,15 @@ function render(quick) {
   st.textContent = failed ? (data ? `Could not refresh. Last update ${t}` : 'No connection to the data') : data ? `Updated ${t}${data.listingsOk === false ? ' · listing data not refreshed' : ''}` : 'Loading…';
   if (data && data.source) $('src').textContent = data.source;
   if (quick && parts.some((p, k) => rows[k].length < p.l.length)) {
-    const lists = $('out').querySelectorAll('.list'), job = later = () => {
+    const heads = $('out').querySelectorAll('section>h2'), job = later = () => {
       if (later !== job) return; // the page was drawn again meanwhile, completely
       const k = parts.findIndex((p, n) => rows[n].length < p.l.length);
       if (k < 0) { later = null; $('out').shown = top + sections(); return; }
       const more = parts[k].l.slice(rows[k].length, rows[k].length + 4).map(rowHtml); rows[k].push(...more);
-      lists[k].insertAdjacentHTML('beforeend', more.join('')); fx('track'); requestAnimationFrame(job);
+      const box = heads[k].parentNode; kinds(more).forEach((l, short) => {
+        if (!l.length) return; let to = [...box.querySelectorAll('.list')].find((x) => !!x.querySelector('.mini') === !!short);
+        if (!to) { to = document.createElement('div'); to.className = 'list'; box.insertBefore(to, short ? null : heads[k].nextSibling); } to.insertAdjacentHTML('beforeend', l.join(''));
+      }); fx('track'); requestAnimationFrame(job);
     };
     setTimeout(job, 600);
   }
