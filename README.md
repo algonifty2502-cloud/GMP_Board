@@ -60,6 +60,11 @@ Every page has its own link, which can be shared, reloaded and used with Back an
 - Rules in the guides were checked on the date in `content/guides.mjs`. Open point: SEBI has approved lowering the smallest SME application to ₹1 lakh; once it is in force, change `mainboard-vs-sme-ipo`, `ipo-investor-categories`, `how-ipo-allotment-works` and the "2 lots" on SME cards.
 - Messages from `/contact` are in the Neon table `gmp_message` (one year).
 
+## Guides and policy pages
+- Guides: `content/guides.mjs` and `content/more-guides.mjs`; About, Contact, Privacy, Terms, Disclaimer, Editorial policy and Author: `content/site.mjs` (the author's name is there, too). `npm run pages` writes the HTML files, the sitemap follows by itself.
+- The guides under "Our own figures" are a fixed snapshot of 30 listings (15 to 30 December 2026). Count again from the recorded listings before changing a figure.
+- When a rule changes, correct the guide and its `checked` date.
+
 ## Visitors and the install notice
 - `lib/visit.js`: each device has a random number. The database (`gmp_visitor`) hears of it once a day, and when a name or the installation is new; "right now" is kept in memory only and is approximate. No IP address is stored.
 - `/stats` shows the numbers and names to the owner only. `npm run owner` prints a link that makes the logged-in account the owner; it works once, for two days.

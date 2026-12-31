@@ -12,7 +12,7 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/(privacy|about|contact)", "destination": "/$1.html" },
+    { "source": "/(privacy|about|contact|author|editorial-policy|disclaimer|terms)", "destination": "/$1.html" },
     { "source": "/guide", "destination": "/guide/index.html" },
     { "source": "/guide/:slug([a-z0-9-]+)", "destination": "/guide/:slug.html" },
     { "source": "/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|stats)", "destination": "/index.html" },

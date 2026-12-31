@@ -1,9 +1,14 @@
 // Writes the plain pages into public/ (npm run pages). They are kept in the repository, because Vercel runs no build step.
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { CHECKED, guides } from '../content/guides.mjs';
+import { CHECKED, guides as first } from '../content/guides.mjs';
+import { more } from '../content/more-guides.mjs';
 import { site } from '../content/site.mjs';
 
-const out = new URL('../public/', import.meta.url);
+const out = new URL('../public/', import.meta.url), SITE = 'https://gmpboard.vercel.app';
+/** The shelves of the guide page, in this order. Guides without a shelf of their own are listed here. */
+const SHELVES = [['start', 'Basics', 'What an IPO is and who takes part'], ['apply', 'Applying', 'From the first click to the approved mandate'], ['allot', 'Allotment', 'How the draw works and how to see the result'], ['read', 'Judging an IPO', 'What the papers and the numbers tell you'], ['data', 'Our own figures', 'Counted from the listings that GMP Board recorded'], ['money', 'Money and listing', 'Listing day, blocked money, tax'], ['safe', 'Stay safe', 'Tricks, risks and a checklist']];
+const ON = { 'how-to-apply-for-an-ipo': 'apply', 'price-band-lot-size-cut-off': 'apply', 'ipo-investor-categories': 'apply', 'how-ipo-allotment-works': 'allot', 'check-ipo-allotment-status': 'allot', 'ipo-refund-and-blocked-money': 'money', 'ipo-listing-day': 'money', 'how-to-read-a-prospectus': 'read', 'what-subscription-numbers-mean': 'read', 'was-the-gmp-right-december-2026': 'data', 'ipo-scams': 'safe', 'kostak-and-subject-to-sauda': 'safe', 'pre-ipo-unlisted-shares': 'safe', 'ipo-checklist': 'safe' };
+const guides = [...first, ...more].map((g) => ({ ...g, group: ON[g.slug] || g.group || 'start' }));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https:\/|\/)[^)\s]+)\)/g, (_, t, u) => `<a href="${u}"${u.startsWith('/') ? '' : ' rel="noopener"'}>${t}</a>`);
 /** The few marks explained in content/guides.mjs. */
@@ -13,7 +18,7 @@ export function html(text) {
     const now = line.startsWith('## ') ? 'h' : line.startsWith('- ') ? 'ul' : line.startsWith('|') ? 'table' : 'p';
     if ((now === 'ul' || now === 'table') && now === kind) parts.at(-1).l.push(line); else parts.push({ k: now, l: [line] }); kind = now;
   }
-  const cells = (l, t) => `<tr>${l.split('|').slice(1, -1).map((c) => `<${t}>${inline(c.trim())}</${t}>`).join('')}</tr>`;
+  const cells = (l, t) => `<tr>${l.split('|').slice(1, -1).map((c) => `<${t}${t === 'td' && /^[+−₹]?[₹\d][\d.,%]*$/.test(c.trim()) ? ' class="n"' : ''}>${inline(c.trim())}</${t}>`).join('')}</tr>`;
   return parts.map(({ k, l }) => (k === 'h' ? `<h2>${inline(l[0].slice(3))}</h2>` : k === 'ul' ? `<ul>${l.map((x) => `<li>${inline(x.slice(2))}</li>`).join('')}</ul>` : k === 'table' ? `<div class="tbl" tabindex="0"><table>${cells(l[0], 'th')}${l.slice(1).map((x) => cells(x, 'td')).join('')}</table></div>` : `<p>${inline(l[0])}</p>`)).join('\n');
 }
 /** Goes to the page before, if that was one of ours; otherwise the link leads to the app. */
@@ -30,25 +35,30 @@ const head = ({ title, lead, icon: n, facts }) => `<div class="head"><div class=
 const boxes = (t, icons) => { const [first, ...rest] = t.split(/\n(?=<h2>)/); return `<div class="intro">${first}</div>\n<div class="boxes n${rest.length}">${rest.map((x, k) => `<section>${x.replace('<h2>', `<h2>${icon(icons[k])}`)}</section>`).join('\n')}</div>`; };
 /** A guide: what is in it, the text, and what to read next. On narrow screens one below the other. */
 const doc = (text, next) => { const toc = []; const body = text.replace(/<h2>(.*?)<\/h2>/g, (_, h) => { toc.push(h); return `<h2 id="p${toc.length}">${h}</h2>`; }); return `<div class="doc"><nav class="toc" aria-label="On this page"><b>On this page</b>${toc.map((h, k) => `<a href="#p${k + 1}">${h.replace(/<[^>]+>/g, '')}</a>`).join('')}</nav>\n<article>${body}</article>\n<aside><h2>Read on</h2><div class="cards">${next}</div></aside></div>`; };
-const page = ({ title, lead, path, body, script = '' }) => `<!doctype html>
+/** What search engines read about a page. */
+const about = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
+const AUTHOR = { '@type': 'Person', name: site.author, url: `${SITE}/author` }, ORG = { '@type': 'Organization', name: 'GMP Board', url: SITE, logo: `${SITE}/icon-512.png` };
+const day = (s) => new Date(`${s} UTC`).toISOString().slice(0, 10);
+const page = ({ title, lead, path, body, script = '', data }) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)} · GMP Board</title><meta name="description" content="${esc(lead)}"><link rel="canonical" href="https://gmpboard.vercel.app${path}">
-<link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/page.css">
+<meta property="og:site_name" content="GMP Board"><meta property="og:type" content="${path.startsWith('/guide/') ? 'article' : 'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(lead)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/icon-512.png">
+<link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/page.css">${data ? `\n${about(data)}` : ''}
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head>
 <body><header class="top"><div>${BACK}<a class="name" href="/">GMP Board</a><a href="/guide">Guides</a></div></header>${GO}
 <main>
 ${body}
 </main>
-<footer><a href="/">Live IPOs</a><a href="/guide">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></footer>${script}
+<footer><a href="/">Live IPOs</a><a href="/guide">Guides</a><a href="/about">About</a><a href="/author">Author</a><a href="/editorial-policy">Editorial policy</a><a href="/disclaimer">Disclaimer</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></footer>${script}
 </body></html>
 `;
 const NOTE = '<p class="note">For education only, not investment advice. An IPO can lose money. Rules change: what counts is the prospectus of the IPO and what SEBI and the exchanges publish.</p>';
 const card = (g) => `<a href="/guide/${g.slug}"><b>${esc(g.title)}</b><span>${esc(g.lead)}</span></a>`;
 
 export function pages() {
-  const all = { 'guide/index.html': page({ title: 'IPO guides', lead: site.guides, path: '/guide', body: `${head({ title: 'IPO guides', lead: site.guides })}<div class="cards">${guides.map(card).join('\n')}</div>` }) };
-  guides.forEach((g, n) => { const next = [1, 2, 3, 4].map((k) => guides[(n + k) % guides.length]); all[`guide/${g.slug}.html`] = page({ ...g, path: `/guide/${g.slug}`, body: `${head(g)}\n${doc(`${html(g.text)}\n${NOTE}<p class="meta">Last checked on ${CHECKED}</p>`, next.map(card).join('\n'))}` }); });
-  for (const p of site.pages) all[`${p.slug}.html`] = page({ ...p, path: `/${p.slug}`, body: `${head(p)}\n${p.extra ? `<div class="ask"><section>${html(p.text)}</section>${p.extra}</div>` : boxes(html(p.text), p.icons)}`, script: p.script });
+  const all = { 'guide/index.html': page({ title: 'IPO guides', lead: site.guides, path: '/guide', body: `${head({ title: 'IPO guides', lead: site.guides })}${SHELVES.map(([k, t, s]) => `<section class="shelf" id="${k}"><h2>${t}</h2><p>${s}</p><div class="cards">${guides.filter((g) => g.group === k).map(card).join('\n')}</div></section>`).join('\n')}`, data: { '@type': 'CollectionPage', name: 'IPO guides', description: site.guides, url: `${SITE}/guide`, publisher: ORG } }) };
+  guides.forEach((g, n) => { const own = guides.filter((x) => x.group === g.group), at = own.indexOf(g), rest = [...own.slice(at + 1), ...own.slice(0, at)], next = [...rest, ...guides.filter((x) => x.group !== g.group && x !== g).slice(n % 9)].slice(0, 4), checked = g.checked || CHECKED; all[`guide/${g.slug}.html`] = page({ ...g, path: `/guide/${g.slug}`, data: { '@type': 'Article', headline: g.title, description: g.lead, dateModified: day(checked), datePublished: day(CHECKED), author: AUTHOR, publisher: ORG, mainEntityOfPage: `${SITE}/guide/${g.slug}` }, body: `${head(g)}\n${doc(`<p class="by">By <a href="/author">${esc(site.author)}</a> · Last checked on ${checked}</p>\n${html(g.text)}\n${NOTE}`, next.map(card).join('\n'))}` }); });
+  for (const p of site.pages) all[`${p.slug}.html`] = page({ ...p, path: `/${p.slug}`, data: p.slug === 'author' ? { '@type': 'ProfilePage', mainEntity: AUTHOR } : null, body: `${head(p)}\n${p.extra ? `<div class="ask"><section>${html(p.text)}</section>${p.extra}</div>` : boxes(html(p.text), p.icons)}`, script: p.script });
   return all;
 }
 export const list = (all) => `// Written by tools/pages.mjs\nexport const PAGES = ${JSON.stringify(Object.keys(all).map((f) => `/${f.replace(/(\/index)?\.html$/, '')}`), null, 2)};\n`;

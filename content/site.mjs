@@ -1,5 +1,6 @@
 // About, Contact and Privacy. The marks are explained in guides.mjs.
 export const site = {
+  author: 'Bhavya Butani', // the name under the guides; change it here and run npm run pages
   guides: 'Short, plain explanations of how IPOs work in India: applying, allotment, listing, and what the numbers on the way really mean.',
   pages: [
     { slug: 'about', icon: 'chart', icons: ['search', 'person', 'info', 'pen'], title: 'About GMP Board', lead: 'A small, free tool that shows IPOs in India and admits what it does not know.', text: `
@@ -10,11 +11,73 @@ GMP Board began with an annoyance: three websites, three different figures for t
 - A calendar with IPO dates and market holidays, and notifications for your phone
 - [Guides](/guide) that we write ourselves
 ## Who is behind it
-GMP Board is an independent personal project. It does not belong to a broker, a registrar, an exchange or a company that sells shares, and it is not registered with SEBI. Nobody pays to appear in it.
+GMP Board is built and run by [Bhavya Butani](/author) as an independent personal project. It does not belong to a broker, a registrar, an exchange or a company that sells shares, and it is not registered with SEBI. Nobody pays to appear in it.
 ## What it is not
 It is not investment advice, and we recommend no IPO. The grey market premium in particular is an unofficial figure without any guarantee; please read [what GMP is](/guide/what-is-gmp) before you give it any weight.
 ## Mistakes
-They happen. If a figure or an explanation is wrong, [tell us](/contact), best with a link to the right one.` },
+They happen. If a figure or an explanation is wrong, [tell us](/contact), best with a link to the right one. How we work is written down in our [editorial policy](/editorial-policy).` },
+    { slug: 'author', icon: 'person', icons: ['chart', 'book', 'info', 'mail'], title: 'Bhavya Butani', lead: 'Builds and runs GMP Board, and is responsible for the guides on this site.', text: `
+Every guide on GMP Board carries this name, so that you know who stands behind it and whom to ask.
+## The project
+GMP Board shows the dates, the GMP and the allotment of an IPO in one place, and says so when a figure cannot be confirmed. It is developed and paid for privately.
+## How the guides are made
+- Rules are looked up in texts of SEBI, the exchanges and the tax law, or in reports about them, before they are written down. Each guide shows the day of the last check.
+- Drafts and code are written with the help of AI software. The responsibility for what is published stays with a person.
+- Figures under "Our own figures" are counted from listings that GMP Board has recorded itself.
+## What this is not
+Not the work of a SEBI-registered adviser or research analyst. You will find no tips to buy or sell here, only explanations. More in the [disclaimer](/disclaimer).
+## Questions and mistakes
+Please use the [contact page](/contact). A hint with a link to the right source helps most.` },
+    { slug: 'editorial-policy', icon: 'book', icons: ['search', 'chart', 'info', 'pen', 'server', 'shield'], title: 'Editorial policy', lead: 'Where our figures come from, how we check them, and what we do when something is wrong.', text: `
+GMP Board shows facts about IPOs and explains them. We recommend nothing, and nobody can pay to be shown, hidden or described better.
+## Where the figures come from
+- **IPO lists and dates:** ipoview.in and IPO Ji, compared with the lists of NSE where the issue is known there
+- **GMP:** ipowiz.in. In our comparison with real listings it was the closest of the sites we tried.
+- **Subscription and details:** IPO Ji, compared with NSE, ipoview.in or Chittorgarh
+- **Listing prices:** the daily file of NSE or a second website
+- **Allotment:** the registrar of the IPO
+## How we check
+Dates, prices, subscription and listing prices need a second source. If two sources differ, or one is missing, we write "Data not available" instead of choosing the nicer number. The method is described in [how GMP Board checks its figures](/guide/how-gmp-board-checks-its-figures).
+## The GMP is different
+The grey market premium is unofficial, and no authority confirms it. We show one figure with its time, call it what it is, and publish [how far it was off](/guide/was-the-gmp-right-december-2026).
+## Guides
+We write them ourselves, with the help of AI software, and check the rules against sources before publishing. The day of the last check stands on every guide. When rules change, the guide is changed or marked.
+## Corrections
+Report a mistake on the [contact page](/contact). We check it, correct it, and in the case of an important error say so on the page. Figures in the app update by themselves, usually every minute.
+## Independence
+GMP Board belongs to no broker, registrar or company that sells shares. If advertising is added one day, it will be recognisable as such and will have no influence on figures or texts.` },
+    { slug: 'disclaimer', icon: 'info', icons: ['info', 'chart', 'search', 'person', 'server', 'shield'], title: 'Disclaimer', lead: 'What you can expect from GMP Board, and what you cannot.', text: `
+Please read this page before you use anything from GMP Board for a decision about money.
+## No investment advice
+GMP Board is not registered with SEBI as an investment adviser, research analyst or broker. Nothing here is a recommendation to apply for, buy, hold or sell a share. We do not know your situation. Ask a registered adviser if you are unsure.
+## The GMP is unofficial
+The grey market premium comes from private deals outside the exchanges. It can be wrong, out of date or made up, and it does not guarantee a listing price. SEBI has warned against relying on it. "Est. listing" is only the offer price plus the GMP.
+## Figures can be wrong
+We compare sources, but we cannot promise that every figure is complete, right and up to date. What counts is the prospectus, the exchange, the registrar and your demat account.
+## You can lose money
+An IPO can open and stay below its price. Past results, also those in our tables, say nothing certain about the next IPO. Decide for yourself, and only with money you can spare.
+## Other websites
+We link to pages of registrars, exchanges and news sites. We are not responsible for what they show or do. Names and logos of companies belong to their owners and are only used to say which IPO is meant.
+## Tax and law
+Explanations about tax and rules are simplified and can be out of date. They do not replace a chartered accountant or a lawyer.` },
+    { slug: 'terms', icon: 'pen', icons: ['info', 'person', 'card', 'shield', 'server', 'key', 'pen'], title: 'Terms of use', lead: 'The few rules for using GMP Board, in plain language.', text: `
+By using GMP Board you agree to these terms. If you do not agree, please do not use it. "We" means the person who runs GMP Board, named on the [author page](/author).
+## What we offer
+A free website with information about IPOs in India. You need no account. We may change, interrupt or end it at any time, and we do not promise that it is always available.
+## What we ask of you
+- Use the allotment check only for your own PAN, or for people who have asked you to do so.
+- Do not try to disturb the service or get around its limits.
+- Do not send us PANs, passwords or bank details.
+## PAN and personal data
+What is stored, where, and how you get rid of it is described on the [privacy page](/privacy).
+## No advice, no guarantee
+All information is provided as it is. It is no investment, tax or legal advice. Please read the [disclaimer](/disclaimer).
+## Responsibility
+The service is free. As far as the law allows, we are not liable for losses that come from using it, from wrong or late figures, or from an interruption. Liability that the law does not allow to be excluded stays as it is.
+## Texts and figures
+You may share links and quote short passages with the source. Copying whole guides or tables needs our permission. The rights in figures and names from other sources belong to those sources.
+## Changes and law
+We may change these terms; the current version is always on this page. The law of India applies. Last changed on 31 December 2026.` },
     { slug: 'contact', icon: 'mail', title: 'Contact', lead: 'A wrong figure, an idea, a question about the app? Write to us.', text: `
 Please do not send PANs, passwords, bank details or application numbers. We cannot see or change an allotment: for that, the registrar of the IPO is the right address. It is listed under More Info.
 ## What helps us
