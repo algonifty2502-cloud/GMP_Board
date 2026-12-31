@@ -309,6 +309,9 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 dialog::backdrop{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .42s,-webkit-backdrop-filter .42s,backdrop-filter .42s,overlay .42s allow-discrete,display .42s allow-discrete}dialog[open]::backdrop{background:#00000073;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}@media(min-width:760px){dialog[open]::backdrop{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}@starting-style{dialog[open]::backdrop{background:#0000;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 .lite dialog[open]::backdrop{background:#0009;-webkit-backdrop-filter:none;backdrop-filter:none}.nodialog.locked body::after{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#hello[open]::backdrop{background:#000000b3}
 @media(prefers-reduced-transparency:reduce){dialog[open]::backdrop{background:#000000d9;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* One PAN is being checked: a turning ring and the word on one line, and a light that passes over the row */
+.ans b.chk{display:inline-flex;align-items:center;padding:7px 14px 7px 10px;border-radius:20px;background:var(--tint-bg);color:var(--tint);line-height:18px;white-space:nowrap}.chk i{flex:none;box-sizing:border-box;width:18px;height:18px;margin-right:8px;border:2.5px solid var(--tint);border-top-color:transparent;border-radius:50%;animation:s .75s linear infinite}
+.arow.checking{position:relative;overflow:hidden}.arow.checking::before{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;background:linear-gradient(90deg,transparent,var(--tint-bg),transparent);animation:pass 1.5s ease-in-out infinite}@keyframes pass{from{transform:translateX(-110%)}to{transform:translateX(330%)}}@media(prefers-reduced-motion:reduce){.arow.checking::before{display:none}}
 </style>
 </head>
 <body>
@@ -807,8 +810,8 @@ function allotHtml() {
   const line = (p) => {
     const r = mine[p.id], busy = asking === p.id, a = r && ANSWERS[r.status];
     const more = !r || busy ? '' : r.status === 'allotted' ? `${r.allotted.toLocaleString('en-IN')}${r.applied ? ` of ${r.applied.toLocaleString('en-IN')}` : ''} shares` : r.status === 'not' && r.applied ? `Applied for ${r.applied.toLocaleString('en-IN')} shares` : r.status === 'none' ? 'Nothing found for this PAN' : '';
-    return `<div class="arow">${whoHtml(p, hidden(p.pan))}${auto
-      ? `<span class="ans ${busy || !a ? '' : a[1]}">${busy ? `${spinner}<b>Checking…</b>` : `<b>${a ? a[0] : 'Waiting…'}</b>`}${more ? `<small>${more}</small>` : ''}</span>` : `<button class="btn" data-copy="${esc(p.id)}">Copy PAN</button>`}</div>`;
+    return `<div class="arow${auto && busy ? ' checking' : ''}">${whoHtml(p, hidden(p.pan))}${auto
+      ? `<span class="ans ${busy || !a ? '' : a[1]}">${busy ? '<b class="chk" role="status"><i aria-hidden="true"></i>Checking</b>' : `<b>${a ? a[0] : 'Waiting…'}</b>`}${more ? `<small>${more}</small>` : ''}</span>` : `<button class="btn" data-copy="${esc(p.id)}">Copy PAN</button>`}</div>`;
   };
   const said = !pans.length || !auto ? '' : all.includes('waiting') ? 'The registrar has not published the result of this IPO yet. Open this page again later.' : all.includes('gone') ? 'The registrar no longer offers this IPO, so the result cannot be checked any more.' : all.some((s) => s === 'busy' || s === 'error') && !asking ? 'The registrar did not answer every check. Tap the round arrow to try again.' : '';
   $('allotBody').innerHTML = `<section class="hero"><div class="cap">Allotment</div><h3>${esc(i.name)}</h3><p class="note">${esc(i.registrar || 'Registrar not announced')}${i.allotment ? ` · ${day(i.allotment)}` : ''}</p></section>
