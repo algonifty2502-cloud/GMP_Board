@@ -45,7 +45,7 @@ Please do not send PANs, passwords, bank details or application numbers. We cann
   };
 })();
 </script>` },
-    { slug: 'privacy', title: 'Privacy', lead: 'What is stored, where, and how you get rid of it.', text: `
+    { slug: 'privacy', wide: true, title: 'Privacy', lead: 'What is stored, where, and how you get rid of it.', text: `
 GMP Board shows public information about IPOs in India. It works without an account, has no advertising, and passes nothing about you to others for advertising.
 ## Your name
 - The first time you open the app, you can enter your name and surname, or skip this. A name that you enter is stored on your device and in our database, also without a login. You can change or remove it under Account; removing it there removes it from our database, too.
