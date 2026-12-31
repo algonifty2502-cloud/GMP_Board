@@ -27,6 +27,10 @@ self.addEventListener('push', (e) => {
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
+  const d = e.notification.data || {};
+  if (d.here) { // about something done in the app: only bring it to the front, never reload it
+    e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((l) => (l.length ? l[0].focus() : self.clients.openWindow(d.url || '/')))); return;
+  }
   const to = new URL((e.notification.data && e.notification.data.url) || '/', self.location.origin); if (to.origin !== self.location.origin) return;
   e.waitUntil(self.clients.matchAll({ type: 'window' }).then((l) => (l.length ? l[0].focus().then((c) => c.navigate(to.href)) : self.clients.openWindow(to.href))).catch(() => self.clients.openWindow(to.href)));
 });

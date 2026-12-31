@@ -151,6 +151,12 @@ dialog.page{height:92vh;height:92dvh;border-radius:28px;transform:translateY(40p
 @media(max-height:480px){header{position:relative}}@media(max-height:480px) and (max-width:759px){nav button{padding:4px 0 3px}nav button svg{width:18px;height:18px}#toast{bottom:76px}}
 @media(max-height:480px) and (min-width:760px){nav{position:absolute}}
 @media(min-width:760px){#toast{bottom:32px}}
+/* What came of an action: a card at the top */
+#tells{position:fixed;z-index:61;left:0;right:0;top:62px;top:calc(62px + env(safe-area-inset-top));display:grid;grid-gap:8px;gap:8px;justify-items:center;padding:0 10px;pointer-events:none}#tells.low{top:92px;top:calc(92px + env(safe-area-inset-top))}
+.tell{pointer-events:auto;display:flex;align-items:flex-start;width:100%;max-width:430px;padding:12px 6px 12px 13px;border-radius:20px;background:var(--card);color:var(--text);border:1px solid var(--edge);box-shadow:0 14px 40px #0000004d;text-align:left;opacity:0;transform:translateY(-22px) scale(.95);transition:opacity .22s,transform .38s cubic-bezier(.2,1.2,.35,1)}.tell.on{opacity:1;transform:none}
+.tell .mk{flex:none;width:30px;height:30px;margin:2px 11px 0 0;border-radius:50%;background:#0a5be0}.tell.ok .mk{background:#12834a}.tell.bad .mk{background:#c4261d}.tell .mk svg{display:block;width:30px;height:30px;padding:6px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tell .tx{flex:1;min-width:0;padding-top:1px}.tell b{display:block;font-size:15px;font-weight:650;line-height:1.3}.tell small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mute);overflow-wrap:anywhere}.tell .go{min-height:40px;margin-top:9px;padding:0 16px;border-radius:14px;background:var(--solid);color:#fff;font-size:14px;font-weight:600}.tell .x{flex:none;width:40px;height:40px;margin:-5px 0;color:var(--mute);font-size:20px;line-height:1}
+@media(min-width:760px){#tells,#tells.low{top:84px;justify-items:end;padding-right:20px}}
 @media(min-width:1700px){.wrap{max-width:1560px}}@media(min-width:2400px){.wrap{max-width:2160px}}
 @supports(padding:max(0px)){header .wrap{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}}
 @media(forced-colors:active){.mt i,.mt em,.dots i,.bar span{forced-color-adjust:none}.ipo,.pcard,.tile{border:1px solid}}
@@ -339,6 +345,7 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 <button type="button" class="skip" id="helloSkip">Skip</button>
 <p class="small">For education only, not investment advice. GMP is an unofficial grey-market quote and guarantees nothing. <a href="/privacy">Privacy</a></p></form></dialog>
 <div id="toast" role="status"></div>
+<div id="tells" aria-live="polite"></div>
 <dialog id="sheet" aria-label="IPO details"><div class="sh" id="sheetBody"></div></dialog>
 <script>
 // Written for browsers from 2018 on: no ?. ?? ??= ||= or .at() here, one of them would leave old phones with an empty page.
@@ -348,7 +355,7 @@ const dig = (o, ...keys) => keys.reduce((v, k) => (v == null ? undefined : v[k])
 /** Animation lives in motion.js. If it is not there, or fails once, the app goes on without it. */
 const fx = (name, ...a) => { const m = window.motion; if (!m) return; try { m[name](...a); } catch (e) { console.error('motion off:', e); window.motion = null; document.documentElement.classList.remove('fx'); $('sky').hidden = true; } };
 const rowsNow = () => (data && data.ipos) || [];
-const store = { get(k, d) { try { return or(JSON.parse(localStorage.getItem(k)), d); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const store = { get(k, d) { try { return or(JSON.parse(localStorage.getItem(k)), d); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
 const esc = (s) => String(or(s, '')).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
 const rs = (n) => (n < 0 ? '−₹' : '₹') + inr.format(Math.abs(n));
@@ -564,11 +571,55 @@ function busyOn(el, on) { // on: starts the line and, after 4 s, an explanation;
 }
 let toastTimer = 0;
 function toast(text, wheel) {
-  const t = $('toast'), top = layers[layers.length - 1] || document.body;
-  if (t.parentNode !== top) top.appendChild(t); // an open page covers everything outside it
+  const t = $('toast'); place();
   t.innerHTML = (wheel ? spinner : '') + `<span>${esc(text)}</span>`; t.className = 'on';
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = ''; }, wheel ? 3000 : 1800);
 }
+/** An open page covers everything outside it, so the messages move into the page on top. */
+function place() {
+  const top = layers[layers.length - 1] || ($('hello').open ? $('hello') : document.body); $('tells').classList.toggle('low', !$('inst').hidden);
+  for (const id of ['toast', 'tells']) if ($(id).parentNode !== top) top.appendChild($(id));
+}
+/**
+ * What came of something the user did: kind is ok, bad or info.
+ * Phone with the app installed: the phone's own notification. Phone without it: a card in the app. Computer: the card and a notification of the system.
+ * If the system does not take it, or is not allowed to, the card is shown. The newest message about the same thing (tag) replaces the older one.
+ * A PAN never goes into such a message. inside: only the card.
+ */
+async function tell(kind, title, body, tag, inside) {
+  if (!inside && alertsOn()) { const sent = alertOut(kind, title, body, tag); if (handset && await sent) return; }
+  tellCard(kind, title, body, tag);
+}
+const NOSAVE = 'This browser did not let the app save anything. Leave private mode or free some space, then try again.', MARKS = { ok: ['✅', '<path d="M5 12.5 10 17.5 19 7.5"/>'], bad: ['❌', '<path d="M7 7l10 10M17 7 7 17"/>'], info: ['ℹ️', '<path d="M12 11v7M12 6.2v.1"/>'] };
+const handset = /android|mobile/i.test(navigator.userAgent) || /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
+const canAlert = () => 'serviceWorker' in navigator && !!window.Notification && (!handset || installed());
+const alertsOn = () => canAlert() && Notification.permission === 'granted' && store.get('alerts', store.get('push', false));
+async function alertOut(kind, title, body, tag) {
+  try {
+    const reg = await within(navigator.serviceWorker.ready, 3000);
+    await within(reg.showNotification(`${MARKS[kind][0]} ${title}`, { body: body || '', icon: '/icon-192.png', tag: `did-${tag}`, renotify: true, data: { url: location.pathname, here: true } }), 3000); return true;
+  } catch (e) { return false; }
+}
+function tellCard(kind, title, body, tag) {
+  const box = $('tells'), el = document.createElement('div'), ask = kind === 'ok' && tag !== 'alerts' && canAlert() && Notification.permission === 'default' && Date.now() - store.get('alertsAsked', 0) > 6048e5; if (ask) store.set('alertsAsked', Date.now());
+  for (const old of [...box.children]) if (old.tag === tag) old.remove(); while (box.children.length > 2) box.firstElementChild.remove();
+  el.tag = tag; el.className = `tell ${kind}`; if (kind === 'bad') el.setAttribute('role', 'alert');
+  el.innerHTML = `<span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true">${MARKS[kind][1]}</svg></span><div class="tx"><b>${esc(title)}</b>${body ? `<small>${esc(body)}</small>` : ''}${ask ? `<small>Get this as a ${handset ? 'phone' : /win/i.test(navigator.platform || '') ? 'Windows' : 'computer'} notification, too?</small><button class="go">Turn on</button>` : ''}</div><button class="x" aria-label="Close this message">✕</button>`;
+  const end = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 400); }, left = () => { if (!el.parentNode) return; if (document.hidden || el.contains(document.activeElement) || (matchMedia('(hover:hover)').matches && el.matches(':hover'))) setTimeout(left, 1500); else end(); };
+  el.onclick = (e) => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; end(); if (b.className === 'go') alertsAsk(); };
+  place(); box.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on'))); setTimeout(left, ask ? 12000 : kind === 'bad' ? 7000 : 4200);
+}
+/** Turns on the messages about actions and, with the same permission, the ones about IPOs. True when allowed. */
+async function alertsAsk() {
+  const p = await Notification.requestPermission();
+  if (p !== 'granted') { if (p === 'denied') tell('bad', 'Notifications are blocked', 'You can allow them again in the settings of the browser for this site.', 'alerts'); return p; }
+  store.set('alerts', true); tell('ok', 'Notifications are on', 'For what you do here, and when an IPO opens, closes, is allotted or lists.', 'alerts');
+  let ipos = true; try { await signUp(); } catch (e) { ipos = false; tell('bad', 'IPO messages are not on yet', 'What you do here is confirmed already. For IPO messages, try again behind the bell.', 'alerts'); }
+  if ($('bell').open) bellHtml();
+  return ipos ? p : 'half';
+}
+/** After a refresh that somebody asked for. */
+const updated = (err, what, tag, name) => tell(err ? 'bad' : 'ok', err ? `${what} not updated` : `${what} up to date`, err || name || '', tag);
 /** One request, given up after 25 s so that nothing can wait for ever. */
 async function api(url, body) {
   const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 25000);
@@ -682,7 +733,10 @@ function panClick(e) { // true: it was a tap on something of the PAN tab
   if (e.target.closest('[data-a=addpan]')) { openCard(); return true; }
   if ((k = has('pen'))) { openCard(pans.find((p) => p.id === k)); return true; }
   if ((k = has('eye'))) bare = bare === k ? null : k; else if ((k = has('bin'))) dropping = k; else if (has('keep')) dropping = null;
-  else if ((k = has('drop'))) { pans = pans.filter((p) => p.id !== k); for (const s of Object.keys(found)) delete found[s][k]; dropping = null; store.set('pans', pans); store.set('panResults', found); toast('Removed'); } else return false;
+  else if ((k = has('drop'))) {
+    const gone = pans.find((p) => p.id === k), rest = pans.filter((p) => p.id !== k); dropping = null;
+    if (store.set('pans', rest)) { pans = rest; for (const s of Object.keys(found)) delete found[s][k]; store.set('panResults', found); tell('ok', 'PAN removed', nameOf(gone || {}) || '', 'pan'); } else tell('bad', 'PAN not removed', NOSAVE, 'pan');
+  } else return false;
   render(); return true;
 }
 let editing = null;
@@ -693,11 +747,14 @@ function openCard(p) {
 $('panNo').oninput = (e) => { const b = e.target, at0 = b.selectionStart, v = b.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v !== b.value) { b.value = v; b.setSelectionRange(at0, at0); } $('panErr').textContent = ''; };
 $('cardForm').onsubmit = (e) => {
   e.preventDefault(); const name = $('panName').value.trim();
-  if (editing) { editing.name = name === editing.full ? '' : name; store.set('pans', pans); hide($('card')); render(); if ($('allot').open) allotHtml(); return; }
+  if (editing) {
+    const old = editing.name; editing.name = name === editing.full ? '' : name; const kept = store.set('pans', pans); if (!kept) editing.name = old;
+    hide($('card')); render(); if ($('allot').open) allotHtml(); return void tell(kept ? 'ok' : 'bad', kept ? 'Name saved' : 'Name not saved', kept ? nameOf(editing) || 'The PAN has no name now.' : NOSAVE, 'pan');
+  }
   const pan = $('panNo').value.trim().toUpperCase(), wrong = !PAN.test(pan) ? 'This is not a valid PAN. It looks like ABCPE1234F.' : pans.some((p) => p.pan === pan) ? 'This PAN is already in your list.' : '';
-  $('panErr').textContent = wrong; if (wrong) return $('panNo').focus();
-  pans = [...pans, { id: String(Date.now()), name, pan }]; store.set('pans', pans);
-  hide($('card')); render(); toast('Saved on this device'); if ($('allot').open) { allotHtml(); checkAll(); } else findNames();
+  $('panErr').textContent = wrong; if (wrong) { $('panNo').focus(); return void tell('bad', 'PAN not saved', wrong, 'pan'); }
+  const more = [...pans, { id: String(Date.now()), name, pan }]; if (!store.set('pans', more)) { $('panErr').textContent = NOSAVE; return void tell('bad', 'PAN not saved', NOSAVE, 'pan'); }
+  pans = more; hide($('card')); render(); tell('ok', 'PAN saved', name ? `${name} · only on this device` : 'Only on this device', 'pan'); if ($('allot').open) { allotHtml(); checkAll(); } else findNames();
 };
 $('card').onclick = (e) => { if (e.target === $('card') || e.target.closest('[data-a=close]')) hide($('card')); };
 $('fab').onclick = () => openCard();
@@ -755,22 +812,26 @@ async function checkAll(force) {
   const i = rowOf(allotKey), run = ++allotRun; if (!i || !AUTO.test(i.registrar || '')) return void findNames();
   const box = found[i.slug] = found[i.slug] || {}, draw = () => { if (run === allotRun && $('allot').open) allotHtml(); };
   const due = pans.filter((p) => { const r = box[p.id]; return force || !r || !(['allotted', 'not'].includes(r.status) || (r.status === 'none' && Date.now() - r.at < 6e5)); });
-  if (!due.length) return void findNames(); busyOn($('allot'), true);
+  if (!due.length) return void findNames(); busyOn($('allot'), true); let lost = 0, end = '';
   for (const p of due) {
     if (run !== allotRun) return;
     asking = p.id; draw(); let r;
     try { r = await api('/api/allotment', { slug: i.slug, pan: p.pan }); } catch (e) { r = { status: 'error' }; }
     if (run !== allotRun) return;
     if (!pans.some((x) => x.id === p.id)) continue;
-    takeName(p, r); const old = box[p.id]; r.at = Date.now(); if (!ANSWERS[r.status]) r.status = 'error';
+    takeName(p, r); const old = box[p.id]; r.at = Date.now(); if (!ANSWERS[r.status]) r.status = 'error'; if (r.status === 'error' || r.status === 'busy') lost++;
     if (!(old && ['allotted', 'not'].includes(old.status) && !['allotted', 'not'].includes(r.status))) box[p.id] = r; // a failed check does not erase a known result
-    if (r.status === 'waiting' || r.status === 'gone') { for (const x of due) if (!box[x.id]) box[x.id] = r; break; } // true for every PAN: the others need not be sent
+    if (r.status === 'waiting' || r.status === 'gone') { end = r.status; for (const x of due) if (!box[x.id]) box[x.id] = r; break; } // true for every PAN: the others need not be sent
   }
   asking = null; busyOn($('allot'), false); store.set('panResults', found); draw(); findNames();
+  const of = due.map((p) => (box[p.id] || {}).status), n = (...x) => of.filter((y) => x.includes(y)).length, got = n('allotted'), known = n('allotted', 'not');
+  if (end) tell('info', end === 'waiting' ? 'Allotment not out yet' : 'Allotment no longer available', i.name, 'allot');
+  else if (lost === due.length) tell('bad', 'Allotment not checked', `${i.name}: the registrar did not answer. Please try again.`, 'allot');
+  else tell('ok', 'Allotment checked', `${i.name}: ${known ? got ? `${got} of ${known} got shares` : 'no shares this time' : 'no application found'}${lost ? `, ${lost} not checked` : ''}`, 'allot');
 }
 function openAllot(key, quiet) { allotKey = key; asking = null; allotRun++; busyOn($('allot'), false); $('allotBody').arrived = null; allotHtml(); show($('allot'), key, quiet); $('allot').scrollTop = 0; arrive('allot', key, true); checkAll(); }
 function copyPan(p) {
-  const done = () => toast('PAN copied'), old = () => { const t = document.createElement('textarea'); t.value = p.pan; $('allotBody').appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { toast(p.pan); } t.remove(); };
+  const done = () => tell('ok', 'PAN copied', 'Paste it on the page of the registrar.', 'copy'), old = () => { const t = document.createElement('textarea'); t.value = p.pan; $('allotBody').appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* not allowed */ } if (ok) done(); else tell('bad', 'PAN not copied', `Please type it: ${p.pan}`, 'copy', true); t.remove(); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.pan).then(done, old); else old();
 }
 $('allot').onclick = (e) => {
@@ -826,15 +887,16 @@ function saveIcs(d) { // one all-day entry for each event; the phone's own calen
   const e = byDay()[d] || {}, flat = (x) => x.replace(/-/g, ''), safe = (t) => t.replace(/([,;\\])/g, '\\$1');
   const lines = STEPS.flatMap(([, c, , t]) => (e[c] || []).flatMap((i) => ['BEGIN:VEVENT', `UID:${flat(d)}-${c}-${i.name.replace(/\W/g, '')}@gmpboard`, `DTSTAMP:${flat(today())}T000000Z`, `DTSTART;VALUE=DATE:${flat(d)}`, `DTEND;VALUE=DATE:${flat(plus(d, 1))}`, `SUMMARY:${safe(`${i.name} IPO: ${t}`)}`, 'END:VEVENT']));
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GMP Board//EN', ...lines, 'END:VCALENDAR', ''].join('\r\n')], { type: 'text/calendar' }));
-  a.download = `ipo-events-${d}.ics`; $('diaryBody').appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Open the file to add it to your calendar');
+  a.download = `ipo-events-${d}.ics`; $('diaryBody').appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); tell('ok', 'Calendar file ready', 'Open it to add the dates to your calendar.', 'ics');
 }
 $('diary').onclick = (e) => {
   if (e.target === $('diary')) return hide($('diary'));
   const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
   if (s.a === 'close') return hide($('diary'));
   if (s.e !== undefined) { const i = s.e && rowOf(s.e); if (i) return openSheet(i.key); const o = dated().find((x) => x.name === s.name); return toast(o ? `${o.name}: ${day(o.open)} – ${day(o.close)}${o.listing ? `, listed ${day(o.listing)}` : ''}` : s.name); }
-  if (s.ics) return saveIcs(picked);
-  if (s.share) { const t = eventText(picked), link = location.origin + '/calendar'; if (navigator.share) navigator.share({ title: 'IPO events', text: t, url: link }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(`${t}\n${link}`).then(() => toast('Copied')); return; }
+  if (s.ics) { try { saveIcs(picked); } catch (x) { tell('bad', 'Calendar file not made', 'This browser did not allow it.', 'ics'); } return; }
+  if (s.share) { const t = eventText(picked), link = location.origin + '/calendar'; if (navigator.share) navigator.share({ title: 'IPO events', text: t, url: link }).then(() => tell('ok', 'Shared', longDay(picked), 'share'), (x) => { if (dig(x, 'name') !== 'AbortError') tell('bad', 'Not shared', 'Please try again.', 'share'); });
+    else if (navigator.clipboard) navigator.clipboard.writeText(`${t}\n${link}`).then(() => tell('ok', 'Copied', 'Paste it into a message.', 'share'), () => tell('bad', 'Not copied', 'This browser did not allow it.', 'share')); else tell('bad', 'Not shared', 'This browser cannot share.', 'share'); return; }
   if (s.d) { diaryTab = s.d; store.set('diaryTab', diaryTab); } else if (s.day) picked = s.day; else if (s.now) month = picked = '';
   else if (s.step) { if (diaryTab === 'cal') { const d = new Date(month + '-15'); d.setUTCMonth(d.getUTCMonth() + Number(s.step)); month = d.toISOString().slice(0, 7); } else picked = plus(picked, 7 * s.step); }
   const y = $('diary').scrollTop; diaryHtml(); if (diaryTab === 'cal' && (s.d || s.now)) toToday(); else $('diary').scrollTop = s.step && diaryTab === 'cal' ? 0 : y;
@@ -856,7 +918,7 @@ function readName(a, b) {
   }
   if (first) { first.focus(); return null; } return out;
 }
-function keepName(n) { person = n.first || n.last ? n : null; store.set('person', person); store.set('nameNew', true); store.set('nameShare', true); count(true); }
+function keepName(n) { person = n.first || n.last ? n : null; const kept = store.set('person', person); store.set('nameNew', true); store.set('nameShare', true); count(true); return kept; }
 const greeting = () => $('hello').open;
 function hello() {
   if (person || mine || store.get('greeted', false)) return; // only on the very first visit
@@ -866,10 +928,10 @@ function hello() {
   $('hello').showModal();
 }
 const helloDone = () => $('hello').close();
-$('hello').addEventListener('close', () => { if (!layers.length) document.documentElement.classList.remove('locked'); acctButton(); land(!failed && !!data); }); // also after Escape or Back
+$('hello').addEventListener('close', () => { if (!layers.length) document.documentElement.classList.remove('locked'); place(); acctButton(); land(!failed && !!data); }); // also after Escape or Back
 for (const id of ['helloFirst', 'helloLast']) $(id).oninput = () => { $(id + 'Err').textContent = ''; $(id).removeAttribute('aria-invalid'); };
 $('helloForm').onsubmit = (e) => { e.preventDefault(); const n = readName('helloFirst', 'helloLast'); if (!n) return; if (n.first || n.last) keepName(n); toGoogle($('helloGoogle')); setTimeout(() => { if (greeting()) helloDone(); }, 8000); };
-$('helloSkip').onclick = () => { const n = readName('helloFirst', 'helloLast'); if (!n) return; if (n.first || n.last) { keepName(n); toast(`Welcome, ${n.first || n.last}`); } helloDone(); };
+$('helloSkip').onclick = () => { const n = readName('helloFirst', 'helloLast'); if (!n) return; if (n.first || n.last) { const kept = keepName(n); helloDone(); return void tell(kept ? 'ok' : 'bad', kept ? `Welcome, ${n.first || n.last}` : 'Name not saved', kept ? 'Your name is saved.' : NOSAVE, 'name'); } helloDone(); };
 function toGoogle(b) { note.put('signing', 1); b.disabled = true; b.querySelector('span').textContent = 'Opening Google…'; location.href = '/api/auth?back=' + (greeting() ? location.pathname : '/' + PATHS[tab]); }
 
 /* ---------- account: login with Google keeps the watchlist the same on every device ---------- */
@@ -906,16 +968,16 @@ async function loadMe() {
     const was = !!note.get('signing'); note.drop('signing');
     if (was && mine) offerInstall(true);
     if (mine) await useKey();
-    if (was) toast(mine ? `Welcome, ${person ? person.first || person.last : (mine.name || mine.email || '').split(' ')[0]}` : 'You are not logged in. Please try again.');
-  } catch (e) { /* offline: the last known state stays */ }
+    if (was) tell(mine ? 'ok' : 'bad', mine ? 'Logged in' : 'Not logged in', mine ? `Welcome, ${person ? person.first || person.last : (mine.name || mine.email || '').split(' ')[0]}` : 'The login was not finished. Please try again.', 'login');
+  } catch (e) { if (note.get('signing')) tell('bad', 'Login not confirmed yet', `${e.message} It is tried again by itself.`, 'login'); } // offline: the last known state stays
   $('helloGoogle').hidden = !canLogin && meAt > 0 && store.get('canLogin', null) === false;
   acctButton(); if ($('acct').open && !acctName) acctHtml();
 }
-async function sendName() { if (!mine) return; const sent = fullName(); try { await api('/api/me', { action: 'name', first: person ? person.first : '', last: person ? person.last : '' }); if (fullName() === sent) store.set('nameNew', false); } catch (e) { /* goes with the next start */ } }
+async function sendName() { if (!mine) return; const sent = fullName(); try { await api('/api/me', { action: 'name', first: person ? person.first : '', last: person ? person.last : '' }); if (fullName() === sent) store.set('nameNew', false); return true; } catch (e) { return false; } } // what failed goes with the next start
 /** Sends the watchlist a moment after the last change; what could not be sent goes with the next start. */
-function keepWatch() {
+function keepWatch(byHand) {
   if (!mine) return; store.set('watchNew', true); clearTimeout(watchTimer);
-  watchTimer = setTimeout(async () => { const sent = String(watch); try { await api('/api/me', { action: 'watch', watch }); if (String(watch) === sent) store.set('watchNew', false); } catch (e) { /* tried again later */ } }, 1200);
+  watchTimer = setTimeout(async () => { const sent = String(watch); try { await api('/api/me', { action: 'watch', watch }); if (String(watch) === sent) store.set('watchNew', false); } catch (e) { if (byHand) tell('bad', 'Watchlist not in your account yet', 'It is saved on this device and is sent again later.', 'watch'); } }, 1200);
 }
 function openAcct(key, quiet) { acctAsk = acctName = false; $('acctBody').arrived = null; acctHtml(); show($('acct'), '', quiet); arrive('acct', 'x', true); }
 $('acct').onclick = async (e) => {
@@ -928,11 +990,13 @@ $('acct').onclick = async (e) => {
   if (m === 'ask' || m === 'keep') { acctAsk = m === 'ask'; return acctHtml(); }
   if (m === 'logout' || m === 'delete') {
     b.disabled = true;
-    try { await api('/api/me', { action: m }); mine = null; clearTimeout(watchTimer); for (const [k, v] of [['mine', null], ['watchOf', ''], ['watchNew', false]]) store.set(k, v); acctAsk = false; toast(m === 'delete' ? 'Account deleted' : 'Logged out'); } catch (x) { toast('That did not work. Please try again.'); }
+    try { await api('/api/me', { action: m }); mine = null; clearTimeout(watchTimer); for (const [k, v] of [['mine', null], ['watchOf', ''], ['watchNew', false]]) store.set(k, v); acctAsk = false; tell('ok', m === 'delete' ? 'Account deleted' : 'Logged out', m === 'delete' ? 'Your data on our server is removed.' : 'Your watchlist stays on this device.', 'login'); } catch (x) { tell('bad', m === 'delete' ? 'Account not deleted' : 'Not logged out', `${x.message} Please try again.`, 'login'); }
     acctButton(); acctHtml();
   }
 };
-$('acct').addEventListener('submit', (e) => { e.preventDefault(); const n = readName('myFirst', 'myLast'); if (!n) return; keepName(n); acctName = false; acctButton(); acctHtml(); toast(person ? 'Name saved' : 'Name removed'); sendName(); });
+$('acct').addEventListener('submit', (e) => { e.preventDefault(); const n = readName('myFirst', 'myLast'); if (!n) return; const kept = keepName(n); acctName = false; acctButton(); acctHtml();
+  tell(kept ? 'ok' : 'bad', kept ? person ? 'Name saved' : 'Name removed' : 'Name not saved', kept ? fullName() : NOSAVE, 'name'); if (mine) sendName().then((sent) => { if (!sent) tell('bad', 'Name not in your account yet', 'It is saved on this device and is sent again later.', 'name'); });
+});
 $('mine').onclick = () => openAcct();
 /** Asks for the account at the start, but for somebody logged in at most every 15 minutes, unless the watchlist is on the screen. */
 function checkMe() { if (!mine || note.get('signing') || store.get('watchNew', false) || Date.now() - meAt > (tab === 'watch' ? 12e4 : 9e5)) loadMe(); }
@@ -953,7 +1017,7 @@ function count(now) {
 setTimeout(count, 2500); setInterval(() => { if (!document.hidden) count(); }, 12e4);
 let asking4 = null, offered = false; // asking4: the browser's own install question, kept until somebody taps Install
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); asking4 = e; });
-addEventListener('appinstalled', () => { store.set('installed', true); closeInstall(); count(true); });
+addEventListener('appinstalled', () => { store.set('installed', true); closeInstall(); count(true); tell('ok', 'App installed', 'Open GMP Board from your home screen or app list.', 'install'); });
 const phone = () => matchMedia('(pointer:coarse) and (max-width:900px)').matches;
 function closeInstall() { $('inst').classList.remove('on'); setTimeout(() => { $('inst').hidden = true; }, 350); }
 /** On phones: on the first visit, after a login, and on every tenth visit; never inside the installed app, and once a visit. */
@@ -962,11 +1026,11 @@ function offerInstall(login) {
   let tries = 0; (function wait() { // until nothing else is on the screen
     if (greeting() || layers.length || document.hidden) { if (++tries < 200) setTimeout(wait, 700); return; }
     const own = !!asking4; $('instText').textContent = own ? 'Opens like an app, with alerts' : isApple ? 'Tap Share, then "Add to Home Screen"' : 'Browser menu ⋮, then "Install app"'; $('instGo').hidden = !own;
-    $('inst').hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => $('inst').classList.add('on')));
+    $('inst').hidden = false; place(); requestAnimationFrame(() => requestAnimationFrame(() => $('inst').classList.add('on')));
   })();
 }
 $('instNo').onclick = closeInstall;
-$('instGo').onclick = async () => { const q = asking4; closeInstall(); if (!q) return; asking4 = null; q.prompt(); try { if ((await q.userChoice).outcome === 'accepted') store.set('installed', true); } catch (e) { /* the browser has closed its question */ } };
+$('instGo').onclick = async () => { const q = asking4; closeInstall(); if (!q) return; asking4 = null; q.prompt(); try { if ((await q.userChoice).outcome === 'accepted') store.set('installed', true); else tell('info', 'App not installed', 'You can do it later from the menu of the browser.', 'install'); } catch (e) { /* the browser has closed its question */ } };
 setTimeout(() => offerInstall(false), 2500);
 
 /* ---------- the owner's page ---------- */
@@ -982,23 +1046,23 @@ function statsHtml() {
   <p class="note">One device counts as one person. "Right now" means in the last three minutes and is approximate. Names can be anything people type in.</p>`;
 }
 async function loadStats() {
-  const key = ownerKey; ownerKey = '';
+  const key = ownerKey; ownerKey = ''; let bad = '';
   try {
-    if (key) { await api('/api/me?do=claim', { key }); if (mine) { mine.owner = true; store.set('mine', mine); } toast('This page now belongs to your account'); }
+    if (key) { await api('/api/me?do=claim', { key }); if (mine) { mine.owner = true; store.set('mine', mine); } tell('ok', 'This page now belongs to your account', 'Only you can see it.', 'stats'); }
     nums = await api('/api/me?do=stats'); numsSay = '';
-  } catch (e) { if (!nums) numsSay = e.message; if (key && !mine) note.put('claim', key); }
-  if ($('stats').open) statsHtml(); clearTimeout(numsTimer); if (nums) numsTimer = setTimeout(() => { if ($('stats').open && !document.hidden) loadStats(); }, 3e4);
+  } catch (e) { bad = e.message; if (!nums) numsSay = e.message; if (key && !mine) note.put('claim', key); }
+  if ($('stats').open) statsHtml(); clearTimeout(numsTimer); if (nums) numsTimer = setTimeout(() => { if ($('stats').open && !document.hidden) loadStats(); }, 3e4); return bad;
 }
 /** The private link was opened before the login: the key waits in this tab until it has worked or turned out to be used up. */
 let keyBusy = false;
 async function useKey() {
   if (keyBusy) return; const key = note.get('claim'); if (!key) return;
   keyBusy = true;
-  try { await api('/api/me?do=claim', { key }); mine.owner = true; store.set('mine', mine); openStats(); } catch (e) { toast(e.message); if (!/has been used/.test(e.message)) return; } finally { keyBusy = false; }
+  try { await api('/api/me?do=claim', { key }); mine.owner = true; store.set('mine', mine); openStats(); tell('ok', 'This page now belongs to your account', 'Only you can see it.', 'stats'); } catch (e) { tell('bad', 'The private link did not work', e.message, 'stats'); if (!/has been used/.test(e.message)) return; } finally { keyBusy = false; }
   note.drop('claim');
 }
 function openStats(key, quiet) { $('statsBody').arrived = null; statsHtml(); show($('stats'), '', quiet); arrive('stats', 'x', true); loadStats(); }
-$('stats').onclick = (e) => { if (e.target === $('stats')) return hide($('stats')); const a = dig(e.target.closest('[data-a]'), 'dataset', 'a'); if (a === 'close') hide($('stats')); else if (a === 'refresh') loadStats(); };
+$('stats').onclick = (e) => { if (e.target === $('stats')) return hide($('stats')); const a = dig(e.target.closest('[data-a]'), 'dataset', 'a'); if (a === 'close') hide($('stats')); else if (a === 'refresh') loadStats().then((bad) => updated(bad, 'Visitors', 'stats')); };
 
 /* ---------- notifications: the bell and the phone ---------- */
 let bell = store.get('bell', { key: null, notes: [] }), notesAt = 0, seenAt = store.get('bellSeen', ''), pushBusy = false, pushSay = '', bellWait = false;
@@ -1006,23 +1070,24 @@ if (!seenAt) { seenAt = new Date(Date.now() - 864e5).toISOString(); store.set('b
 const SIGNS = { soon: ['k-soon', '<rect x="4" y="5.5" width="16" height="15" rx="3.5"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/>'], open: ['k-open', '<path d="M5 12.5 10 17.5 19 7.5"/>'], close: ['k-close', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'], allot: ['k-allot', '<path d="M4 7h16v4a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v11"/>'], list: ['k-list', '<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>'], price: ['k-list', '<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>'] };
 function countNotes() { const n = bell.notes.filter((x) => x.at > seenAt).length, c = $('ringCount'); c.hidden = !n; c.textContent = n > 9 ? '9+' : n; $('ring').setAttribute('aria-label', n ? `Notifications, ${n} new` : 'Notifications'); }
 async function loadNotes(looking) { // looking: somebody is looking, or a message has just come
-  notesAt = Date.now(); bellWait = true;
+  notesAt = Date.now(); bellWait = true; let bad = '';
   try {
     const j = await api('/api/notify' + (looking ? '?fresh=1' : '')); if (!Array.isArray(j.notes)) return;
     const newest = dig(bell.notes, 0, 'at') || '', fresh = newest ? j.notes.filter((n) => n.at > newest) : []; bell = j; store.set('bell', j); countNotes();
     if ($('bell').open) { bellWait = false; bellHtml(); } else if (fresh.length && !document.hidden) toast(fresh.length === 1 ? fresh[0].title : `${fresh.length} new notifications`);
-  } catch (e) { /* the stored ones stay */ }
+  } catch (e) { bad = e.message; } // the stored ones stay
   if (bellWait) { bellWait = false; if ($('bell').open) bellHtml(); }
+  return bad;
 }
 const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1), installed = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
 function pushState() {
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !window.Notification) return isApple && !installed() ? 'ios' : 'none';
   return Notification.permission === 'denied' ? 'denied' : store.get('push', false) && Notification.permission === 'granted' ? 'on' : 'off';
 }
-const PUSH = { on: ['Phone notifications are on', 'You get a message when an IPO opens, closes, is allotted or lists, also while the app is closed.'], off: ['Get notifications on this phone', 'A message when an IPO opens, closes, is allotted or lists, also while the app is closed.'], denied: ['Notifications are blocked', 'Tap the icon beside the address, open the permissions of this site and allow notifications. Then come back here.'], ios: ['First add the app to the Home Screen', 'On iPhone: tap Share, then Add to Home Screen, and open GMP Board from there. Then turn notifications on here.'], none: ['Not possible in this browser', 'Open the app in Chrome, Edge, Firefox or Safari to get messages on the phone. The list below works everywhere.'] };
+const PUSH = { on: ['Notifications are on', `You get a message when an IPO opens, closes, is allotted or lists, also while the app is closed.${canAlert() ? ' What you do here, such as saving a PAN, is confirmed the same way.' : ''}`], off: [`Get notifications on this ${handset ? 'phone' : 'computer'}`, `A message when an IPO opens, closes, is allotted or lists, also while the app is closed${canAlert() ? ', and when something you do here has worked or failed' : ''}.`], denied: ['Notifications are blocked', 'Tap the icon beside the address, open the permissions of this site and allow notifications. Then come back here.'], ios: ['First add the app to the Home Screen', 'On iPhone: tap Share, then Add to Home Screen, and open GMP Board from there. Then turn notifications on here.'], none: ['Not possible in this browser', 'Open the app in Chrome, Edge, Firefox or Safari to get messages on the phone. The list below works everywhere.'] };
 function bellHtml() {
   const s = pushState(), [head, text] = PUSH[s], groups = []; for (const n of bell.notes) { const d = new Date(Date.parse(n.at) + 198e5).toISOString().slice(0, 10), g = groups[groups.length - 1]; if (g && g.d === d) g.l.push(n); else groups.push({ d, l: [n] }); }
-  $('bellBody').innerHTML = `<section class="pcard pushcard ${s}"><b>${head}</b><p>${esc(pushSay || text)}</p>${s === 'off' ? `<button class="btn main" data-push="on" ${pushBusy ? 'disabled' : ''}>${pushBusy ? `${spinner}Turning on…` : 'Turn on'}</button>` : s === 'on' ? '<div class="bt"><button data-push="test">Send a test</button><button data-push="off">Turn off</button></div>' : ''}</section>
+  $('bellBody').innerHTML = `<section class="pcard pushcard ${s}"><b>${head}</b><p>${esc(pushSay || text)}</p>${s === 'off' ? `<button class="btn main" data-push="on" ${pushBusy ? 'disabled' : ''}>${pushBusy ? `${spinner}Turning on…` : 'Turn on'}</button>${alertsOn() ? '<button class="btn" data-push="off">Turn off</button>' : ''}` : s === 'on' ? '<div class="bt"><button data-push="test">Send a test</button><button data-push="off">Turn off</button></div>' : ''}</section>
   ${groups.length ? groups.map((g) => `<h4>${g.d === today() ? 'Today' : g.d === plus(today(), -1) ? 'Yesterday' : longDay(g.d)}</h4><section class="pcard flush">${g.l.map((n) => `<button class="nrow ${n.at > bellFrom ? 'new' : ''}" data-url="${esc(n.url)}"><span class="sign ${(SIGNS[n.kind] || SIGNS.soon)[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${(SIGNS[n.kind] || SIGNS.soon)[1]}</svg></span><span class="who"><b>${esc(n.title)}</b><small>${esc(n.body)}</small></span><time>${clockOf(n.at)}</time></button>`).join('')}</section>`).join('') : bellWait ? `<section class="pcard none2" role="status">${spinner}<p>Getting the notifications…</p></section>` : '<section class="pcard none2"><b>No notifications yet</b><p>They are kept here for 30 days.</p></section>'}`;
 }
 let bellFrom = seenAt; // what was new when the page was opened stays marked until it is closed
@@ -1043,11 +1108,11 @@ async function signUp() {
 async function pushAct(what) {
   if (pushBusy) return; pushBusy = true; pushSay = ''; bellHtml();
   try {
-    if (what === 'on') { const p = await Notification.requestPermission(); if (p === 'granted') { await signUp(); toast('Notifications are on'); } else pushSay = p === 'denied' ? '' : 'Tap Turn on again and choose Allow.'; }
+    if (what === 'on') { const p = await alertsAsk(); if (p === 'half') throw new Error('refused'); if (p === 'default') pushSay = 'Tap Turn on again and choose Allow.'; }
     else {
       const reg = await within(navigator.serviceWorker.ready, 10000), sub = await reg.pushManager.getSubscription();
-      if (what === 'test') { const s = sub || await signUp(), j = await api('/api/notify', { action: 'test', endpoint: s.endpoint }); toast(j.sent ? 'Sent. It arrives in a moment.' : 'Could not be sent. Turn notifications off and on again.'); }
-      else { store.set('push', false); if (sub) { await api('/api/notify', { action: 'off', endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); } toast('Notifications are off'); }
+      if (what === 'test') { const s = sub || await signUp(), j = await api('/api/notify', { action: 'test', endpoint: s.endpoint }); tell(j.sent ? 'ok' : 'bad', j.sent ? 'Test sent' : 'Test not sent', j.sent ? 'It arrives in a moment.' : 'Turn notifications off and on again.', 'alerts', true); }
+      else { store.set('push', false); store.set('alerts', false); if (sub) { await api('/api/notify', { action: 'off', endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); } tell('ok', 'Notifications are off', 'Results are still shown inside the app.', 'alerts'); }
     }
   } catch (e) { pushSay = navigator.brave ? 'Brave blocks this at first. Open brave://settings/privacy, switch on "Use Google services for push messaging", restart Brave and try again.' : `That did not work. ${/server|reach|answer/i.test(e.message) ? 'The server did not answer.' : 'The browser refused.'} Please try again.`; }
   pushBusy = false; bellHtml();
@@ -1055,8 +1120,8 @@ async function pushAct(what) {
 $('bell').onclick = (e) => {
   if (e.target === $('bell')) return hide($('bell'));
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.a === 'close') return hide($('bell')); if (b.dataset.a === 'refresh') return loadNotes(true).then(seen); if (b.dataset.push) return pushAct(b.dataset.push);
-  if (b.dataset.url) { const [first, name] = b.dataset.url.split('/').filter(Boolean), id = Object.keys(PAGES).find((k) => PAGES[k] === first), i = merged().find((x) => x.slug === name); if (id && i && allowed(id, i)) openPage(id, i.key); else toast('This IPO is no longer in the list.'); }
+  if (b.dataset.a === 'close') return hide($('bell')); if (b.dataset.a === 'refresh') return loadNotes(true).then((bad) => { seen(); updated(bad, 'Notifications', 'bell'); }); if (b.dataset.push) return pushAct(b.dataset.push);
+  if (b.dataset.url) { const [first, name] = b.dataset.url.split('/').filter(Boolean), id = Object.keys(PAGES).find((k) => PAGES[k] === first), i = merged().find((x) => x.slug === name); if (id && i && allowed(id, i)) openPage(id, i.key); else tell('bad', 'This IPO is no longer in the list', '', 'gone'); }
 };
 $('ring').onclick = () => openBell();
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (dig(e.data, 'note')) loadNotes(true); });
@@ -1239,13 +1304,12 @@ function hide(d) {
   d.classList.add('closing'); setTimeout(() => { d.classList.remove('closing'); d.close(); }, 230);
 }
 let settled = 0; // taps meant for the page before must not press something on the page that just appeared
-function show(d, key, quiet) { d.at = key; if (d.open) return; settled = Date.now() + 400; layers.push(d); document.documentElement.classList.add('locked'); if (!quiet) mark(true); d.showModal(); d.scrollTop = 0; }
+function show(d, key, quiet) { d.at = key; if (d.open) return; settled = Date.now() + 400; layers.push(d); document.documentElement.classList.add('locked'); if (!quiet) mark(true); d.showModal(); place(); d.scrollTop = 0; }
 for (const id of ['sheet', 'info', 'subs', 'notice', 'allot', 'card', 'diary', 'bell', 'acct', 'stats']) $(id).addEventListener('close', () => {
   if ($(id).open) return; // opened again meanwhile
   settled = Date.now() + 300; if (![...document.querySelectorAll('dialog')].some((d) => d.open)) document.documentElement.classList.remove('locked');
-  if ($('toast').parentNode === $(id)) document.body.appendChild($('toast'));
-  const k = layers.indexOf($(id)); if (k < 0) return; // Back already took it off
-  const n = layers.length - k; layers.splice(k); history.go(-n);
+  const k = layers.indexOf($(id)); if (k < 0) return place(); // Back already took it off
+  const n = layers.length - k; layers.splice(k); place(); history.go(-n);
 });
 addEventListener('popstate', () => { // Back and Forward: closes and opens what lies between here and there
   const s = history.state || {}, want = (s.stack || []).filter(canOpen); let same = 0; wanted = null;
@@ -1269,7 +1333,10 @@ $('theme').onclick = () => {
   if (window.motion) fx('theme', apply, $('theme')); else apply();
 };
 { const m = matchMedia('(prefers-color-scheme:dark)'); if (m.addEventListener) m.addEventListener('change', paintBar); else m.addListener(paintBar); } paintBar();
-const toggleWatch = (key) => { watch = watch.includes(key) ? watch.filter((k) => k !== key) : [...watch, key]; store.set('watch', watch); keepWatch();
+const toggleWatch = (key) => {
+  const next = watch.includes(key) ? watch.filter((k) => k !== key) : [...watch, key], on = next.includes(key), name = dig(merged().find((i) => i.key === key), 'name') || '';
+  if (!store.set('watch', next)) return void tell('bad', 'Watchlist not changed', NOSAVE, 'watch');
+  watch = next; keepWatch(true); tell('ok', on ? 'Added to your watchlist' : 'Removed from your watchlist', name, 'watch');
   // On the watchlist itself the card first takes its leave; the choice above is already saved.
   if (tab === 'watch' && !watch.includes(key) && !layers.length && window.motion && !window.motion.isLite()) { fx('farewell', key, () => render()); if (window.motion) return; }
   render(); requestAnimationFrame(() => fx('star', key, watch.includes(key)));
@@ -1288,22 +1355,22 @@ $('filters').onclick = (e) => {
   filter[b.dataset.f] = b.dataset.v; store.set('filter', filter); pressFilters();
   render(); scrollTo(0, 0);
 };
-$('refresh').onclick = async () => { if (busy) return toast('Already updating…', true); await refresh(); toast(failed ? 'Could not refresh. ' + failed : 'Figures are up to date'); };
+$('refresh').onclick = async () => { if (busy) return toast('Already updating…', true); await refresh(); updated(failed, 'Figures', 'fresh'); };
 $('sky').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) openSheet(b.dataset.k); };
 function openSheet(key, quiet) { shown = key; lots = dig(merged().find((i) => i.key === shown), 'sme') ? 2 : 1; sheet(); show($('sheet'), key, quiet); }
-$('out').onclick = (e) => { if (tab === 'pan' && panClick(e)) return; const r = e.target.closest('[data-r]'); if (r) return openAllot(r.dataset.r); if (e.target.closest('[data-a=refresh]')) { failed = ''; render(); return refresh(); } const go = e.target.closest('[data-go]'); if (go) return go.dataset.go === tab ? $('out').querySelector('section').scrollIntoView() : goTab(go.dataset.go); const w = e.target.closest('[data-w]'); if (w) return w.closest('.ipo').gone ? undefined : toggleWatch(w.dataset.w); const s = e.target.closest('[data-s]'); if (s) return openSubs(s.dataset.s); const n = e.target.closest('[data-i]'); if (n) return openInfo(n.dataset.i); const b = e.target.closest('[data-k]'); if (b) openSheet(b.dataset.k); };
+$('out').onclick = (e) => { if (tab === 'pan' && panClick(e)) return; const r = e.target.closest('[data-r]'); if (r) return openAllot(r.dataset.r); if (e.target.closest('[data-a=refresh]')) { failed = ''; render(); return refresh().then(() => { if (!busy) updated(failed, 'Figures', 'fresh'); }); } const go = e.target.closest('[data-go]'); if (go) return go.dataset.go === tab ? $('out').querySelector('section').scrollIntoView() : goTab(go.dataset.go); const w = e.target.closest('[data-w]'); if (w) return w.closest('.ipo').gone ? undefined : toggleWatch(w.dataset.w); const s = e.target.closest('[data-s]'); if (s) return openSubs(s.dataset.s); const n = e.target.closest('[data-i]'); if (n) return openInfo(n.dataset.i); const b = e.target.closest('[data-k]'); if (b) openSheet(b.dataset.k); };
 $('info').onclick = (e) => {
   if (e.target === $('info')) return hide($('info')); // a click outside, on wide screens
   const a = e.target.closest('[data-n]');
   if (a) { e.preventDefault(); $(`sec${a.dataset.n}`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return; }
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.a === 'close') hide($('info')); else if (b.dataset.a === 'refresh') loadInfo();
+  if (b.dataset.a === 'close') hide($('info')); else if (b.dataset.a === 'refresh') { const k = infoKey; loadInfo().then(() => { if (infoKey === k && !infoBusy) updated(infoErr, 'Details', 'info', dig(rowOf(k), 'name')); }); }
 };
 $('subs').onclick = (e) => {
   if (e.target === $('subs')) return hide($('subs')); // a click outside, on wide screens
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.a === 'close') hide($('subs'));
-  else if (b.dataset.a === 'refresh') loadSubs();
+  else if (b.dataset.a === 'refresh') { const k = subsKey; loadSubs().then(() => { if (subsKey === k && !subsBusy) updated(subsErr, 'Subscription', 'subs', dig(rowOf(k), 'name')); }); }
   else if (b.dataset.m) { subsMode = b.dataset.m; subsHtml(); $('subsBody').querySelector(`[data-m=${subsMode}]`).focus({ preventScroll: true }); }
 };
 $('sheet').onclick = (e) => {

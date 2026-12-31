@@ -26,13 +26,21 @@ Please do not send PANs, passwords, bank details or application numbers. We cann
 <script>
 (function () {
   var f = document.getElementById('f'), b = document.getElementById('b'), said = document.getElementById('said'), v = function (i) { return document.getElementById(i).value.trim(); };
+  // The answer stands on the page; where notifications are on, it comes as one, too (same rules as tell() in index.html).
+  function tell(mark, text) {
+    said.textContent = text;
+    try {
+      var phone = /android|mobile|iphone|ipad|ipod/i.test(navigator.userAgent), app = matchMedia('(display-mode:standalone)').matches || navigator.standalone === true, on = localStorage.getItem('alerts') || localStorage.getItem('push');
+      if (on === 'true' && window.Notification && Notification.permission === 'granted' && (!phone || app)) navigator.serviceWorker.ready.then(function (r) { return r.showNotification(mark + ' ' + text, { icon: '/icon-192.png', tag: 'did-contact', renotify: true, data: { url: '/contact', here: true } }); }).catch(function () {});
+    } catch (x) { /* the text above is enough */ }
+  }
   f.onsubmit = function (e) {
     e.preventDefault(); if (v('m').length < 5) { said.textContent = 'Please write a few words first.'; return; }
     if (/\\b[A-Z]{5}\\d{4}[A-Z]\\b/i.test(v('m'))) { said.textContent = 'There seems to be a PAN in your message. Please take it out.'; return; }
     b.disabled = true; said.textContent = 'Sending…';
     fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: v('m'), email: v('e'), website: v('w') }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); }); })
-      .then(function () { f.reset(); said.textContent = 'Thank you. Your message has arrived.'; }, function (x) { said.textContent = x && x.message && x.message.length < 90 ? x.message : 'That did not work. Please try again.'; })
+      .then(function () { f.reset(); tell('✅', 'Thank you. Your message has arrived.'); }, function (x) { tell('❌', x && x.message && x.message.length < 90 ? x.message : 'That did not work. Please try again.'); })
       .then(function () { b.disabled = false; });
   };
 })();
@@ -53,6 +61,7 @@ GMP Board shows public information about IPOs in India. It works without an acco
 - To check an allotment, or to find the name for a PAN saved without one, the PAN is passed through our server to the registrar of the IPO. Our server does not store or record it.
 ## Notifications
 - If you turn them on, we store the address that your browser gives us for messages, without your name. Turning them off removes it.
+- Messages about what you do in the app, such as saving a PAN, are made on your device. They are not sent to us, and they never contain a PAN.
 ## Messages to us
 - What you write on the [contact page](/contact), and your email address if you give one, is stored so that we can read and answer it. It is deleted after a year.
 ## Where it is stored
