@@ -4,9 +4,9 @@ import { gmpValue, isoDate, parseList } from '../lib/parse.js';
 import { checksDone, loadDetails, loadIpos, loadSubscription, resetSource } from '../lib/source.js';
 import subscription from '../api/subscription.js';
 import { parseAllotment, resetAllotment } from '../lib/allotment.js';
-import { parseExtra, parseInfo, resetDetails } from '../lib/details.js';
+import { brief, parseExtra, parseInfo, resetDetails } from '../lib/details.js';
 import details from '../api/details.js';
-import { allotmentUrl, parseCards, parseListingDetail, parseSubscription, resetListings, sizeText } from '../lib/listings.js';
+import { addListings, allotmentUrl, parseCards, parseListingDetail, parseSubscription, resetListings, sizeText } from '../lib/listings.js';
 import { boaMain, boaSme, cardsHtml, ipojiDetail, extraHtml, fallbackHtml, infoHtml, listHtml, mockFetch, subscriptionHtml } from './fixtures.js';
 
 const NOW = Date.parse('2026-12-30T14:30:00+05:30');
@@ -172,4 +172,14 @@ test('listing source down: the list still loads and confirmed listings stay', as
   globalThis.fetch = mockFetch({ ipojiDown: true }).f; const kept = await loadIpos(NOW + 600_000);
   assert.equal(kept.ipos.find((i) => i.name.startsWith('Supreet')).listingPrice, 153); assert.match(kept.errors[0], /ipoji/);
   fresh(); const cold = await settled(); assert.deepEqual([cold.listingsOk, cold.ipos.length, cold.ipos[0].gmp, cold.ipos[0].subs], [false, 8, 45, null]);
+});
+test('brief: the facts on the card of an IPO without dates', () => {
+  const b = brief({ about: ['Incorporated in 1994, SK Finance Limited is a lender.', 'It works in 11 states.'], details: [['Issue price', 'To be announced'], ['Face value', '₹1 Per Equity Share'], ['Retail Portion', '35%'], ['Listing at', 'BSE, NSE'], ['Registrar', 'Kfin Technologies Limited'], ['Lead manager', 'Kotak Mahindra Capital Company Limited, Jefferies India Private Limited,, JM Financial Ltd.']], docs: [{ name: 'DRHP' }] });
+  assert.deepEqual(b, { about: 'SK Finance Limited is a lender. It works in 11 states.', since: '1994', retail: '35%', at: 'BSE, NSE', face: '₹1', registrar: 'KFin Tech', managers: ['Kotak Mahindra Capital', 'Jefferies', 'JM Financial'], draft: true });
+  assert.deepEqual(brief({ about: [], details: [['Retail Portion', 'To be announced']], docs: [] }), { about: null, since: null, retail: null, at: null, face: null, registrar: null, managers: [], draft: false });
+});
+test('a listed IPO without dates never stands among the upcoming ones', async () => {
+  const card = (key, more) => ({ key, slug: `${key}-ipo`, name: key, sme: true, open: null, close: null, price: null, ...more });
+  const rows = await addListings([], { cards: [card('new', {}), card('old', { price: 75, listingPrice: 80 }), card('done', { allotted: true })] }, async () => { throw new Error('offline'); }, Date.now());
+  assert.deepEqual(rows.map((r) => r.key), ['new']);
 });

@@ -81,7 +81,6 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:20px 4px 10px;di
 .bt{display:flex;gap:8px;margin-top:auto;padding:14px 16px 16px}
 .bt>*,.btn{flex:1;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;border-radius:14px;background:var(--tint-bg);color:var(--tint);font-size:15px;font-weight:600;line-height:1.15;text-decoration:none;text-align:center;transition:transform .2s var(--ease),opacity .2s}
 .bt>:active,.btn:active{transform:scale(.96);opacity:.85}.bt .main{background:var(--solid);color:#fff}.bt small{font-size:12px;font-weight:500}
-.ipo.mini{flex-direction:row;align-items:center}.mini .tap{flex:1;min-width:0;padding:12px 0 12px 14px;border-radius:24px}.mini .tp{padding:0}.mini .bt{flex:none;margin:0;padding:0 2px 0 6px}.mini .bt>*{min-height:44px;padding:0 13px}.mini .fav{position:static}
 .none{color:var(--mute);padding:64px 24px;text-align:center}
 .sk{height:300px;border-radius:24px;background:linear-gradient(100deg,var(--card) 35%,var(--fill) 50%,var(--card) 65%) 0 0/250% 100%;animation:sk 1.4s linear infinite}.sk.s{height:130px}@keyframes sk{from{background-position:120% 0}to{background-position:-30% 0}}
 /* Sheets and pages */
@@ -147,7 +146,7 @@ dialog.page{height:92vh;height:92dvh;border-radius:28px;transform:translateY(40p
 .going{opacity:.55;pointer-events:auto}
 /* Every screen */
 @media(hover:hover){.bt>:hover,.btn:hover,.docs a:hover,.chips a:hover{filter:brightness(1.07) saturate(1.1)}.ic:hover,.fav:hover{background:var(--fill)}.tile:hover,.ipo:hover{transform:translateY(-2px)}}
-@media(max-width:339px){h1{font-size:20px}.stat{font-size:12px;line-height:1.25}.bt{flex-wrap:wrap}.bt>*{flex:1 1 40%}.ds i{white-space:normal}nav{left:6px;right:6px}nav button{font-size:10px;line-height:1.15}.gr b{font-size:21px}.tog button{padding:0 8px}.kv dt,.kv dd{font-size:14px}.three div div:last-child{font-size:13px}.mini .bt>*{padding:0 9px}}
+@media(max-width:339px){h1{font-size:20px}.stat{font-size:12px;line-height:1.25}.bt{flex-wrap:wrap}.bt>*{flex:1 1 40%}.ds i{white-space:normal}nav{left:6px;right:6px}nav button{font-size:10px;line-height:1.15}.gr b{font-size:21px}.tog button{padding:0 8px}.kv dt,.kv dd{font-size:14px}.three div div:last-child{font-size:13px}}
 @media(max-height:480px){header{position:relative}}@media(max-height:480px) and (max-width:759px){nav button{padding:4px 0 3px}nav button svg{width:18px;height:18px}#toast{bottom:76px}}
 @media(max-height:480px) and (min-width:760px){nav{position:absolute}}
 @media(min-width:760px){#toast{bottom:32px}}
@@ -230,7 +229,7 @@ dialog.closing[open]{animation:sink .24s ease-in forwards}dialog.page.closing[op
 .lite .glass,.lite .chips{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}.lite .coin{animation-duration:2.4s}
 html{overflow-x:hidden}.tight .num{font-size:11px;padding:1px 4px}.tight .pic{width:22px;height:22px}
 /* Cards that are not on screen cost nothing until they are reached */
-.list>.ipo:nth-child(n+4){content-visibility:auto;contain-intrinsic-size:auto 440px}.list>.mini:nth-child(n+4){contain-intrinsic-size:auto 78px}
+.list>.ipo:nth-child(n+4){content-visibility:auto;contain-intrinsic-size:auto 440px}.list>.soon:nth-child(n+4){contain-intrinsic-size:auto 400px}
 /* The app's own scroll line. The browser's one is hidden only when motion.js has drawn this one. */
 html.rails{scrollbar-width:none;scrollbar-gutter:auto}html.rails::-webkit-scrollbar,.rails dialog::-webkit-scrollbar{display:none}.rails dialog{scrollbar-width:none}
 .pin{position:sticky;top:0;z-index:5;height:0}
@@ -247,7 +246,7 @@ body{display:flex;flex-direction:column}main{flex:1 0 auto;width:100%;overflow-x
 footer{display:none;flex:none;border-top:1px solid var(--line);box-shadow:0 1px 0 var(--rim) inset;padding:16px 28px 18px}
 footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 @media(min-width:760px) and (min-height:481px){footer{display:block}main{padding-bottom:28px}}
-@media(max-width:339px){.list>.ipo:nth-child(n+4){contain-intrinsic-size:auto 560px}.list>.mini:nth-child(n+4){contain-intrinsic-size:auto 90px}}
+@media(max-width:339px){.list>.ipo:nth-child(n+4){contain-intrinsic-size:auto 560px}.list>.soon:nth-child(n+4){contain-intrinsic-size:auto 470px}}
 #sky{height:clamp(210px,18vw,340px)}@media(max-height:560px){#sky{height:180px}}
 /* The notice on phones: a card that stands up, with a solid warning sign in front of it */
 #notice{width:calc(100% - 36px);max-width:380px;margin:auto;overflow:visible;max-height:none;background:none;border-radius:0;transform-origin:50% 50%;transform:perspective(1000px) translate3d(0,90px,-260px) rotateX(-62deg);opacity:0;transition:transform .7s cubic-bezier(.2,1.25,.35,1),opacity .3s,overlay .5s allow-discrete,display .5s allow-discrete}
@@ -286,7 +285,6 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 .namerow{display:flex;align-items:center;padding:12px 8px 12px 16px}.namerow .who b{font-size:17px;font-weight:650;overflow-wrap:anywhere}.nameform label:first-child{margin-top:0}.nameform .bt{margin-top:18px}
 #inst{position:fixed;z-index:12;left:10px;right:10px;top:8px;top:calc(8px + env(safe-area-inset-top));max-width:520px;margin:0 auto;display:flex;align-items:center;gap:11px;padding:11px 6px 11px 12px;border-radius:22px;background:var(--card);box-shadow:var(--deep),0 18px 44px #000000a6;border:1px solid var(--edge);transform:perspective(900px) translateY(-140%) rotateX(50deg);transform-origin:50% 0;opacity:0;transition:transform .5s cubic-bezier(.2,1.2,.35,1),opacity .3s}#inst.on{transform:none;opacity:1}#inst[hidden]{display:none}#inst img{border-radius:12px}#inst div{flex:1;min-width:0}#inst b{display:block;font-size:15.5px;font-weight:700}#inst small{display:block;font-size:12.5px;line-height:1.35;color:var(--mute)}#inst .btn{flex:none;min-height:42px;padding:0 16px;color:#fff;background:linear-gradient(var(--btn1),var(--btn2))}#inst .btn[hidden]{display:none}#inst .ic{flex:none;width:36px}@media(prefers-reduced-motion:reduce){#inst{transition:opacity .2s;transform:none}}
 .more button{display:block;width:100%;padding:15px 16px;text-align:left;font-weight:600;border-bottom:1px solid var(--line)}.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nums div{padding:18px 16px;border-radius:20px;background:var(--card);box-shadow:var(--deep)}.nums b{display:block;font-size:36px;font-weight:750;letter-spacing:-.03em;line-height:1.1}.nums span{font-size:13.5px;color:var(--mute)}.nums .live b{color:var(--up)}.nums .live span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#25b862}.stats h4{margin:8px 4px 0;font-size:18px;font-weight:700}.stats h4 small{color:var(--mute);font-weight:500}.days{display:flex;align-items:flex-end;gap:6px;height:170px;overflow-x:auto}.days div{flex:1;min-width:20px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.days i{width:100%;max-width:34px;min-height:3px;border-radius:7px 7px 3px 3px;background:linear-gradient(var(--btn1),var(--btn2))}.days b{order:-1;font-size:12px}.days small{font-size:11.5px;color:var(--mute)}
-.nm .szm{display:inline;font-size:inherit;font-weight:650;color:var(--text)}
 #mine[hidden]{display:none}.face{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--solid);color:#fff;font-size:14px;font-weight:700}.face img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}.face.big{width:84px;height:84px;font-size:34px;box-shadow:var(--deep)}
 .google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:340px;min-height:52px;margin:12px 0 6px;padding:0 18px;border:1px solid #747775;border-radius:26px;background:#fff;color:#1f1f1f;font-size:16.5px;font-weight:600;box-shadow:0 4px 0 #00000022,0 12px 20px -8px #00000055;transition:transform .12s,box-shadow .12s}.google svg{width:22px;height:22px;stroke:none}.google:active{transform:translateY(3px);box-shadow:0 1px 0 #00000022}.google:disabled{opacity:.7}.acct .sbody{gap:14px}.acct .pcard p{line-height:1.5}.acct .bt{padding:0;width:100%}.acct .bt .red{background:var(--down-bg);color:var(--down)}.acct .note a{color:var(--tint)}
 @media(max-width:479px){.top{padding-left:14px;padding-right:6px}.top .ic{width:36px}.top #theme{width:44px}.sw{transform:scale(.82)}.face{width:27px;height:27px}.face.big{width:84px;height:84px}h1{font-size:22px}.stat{font-size:12px}}@media(max-width:359px){.top{padding-left:10px;gap:0}.top .ic{width:33px}.top #theme{width:40px}.sw{transform:scale(.72)}h1{font-size:17px}.stat{font-size:11px}.top svg{width:21px;height:21px}}@media(max-width:319px){#refresh{display:none}}
@@ -303,8 +301,7 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 .none2{display:grid;justify-items:center;gap:8px;padding:26px 20px;text-align:center}.none2 b{font-size:20px}.none2 p{color:var(--mute);font-size:14px;line-height:1.5}.none2 .btn{flex:none;min-width:150px;margin:8px 0 4px}
 /* Tablets and computers: the tabs use the whole width; pages that open on top keep their own size */
 @media(min-width:760px){:root{--gut:clamp(22px,3vw,76px)}.wrap{max-width:none}.top{padding-left:var(--gut);padding-right:calc(var(--gut) - 10px)}.filters,main,footer{padding-left:var(--gut);padding-right:var(--gut)}}
-@media(min-width:1500px){.list{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}}@media(min-width:1000px){.list:has(>:nth-child(3)){grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}.list+.list{margin-top:14px}
-@media(min-width:1000px){.solo{display:grid;grid-template-columns:minmax(330px,20%) minmax(0,1fr);gap:0 14px;align-items:start}.solo>h2{grid-column:1/-1}.solo>.list{grid-template-columns:minmax(0,1fr)}.solo>.list+.list{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
+@media(min-width:1500px){.list{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}}@media(min-width:1000px){.list:has(>:nth-child(3)){grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
 /* What lies behind an open page is out of focus */
 dialog::backdrop{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .42s,-webkit-backdrop-filter .42s,backdrop-filter .42s,overlay .42s allow-discrete,display .42s allow-discrete}dialog[open]::backdrop{background:#00000073;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}@media(min-width:760px){dialog[open]::backdrop{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}@starting-style{dialog[open]::backdrop{background:#0000;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 .lite dialog[open]::backdrop{background:#0009;-webkit-backdrop-filter:none;backdrop-filter:none}.nodialog.locked body::after{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#hello[open]::backdrop{background:#000000b3}
@@ -312,6 +309,15 @@ dialog::backdrop{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transit
 /* One PAN is being checked: a turning ring and the word on one line, and a light that passes over the row */
 .ans b.chk{display:inline-flex;align-items:center;padding:7px 14px 7px 10px;border-radius:20px;background:var(--tint-bg);color:var(--tint);line-height:18px;white-space:nowrap}.chk i{flex:none;box-sizing:border-box;width:18px;height:18px;margin-right:8px;border:2.5px solid var(--tint);border-top-color:transparent;border-radius:50%;animation:s .75s linear infinite}
 .arow.checking{position:relative;overflow:hidden}.arow.checking::before{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;background:linear-gradient(90deg,transparent,var(--tint-bg),transparent);animation:pass 1.5s ease-in-out infinite}@keyframes pass{from{transform:translateX(-110%)}to{transform:translateX(330%)}}@media(prefers-reduced-motion:reduce){.arow.checking::before{display:none}}
+/* An IPO without dates */
+.say2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;line-height:1.45;color:var(--mute);max-height:4.35em}.soon .gm{padding-bottom:12px}.soon .gr b{font-size:22px}.soon .gr b i{font-size:13.5px;color:var(--mute)}.fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;font-size:12px;color:var(--mute)}.fc i{display:block;margin-top:1px;font-style:normal;font-size:14px;font-weight:600;line-height:1.3;color:var(--text);overflow-wrap:break-word}.lm{text-align:right;min-width:0}.soon .of b{font-size:14.5px}.wd{font-size:13px;color:var(--amber)}.wd::before{content:"";display:inline-block;width:7px;height:7px;margin:0 7px 1px 1px;border-radius:50%;background:currentColor}@media(max-width:759px){.say2{-webkit-line-clamp:2;max-height:2.9em}}@media(max-width:339px){.fc{grid-template-columns:repeat(2,minmax(0,1fr))}.soon .gr b{font-size:18px}.soon .gr b i{display:block;line-height:1.2}.soon .gr .r{line-height:1.25;white-space:normal}.soon .gr b{white-space:normal}.soon .gr>span:last-child{flex:0 1 88px}}
+/* While loading, the line under the name stays one line (.wait is also the big message on an empty page) */
+.stat.wait{display:flex;padding:0;gap:6px;text-align:left;animation:none}
+/* The bar at the top of phones: low, so that the first card is in sight. The buttons can still be touched above and below. */
+@media(max-width:759px){.top{align-items:center;min-height:46px;padding-top:4px;padding-bottom:0}.top .ic{height:40px}h1{font-size:20px;line-height:1.1}.stat{margin-top:2px;font-size:11.5px;line-height:1.2;gap:5px}.stat::before{width:6px;height:6px}
+.filters{padding:4px 12px 8px}.tog{border-radius:10px}.tog button{min-height:32px;padding:0 10px;font-size:12.5px;border-radius:8px}.tog button::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}.tools{padding:4px 12px 4px}.tools input{height:40px}.panpage .top{padding-bottom:4px}
+main{padding-top:4px}#out>section:first-child>h2{margin-top:12px}}
+@media(max-width:379px){.stat{font-size:10.5px;gap:4px}}@media(max-width:359px){h1{font-size:17px}.tog button{padding:0 8px;font-size:12px}.filters{padding-left:10px;padding-right:10px}}
 </style>
 </head>
 <body>
@@ -464,8 +470,16 @@ function rowHtml(i) {
   const band = i.price ? (i.priceMin && i.priceMin !== i.price ? `₹${i.priceMin}–${i.price}` : rs(i.price)) : null;
   const status = { Open: 'LIVE', Upcoming: 'UPCOMING', Closed: 'CLOSED', 'Allotment due': 'ALLOTMENT DUE', 'Allotment out': 'ALLOTTED', 'Listed today': 'LISTED TODAY', Listed: 'LISTED' }[s];
   const logo = `<span class="lg" aria-hidden="true">${esc(i.name[0])}${i.logo ? `<img src="${esc(i.logo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ''}</span>`;
-  // Nothing but the name is known yet: one short row instead of a card full of "Not announced".
-  if (s === 'Upcoming' && !i.open && !i.price && i.gmp == null) return `<article class="ipo mini"><button class="tap" data-k="${esc(i.key)}"><span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta">Dates awaited · No GMP yet</span><span class="meta">Issue size&nbsp;<b class="szm">${i.issueSize ? esc(i.issueSize) : 'not known yet'}</b></span></span></span></button><div class="bt">${infoButton(i).replace('>More Info<', '>Info<')}</div>${starButton(i)}</article>`;
+  // No dates and no price yet: the card says what the company does and who handles the issue.
+  if (s === 'Upcoming' && !i.open && !i.price && i.gmp == null) {
+    const b = i.brief || {}, m = b.managers || [], facts = [['Retail share', b.retail], ['Lists on', b.at], ['Registrar', b.registrar], ['Company since', b.since], ['Face value', b.face], ['Draft papers', b.draft ? 'Filed' : null]].filter(([, v]) => v);
+    return `<article class="ipo soon"><button class="tap" data-k="${esc(i.key)}"><span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta"><span class="pill">UPCOMING</span><span class="pill">${i.sme ? 'SME' : 'MAINBOARD'}</span></span></span></span>
+  ${b.about ? `<span class="say2">${esc(b.about)}</span>` : ''}
+  <span class="gm"><span class="gr"><span><small>Issue size</small><b>${i.issueSize ? esc(i.issueSize).replace(/ (approx|\+ OFS)/g, ' <i>$1</i>') : '<span class="na">Not known yet</span>'}</b></span><span><small>GMP</small><span class="r"><span class="na">${gmpText(i)}</span></span></span></span></span>
+  ${facts.length ? `<span class="fc">${facts.map(([k, v]) => `<span>${k}<i>${esc(v)}</i></span>`).join('')}</span>` : ''}
+  ${m.length ? `<span class="of"><span>Lead manager</span><span class="lm"><b>${esc(m[0])}</b>${m.length > 1 ? ` +${m.length - 1}` : ''}</span></span>` : ''}
+  <span class="wd">Dates are not announced yet</span></button><div class="bt">${infoButton(i)}</div>${starButton(i)}</article>`;
+  }
   const dates = [['Allotment', i.allotment], ['Refund', refund], ['Listing', i.listing]];
   return `<article class="ipo"><button class="tap" data-k="${esc(i.key)}">
   <span class="tp">${logo}<span class="nm"><b>${esc(i.name)}</b><span class="meta"><span class="pill ${s === 'Open' ? 'live' : ''}">${status}</span>${i.sme ? '<span class="pill">SME</span>' : ''}${s === 'Open' ? `${left(at(i.close, '17:00') - Date.now())} left` : ''}</span></span></span>
@@ -523,11 +537,9 @@ function render(quick) {
     return { g, l };
   }).filter((p) => p.l.length);
   // A changed tab first builds only what fits on the screen, so that it moves at once; the rest follows in small lots.
-  let room = quick ? (tab === 'upcoming' ? innerWidth < 760 ? 12 : 25 : innerWidth < 760 ? 4 : 15) : Infinity;
+  let room = quick ? (innerWidth < 760 ? 4 : 15) : Infinity;
   const rows = parts.map((p) => { const now = p.l.slice(0, room); room -= now.length; return now.map(rowHtml); });
-  // Short cards (no dates yet) stand in a list of their own, so that a long card beside them does not stretch them.
-  const isMini = (x) => x.startsWith('<article class="ipo mini"'), kinds = (l) => [l.filter((x) => !isMini(x)), l.filter(isMini)];
-  const sections = () => parts.map((p, k) => { const [long, short] = kinds(rows[k]); return `<section class="${long.length === 1 && short.length > 2 ? 'solo' : ''}"><h2>${p.g} <small>${p.l.length}</small></h2>${[long, short].filter((x) => x.length).map((x) => `<div class="list">${x.join('')}</div>`).join('')}</section>`; }).join('');
+  const sections = () => parts.map((p, k) => `<section><h2>${p.g} <small>${p.l.length}</small></h2><div class="list">${rows[k].join('')}</div></section>`).join('');
   const html = tab === 'pan' ? pansHtml() : sections(); document.documentElement.classList.toggle('panpage', tab === 'pan'); $('fab').hidden = tab !== 'pan';
   const at0 = document.activeElement && document.activeElement.closest('#out button'), had = at0 && Object.entries(at0.dataset)[0];
   const top = tab === 'open' && !q && data ? tilesHtml(all) : '';
@@ -538,15 +550,12 @@ function render(quick) {
   st.textContent = failed ? (data ? `Could not refresh. Last update ${t}` : 'No connection to the data') : data ? `Updated ${t}${data.listingsOk === false ? ' · listing data not refreshed' : ''}` : 'Loading…';
   if (data && data.source) $('src').textContent = data.source;
   if (quick && parts.some((p, k) => rows[k].length < p.l.length)) {
-    const heads = $('out').querySelectorAll('section>h2'), job = later = () => {
+    const lists = $('out').querySelectorAll('.list'), job = later = () => {
       if (later !== job) return; // the page was drawn again meanwhile, completely
       const k = parts.findIndex((p, n) => rows[n].length < p.l.length);
       if (k < 0) { later = null; $('out').shown = top + sections(); return; }
       const more = parts[k].l.slice(rows[k].length, rows[k].length + 4).map(rowHtml); rows[k].push(...more);
-      const box = heads[k].parentNode; kinds(more).forEach((l, short) => {
-        if (!l.length) return; let to = [...box.querySelectorAll('.list')].find((x) => !!x.querySelector('.mini') === !!short);
-        if (!to) { to = document.createElement('div'); to.className = 'list'; box.insertBefore(to, short ? null : heads[k].nextSibling); } to.insertAdjacentHTML('beforeend', l.join(''));
-      }); fx('track'); requestAnimationFrame(job);
+      lists[k].insertAdjacentHTML('beforeend', more.join('')); fx('track'); requestAnimationFrame(job);
     };
     setTimeout(job, 600);
   }
