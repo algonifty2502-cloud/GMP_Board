@@ -18,7 +18,7 @@ import tick from './api/tick.js';
 
 try { process.loadEnvFile(path.join(import.meta.dirname, '.env')); } catch { /* no .env: runs without the database */ }
 const root = path.join(import.meta.dirname, 'public');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.ico': 'image/x-icon' };
 // The same protection as on Vercel, so that anything it blocks is noticed here first.
 const guards = JSON.parse(readFileSync(path.join(import.meta.dirname, 'vercel.json'), 'utf8')).headers.find((h) => h.source === '/(.*)').headers.map((h) => ({ ...h, value: h.value.replace("img-src 'self'", "img-src 'self' http://localhost:*") })); // the move between two addresses is tried out between 127.0.0.1 and localhost
 http.createServer(async (req, res) => {
@@ -39,7 +39,8 @@ http.createServer(async (req, res) => {
   if (p === '/sitemap.xml') return sitemap(req, res);
   if (p === '/api/tick') return tick(req, res);
   const page = p === '/' || /^\/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|stats|(ipo|more-info|subscription|allotment)\/[^/]+)$/.test(p); // as in vercel.json
-  const file = path.join(root, page ? 'index.html' : p === '/guide' ? 'guide/index.html' : /^\/(privacy|about|contact|author|editorial-policy|disclaimer|terms|guide\/[a-z0-9-]+)$/.test(p) ? `${p}.html` : p);
+  if (page) { req.url = `/api/sitemap?at=${encodeURIComponent(p)}`; return sitemap(req, res); }
+  const file = path.join(root, p === '/guide' ? 'guide/index.html' : /^\/(privacy|about|contact|author|editorial-policy|disclaimer|terms|guide\/[a-z0-9-]+)$/.test(p) ? `${p}.html` : p);
   if (!file.startsWith(root + path.sep)) return res.status(403).end();
   try { const b = await readFile(file); res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream'); res.end(b); }
   catch { res.setHeader('Content-Type', types['.html']); res.status(404).end(await readFile(path.join(root, '404.html')).catch(() => 'Not found')); }

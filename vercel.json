@@ -6,7 +6,8 @@
   ],
   "functions": {
     "api/*.js": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "public/index.html"
     }
   },
   "trailingSlash": false,
@@ -19,8 +20,8 @@
     { "source": "/(privacy|about|contact|author|editorial-policy|disclaimer|terms)", "destination": "/$1.html" },
     { "source": "/guide", "destination": "/guide/index.html" },
     { "source": "/guide/:slug([a-z0-9-]+)", "destination": "/guide/:slug.html" },
-    { "source": "/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|stats)", "destination": "/index.html" },
-    { "source": "/(ipo|more-info|subscription|allotment)/:name", "destination": "/index.html" }
+    { "source": "/:tab(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|stats)", "destination": "/api/sitemap?at=/:tab" },
+    { "source": "/:kind(ipo|more-info|subscription|allotment)/:name", "destination": "/api/sitemap?at=/:kind/:name" }
   ],
   "headers": [
     {
