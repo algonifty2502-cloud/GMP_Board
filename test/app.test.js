@@ -59,6 +59,10 @@ test('issue size: one short form for everything the source writes', () => {
   const want = { '₹435 Cr': '₹435 Cr', '₹3672.8 Cr': '₹3,672.8 Cr', 'Approx 3500 Crores': '₹3,500 Cr approx', '₹7,600 Crores Approx.': '₹7,600 Cr approx', '₹960 Crores Fresh + 17.86 Crore shares OFS': '₹960 Cr + OFS', 'Rs. 500 crore and an offer for sale of 14 crore equity shares from selling shareholders': '₹500 Cr + OFS', '99,74,61,456 shares (agg. up to ₹[.] Cr)': '99.75 Cr shares', '66,80,56,100 shares of ₹2(agg. up to ₹[.] Cr)': '66.81 Cr shares', '74,45,000 shares (agg. up to ₹[.] Cr)': '74.45 lakh shares', '': null, 'TBA': null, '₹[.] Cr': null };
   for (const [k, v] of Object.entries(want)) assert.equal(sizeText(k), v, k);
 });
+test('listing cards: a planned listing date is not an allotment', () => {
+  const card = (status, badge) => `<article data-agent-href="/ipo/ab-ipo" data-ipo-status="${status}"><div class="ipo-card-badges-row"><span>${badge}</span></div><h3>Ab IPO</h3><time datetime="2026-12-28"></time><time datetime="2026-12-30"></time><div class="ipo-card-body-stat"><span>Listing Date</span><span>Jan 4, 2027</span></div></article>`;
+  assert.deepEqual([['current', 'Mainboard'], ['current', 'Mainboard Allotment Out'], ['listed', 'Mainboard']].map((x) => parseCards(card(...x))[0].allotted), [false, true, true]);
+});
 test('listing detail and registrar links', () => {
   assert.deepEqual(parseListingDetail(ipojiDetail('Dec 28, 2026', 'Dec 30, 2026', 'MUFG Intime India Pvt.Ltd.', '153.0(NSE)')), { allotment: '2026-12-28', listing: '2026-12-30', registrar: 'MUFG Intime India Pvt.Ltd.', listingPrice: 153, listingExchange: 'NSE', size: null, shares: null });
   const z = parseListingDetail('<div>Issue size ₹429.07 Cr</div><li>Total issue size</li><li>1,61,91,500 shares (aggregating up to ₹429.07 crore)</li>'); assert.deepEqual([z.size, z.shares], [429.07, 16191500]);

@@ -477,7 +477,7 @@ Start with [the timeline of an IPO](/guide/ipo-timeline), then [how to apply](/g
 GMP Board works without a login and costs nothing. This is what you find where.
 ## The tabs
 - **Upcoming:** IPOs that are planned. If there are no dates yet, the card shows what the company does and who handles the issue.
-- **Open/Closed:** IPOs that can be applied for now, and those waiting for the allotment.
+- **Open/Closed:** IPOs that can be applied for now, and those waiting for the allotment. An IPO stays here until the result is really out, even if the planned day has passed.
 - **Allotted/Listed:** results. The bar shows the real opening, the ring what the last GMP had said.
 - **Watchlist:** everything you have marked with the star.
 - **PAN:** the PANs of your family, stored only on your device.

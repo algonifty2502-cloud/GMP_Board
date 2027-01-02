@@ -25,7 +25,7 @@ test('events: each at its time and only from confirmed facts', () => {
   assert.deepEqual(kinds(row({ open: '2026-12-30', close: '2027-01-01' }), '10:00'), ['open']); assert.deepEqual(kinds(row({ open: '2027-01-05', close: '2027-01-07' }), '20:00'), ['soon']);
   const done = { close: '2026-12-24', allotment: '2026-12-28', allotted: true };
   assert.deepEqual(kinds(row({ ...done, listing: '2026-12-31' }), '22:00'), ['allot']); assert.deepEqual(kinds(row({ ...done, allotment: '2026-12-20', listing: null }), '22:00'), [], 'old news');
-  assert.deepEqual(kinds(row({ ...done, listing: '2026-12-30' }), '09:00'), ['list']); assert.deepEqual(kinds(row({ ...done, listing: '2026-12-30' }), '11:00'), [], 'without a confirmed price nothing is said');
+  assert.deepEqual(kinds(row({ ...done, listing: '2026-12-30' }), '09:00'), ['list']); assert.deepEqual(kinds(row({ ...done, allotted: false, listing: '2026-12-30' }), '09:00'), [], 'no listing without an allotment'); assert.deepEqual(kinds(row({ ...done, listing: '2026-12-30' }), '11:00'), [], 'without a confirmed price nothing is said');
   const p = events([row({ ...done, listing: '2026-12-30', listingPrice: 153, price: 142 })], at('11:00'))[0]; assert.deepEqual([p.title, p.body, p.url], ['Ab listed at ₹153', '+7.7% against the offer price of ₹142', '/ipo/ab-ipo']);
   assert.deepEqual(kinds(row({ why: { dates: 'x' } }), '09:00'), []); assert.equal(events([row({ ...done, listing: null })], at('20:00'))[0].url, '/allotment/ab-ipo');
 });

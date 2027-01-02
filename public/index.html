@@ -403,13 +403,15 @@ function current(i) {
   i.why = why; return i;
 }
 
+/** A planned date proves nothing: until the result is really out, an IPO stays in the Open/Closed tab, also when the day of allotment or of listing has come. */
 function stage(i) {
-  const now = Date.now();
+  const now = Date.now(), out = i.allotted || i.listingPrice != null;
   if (i.open && now < at(i.open, '10:00')) return 'Upcoming';
   if (i.close && now < at(i.close, '17:00')) return 'Open';
   if (!i.close) return 'Upcoming';
-  if (i.listing && now >= at(i.listing, '10:00')) return i.listing === today() ? 'Listed today' : 'Listed';
-  if (i.allotted) return 'Allotment out';
+  // Rows of long ago may come from a list that does not say anything about the allotment.
+  if (i.listing && now >= at(i.listing, '10:00') && (out || now > at(i.listing, '10:00') + 3 * 864e5)) return i.listing === today() ? 'Listed today' : 'Listed';
+  if (out) return 'Allotment out';
   return i.allotment && now >= at(i.allotment, '10:00') ? 'Allotment due' : 'Closed';
 }
 function left(ms) {
@@ -432,8 +434,9 @@ const canSubs = (i) => i.slug && i.open && i.stage !== 'Upcoming';
 const infoButton = (i) => (i.slug ? `<button data-i="${esc(i.key)}" aria-label="More information about ${esc(i.name)}">More Info</button>` : '');
 const subsButton = (i, total) => (canSubs(i) ? `<button class="main" data-s="${esc(i.key)}">Subscription${total && dig(i, 'subs', 'total') != null ? `<small>${i.subs.total.toLocaleString('en-IN')}×</small>` : ''}</button>` : '');
 const actions = (i) => (i.slug ? `<div class="bt">${infoButton(i)}${subsButton(i, true)}</div>` : '');
-const DONE = ['Allotment due', 'Allotment out', 'Listed today', 'Listed']; // the stages of the Allotted/Listed tab
-const canAllot = (i) => DONE.includes(i.stage) && i.slug && i.allotmentUrl;
+const WAITING = ['Open', 'Allotment due', 'Closed'], DONE = ['Listed today', 'Allotment out', 'Listed']; // the stages of the Open/Closed tab and of the Allotted/Listed tab
+const askable = (i) => i.stage === 'Allotment due' || DONE.includes(i.stage); // a registrar can be faster than the list
+const canAllot = (i) => askable(i) && i.slug && i.allotmentUrl;
 /** The one weekday between allotment and listing. With a holiday in between there are two candidates: then only a published date is shown. */
 function refundDay(i) {
   const known = dig(infoData, i.key, 'extra', 'refund');
@@ -504,8 +507,8 @@ function tilesHtml(all) {
   else { const soon = at0('Upcoming').map((i) => i.open).filter(Boolean).sort()[0]; tile(`data-go="${soon ? 'upcoming' : 'open'}"`, 'Open now', ipos(0), soon ? `Next opens ${day(soon)}` : 'Next date awaited'); }
   if (now.length) { const up = now.filter((i) => gain(i) > 0).length; tile('data-go="listed"', 'Listed today', ipos(now.length), now.some((i) => gain(i) != null) ? `${up} above offer price` : 'Price awaited'); }
   else { const d = at0('Listed').map((i) => i.listing).filter(Boolean).sort().pop(); tile('data-go="listed"', 'Listed today', ipos(0), d ? `Last listing ${day(d)}` : 'None yet'); }
-  const next = all.filter((i) => i.allotment && !i.allotted && i.allotment >= today()).map((i) => i.allotment).sort()[0];
-  if (next) { const n = all.filter((i) => i.allotment === next && !i.allotted); tile('data-go="open"', 'Next allotment', day(next), ipos(n.length)); }
+  const ahead = all.filter((i) => i.allotment && (i.stage === 'Upcoming' || WAITING.includes(i.stage))), next = ahead.map((i) => i.allotment).sort()[0]; // also a day that has passed without a result
+  if (next) { const n = ahead.filter((i) => i.allotment === next); tile(`data-go="${n[0].stage === 'Upcoming' ? 'upcoming' : 'open'}"`, 'Next allotment', day(next), n[0].stage === 'Allotment due' ? `${ipos(n.length)}, result awaited` : ipos(n.length)); }
   else tile('data-go="open"', 'Next allotment', '–', 'None due now');
   return `<div class="tiles">${out.join('')}</div>`;
 }
@@ -513,7 +516,7 @@ let greeted = false;
 /** The bars of the 3D scene: the GMP before listing, the real result after it. */
 function scene(all) {
   const value = (i) => or(gain(i), pct(i)), most = innerWidth < 480 ? 7 : 12;
-  const pick = { open: (i) => ['Open', 'Closed'].includes(i.stage), listed: (i) => gain(i) != null, watch: (i) => watch.includes(i.key) }[tab];
+  const pick = { open: (i) => WAITING.includes(i.stage), listed: (i) => gain(i) != null, watch: (i) => watch.includes(i.key) }[tab];
   const list = pick ? all.filter((i) => pick(i) && value(i) != null).sort((a, b) => String(b.listing || '').localeCompare(String(a.listing || ''))).slice(0, most).sort((a, b) => value(a) - value(b)) : [];
   fx('sky', { open: 'GMP right now', listed: 'Listing result, latest ' + list.length, watch: 'My watchlist' }[tab], list.map((i) => ({ key: i.key, name: i.name, value: value(i), logo: i.logo })), dark());
 }
@@ -531,7 +534,7 @@ function render(quick) {
   const q = $('q').value.trim().toLowerCase(), b = filter.board, s = filter.sort;
   const val = { gmp: (i) => or(pct(i), -1e9), subs: (i) => or(dig(i, 'subs', 'total'), -1) }[s];
   const all = merged().filter((i) => i.name.toLowerCase().includes(q) && (!b || (b === 'sme') === !!i.sme));
-  const groups = { upcoming: ['Upcoming'], open: ['Open', 'Closed'], listed: ['Listed today', 'Allotment out', 'Allotment due', 'Listed'], watch: ['Open', 'Upcoming', 'Closed', 'Allotment due', 'Allotment out', 'Listed today', 'Listed'], pan: [] }[tab];
+  const groups = { upcoming: ['Upcoming'], open: WAITING, listed: DONE, watch: ['Open', 'Upcoming', 'Closed', 'Allotment due', 'Allotment out', 'Listed today', 'Listed'], pan: [] }[tab];
   const parts = groups.map((g) => {
     const l = all.filter((i) => i.stage === g && (tab !== 'watch' || watch.includes(i.key)))
       .sort(val ? (x, y) => val(y) - val(x) : g === 'Listed' ? (x, y) => String(y.listing || y.close).localeCompare(String(x.listing || x.close)) : (x, y) => (g === 'Upcoming' ? 1 : -1) * String(x.open || (g === 'Upcoming' ? '9' : '')).localeCompare(String(y.open || (g === 'Upcoming' ? '9' : ''))));
@@ -566,7 +569,7 @@ function render(quick) {
 }
 function sheet() {
   const i = merged().find((x) => x.key === shown); if (!i) return;
-  const g = gain(i), due = DONE.includes(i.stage);
+  const g = gain(i), due = askable(i);
   const p = pct(i), sz = i.lot && i.price ? i.lot * lots : null, on = watch.includes(i.key);
   const r = (a, v) => (v == null || v === '–' ? '' : `<dt>${a}</dt><dd>${v}</dd>`);
   const h = (hist[i.key] || []).slice(-8).reverse();
