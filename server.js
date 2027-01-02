@@ -20,7 +20,7 @@ try { process.loadEnvFile(path.join(import.meta.dirname, '.env')); } catch { /* 
 const root = path.join(import.meta.dirname, 'public');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
 // The same protection as on Vercel, so that anything it blocks is noticed here first.
-const guards = JSON.parse(readFileSync(path.join(import.meta.dirname, 'vercel.json'), 'utf8')).headers.find((h) => h.source === '/(.*)').headers;
+const guards = JSON.parse(readFileSync(path.join(import.meta.dirname, 'vercel.json'), 'utf8')).headers.find((h) => h.source === '/(.*)').headers.map((h) => ({ ...h, value: h.value.replace("img-src 'self'", "img-src 'self' http://localhost:*") })); // the move between two addresses is tried out between 127.0.0.1 and localhost
 http.createServer(async (req, res) => {
   let p; try { p = new URL(req.url, 'http://x').pathname; } catch { res.statusCode = 400; return res.end(); }
   for (const h of guards) res.setHeader(h.key, h.value);

@@ -1,7 +1,7 @@
 import { answer } from '../lib/answer.js';
 import { PAGES } from '../lib/pages.js';
 
-const SITE = 'https://gmpboard.vercel.app';
+const SITE = 'https://ipodarpan.in';
 /** Addresses for search engines: the fixed pages, and those of every IPO that is on the list now. */
 export function addresses(ipos) {
   const out = ['/', '/upcoming', '/allotted-listed', '/calendar', ...PAGES];

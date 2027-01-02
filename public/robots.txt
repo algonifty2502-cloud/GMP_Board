@@ -4,4 +4,4 @@ Disallow: /api/me
 Disallow: /api/allotment
 Disallow: /api/contact
 
-Sitemap: https://gmpboard.vercel.app/sitemap.xml
+Sitemap: https://ipodarpan.in/sitemap.xml

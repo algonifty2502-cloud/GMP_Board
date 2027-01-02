@@ -1,9 +1,9 @@
-// More guides, in the same plain marks as guides.mjs. The figures under "Our data" come from the listings GMP Board recorded itself
+// More guides, in the same plain marks as guides.mjs. The figures under "Our data" come from the listings IPO Darpan recorded itself
 // (15 to 30 December 2026: 30 IPOs with a confirmed listing price). They are a fixed snapshot: do not change them without counting again.
 const D = '31 December 2026';
 export const more = [
 { slug: 'december-2026-ipo-listings', group: 'data', checked: D, title: 'All 30 IPO listings of late December 2026 in one table', lead: 'Half of them opened above the offer price. Five IPOs made almost the whole gain.', text: `
-Between 15 and 30 December 2026, GMP Board recorded 30 IPOs with a confirmed listing price. The table compares the opening price on the exchange with the offer price.
+Between 15 and 30 December 2026, IPO Darpan recorded 30 IPOs with a confirmed listing price. The table compares the opening price on the exchange with the offer price.
 | IPO | Board | Opened at |
 | Anjali Labtech | Mainboard | +49.8% |
 | Atomberg Technologies | Mainboard | +30.7% |
@@ -122,7 +122,7 @@ Zero sounds like "it will list at its price". Of the 11 IPOs in our data with a 
 ## Before you apply
 Look at the subscription of the institutions on the last day, read the risk section of the [prospectus](/guide/how-to-read-a-prospectus), and ask whether you would keep the share if it opened 10% lower.` },
 { slug: 'does-ipo-size-matter', group: 'data', checked: D, title: 'Big or small: does the issue size matter?', lead: 'The smallest IPOs of December 2026 did worst. The biggest ones were not automatically good.', text: `
-Issue size is the amount a company and its sellers want to collect. It is printed on every card in GMP Board, but does it tell you anything about the first day? We sorted 30 listings from 15 to 30 December 2026 by size.
+Issue size is the amount a company and its sellers want to collect. It is printed on every card in IPO Darpan, but does it tell you anything about the first day? We sorted 30 listings from 15 to 30 December 2026 by size.
 | Issue size | IPOs | Opened higher | Opened lower | Middle result | Worst |
 | Below ₹100 crore | 12 | 2 | 5 | 0.0% | −20.0% |
 | ₹100 to 1,000 crore | 9 | 7 | 2 | +3.8% | −10.4% |
@@ -142,7 +142,7 @@ The company creates **new shares** and sells them. The money belongs to the comp
 ## Offer for sale (OFS)
 Owners sell **shares they already have**: founders, venture funds or a parent company. The company receives nothing. Its debt, cash and number of shares stay the same.
 ## Many IPOs mix both
-"₹960 crore fresh issue plus an offer for sale" means that ₹960 crore reach the company and the rest goes to the sellers. In GMP Board this appears as "₹960 Cr + OFS".
+"₹960 crore fresh issue plus an offer for sale" means that ₹960 crore reach the company and the rest goes to the sellers. In IPO Darpan this appears as "₹960 Cr + OFS".
 ## Is an OFS bad?
 Not by itself. Funds that invested ten years ago have to sell one day, and some of the strongest companies came to the market with a pure OFS. Three questions help:
 - **Who sells?** A fund at the end of its term is normal. Founders who sell most of what they own deserve a second look.
@@ -154,7 +154,7 @@ Read "Objects of the issue". Concrete plans with amounts are a good sign. A larg
 Every IPO comes with a thick document. It carries different names while the IPO moves forward.
 ## DRHP: the draft
 The **Draft Red Herring Prospectus** is what the company files with SEBI first. It describes the business, the risks and the accounts, but not yet the price or the dates. SEBI reads it and sends questions. After SEBI's observations, the company has 12 months to open the issue.
-In GMP Board, "Draft papers: Filed" on an upcoming IPO means that this draft exists. It does **not** mean that the IPO is approved or will happen soon.
+In IPO Darpan, "Draft papers: Filed" on an upcoming IPO means that this draft exists. It does **not** mean that the IPO is approved or will happen soon.
 ## Confidential drafts
 Larger companies may file the first draft without showing it to the public. They have 18 months from SEBI's observations to open the issue, and publish updated drafts before that. This is why some IPOs are in the news long before anybody can read their figures.
 ## RHP: the one to read
@@ -162,14 +162,14 @@ The **Red Herring Prospectus** comes out a few days before the opening. Now the 
 ## Prospectus: the final version
 After the issue has closed and the price is fixed, the final prospectus is registered. For applicants it comes too late, but it is the legal record.
 ## Where to find them
-On the websites of SEBI, the exchanges, the lead managers and the company. GMP Board links the documents under More Info. Always check that you are reading the latest version.` },
+On the websites of SEBI, the exchanges, the lead managers and the company. IPO Darpan links the documents under More Info. Always check that you are reading the latest version.` },
 { slug: 'anchor-investors', group: 'read', checked: D, title: 'Anchor investors: what their names tell you', lead: 'One day before an IPO opens, large institutions may buy first. The list is public and worth a look.', text: `
 An IPO that starts with an empty order book looks weak. To avoid this, a company can sell part of the shares to **anchor investors** on the working day before the opening.
 ## Who they are
 Only institutions: mutual funds, insurers, pension funds, foreign funds. Each has to take shares for a large amount, in mainboard issues ₹5 crore or more. Since late 2025, [40% of the anchor part is reserved](https://www.business-standard.com/markets/news/sebi-expands-ipo-anchor-book-to-40-to-boost-institutional-participation-125110601092_1.html) for domestic mutual funds, life insurers and pension funds.
 Their shares come out of the part for institutions, not out of the retail part.
 ## Where to see them
-The exchanges publish the list on the evening before the opening. In GMP Board it is under More Info, "Anchor investors", as soon as our source has it.
+The exchanges publish the list on the evening before the opening. In IPO Darpan it is under More Info, "Anchor investors", as soon as our source has it.
 ## How to read the list
 - **Known domestic mutual funds** with real amounts are a better sign than a long row of names nobody has heard of.
 - Look at the **price**. Anchors usually pay the upper end of the band.
@@ -209,7 +209,7 @@ Every prospectus has a table called "Peer comparison". It puts the company besid
 - Are the competitors really comparable, or were flattering ones chosen?
 ## If there is no profit
 A P/E cannot be calculated for a loss. You are then buying a hope, and the only questions are how fast the losses shrink and how long the money lasts.
-GMP Board shows the ratios and the peer table under More Info, but only where two sources agree. We never call an IPO cheap or expensive.` },
+IPO Darpan shows the ratios and the peer table under More Info, but only where two sources agree. We never call an IPO cheap or expensive.` },
 { slug: 'reading-ipo-financials', group: 'read', checked: D, title: 'Four lines in the accounts that tell most of the story', lead: 'Revenue, profit, cash flow, debt. If they tell different stories, find out why.', text: `
 The accounts fill hundreds of pages. Start with four lines and look at all three years, not only at the last one.
 ## Revenue
@@ -226,7 +226,7 @@ Total borrowings compared with the owners' money (debt to equity). Below 1 is co
 - A change of auditor shortly before the IPO
 - "Other income" that makes up a big part of the profit
 ## Where to look
-Use the section "Restated financial information" of the RHP. A summary is under More Info in GMP Board. Then read [how to judge the price](/guide/ipo-valuation-basics).` },
+Use the section "Restated financial information" of the RHP. A summary is under More Info in IPO Darpan. Then read [how to judge the price](/guide/ipo-valuation-basics).` },
 { slug: 'registrar-lead-manager-exchange', group: 'start', checked: D, title: 'Who does what in an IPO: registrar, lead manager, broker, SEBI', lead: 'When something goes wrong, it helps to know whom to ask.', text: `
 Many names appear on an IPO. Each has one job.
 | Who | Job | Ask them about |
@@ -238,7 +238,7 @@ Many names appear on an IPO. Each has one job.
 | Exchange (NSE, BSE) | Takes the bids, lists the share | Bids and trading |
 | SEBI | Makes and enforces the rules | Complaints that nobody solves |
 ## The registrar is the important one
-Your allotment is decided and published by the registrar, for example KFin Technologies, MUFG Intime (formerly Link Intime) or Bigshare. Its name is on every IPO in GMP Board under More Info.
+Your allotment is decided and published by the registrar, for example KFin Technologies, MUFG Intime (formerly Link Intime) or Bigshare. Its name is on every IPO in IPO Darpan under More Info.
 ## What SEBI does not do
 SEBI checks whether the documents tell what they have to tell. It does **not** recommend the IPO and does not check whether the price is fair. The first pages of every prospectus say so.
 ## How to complain
@@ -247,7 +247,7 @@ Write to the registrar and your bank first, with the application number. If that
 In an oversubscribed mainboard IPO, a draw decides which retail applicants get one lot. The chance can be worked out on paper.
 ## The simple formula
 Divide the number of lots for retail investors by the number of valid retail applications. If 10,000 lots meet 1,50,000 applications, the chance is 1 in 15, or 6.7%.
-The published figure "retail 25 times" counts **shares**, not people. Some applicants ask for several lots, so the number of applications per lot is lower, and your chance is better than 1 in 25. GMP Board calculates with applications, where they are published.
+The published figure "retail 25 times" counts **shares**, not people. Some applicants ask for several lots, so the number of applications per lot is lower, and your chance is better than 1 in 25. IPO Darpan calculates with applications, where they are published.
 ## Several people
 Four members of a family each apply with their own PAN. The chance that at least one of them gets a lot is not four times 6.7%. It is one minus the chance that all four lose:
 - One person: 6.7%
@@ -276,7 +276,7 @@ A Hindu Undivided Family has its own PAN and is a separate applicant. The karta 
 - Two applications with the same PAN in the same category, also through different brokers
 - Applying in the name of friends with your money and an agreement about the profit. The shares, the tax and the trouble belong to the person whose PAN it is.
 ## Keeping track
-In the PAN tab of GMP Board you can save the PANs of your family once. The Allotment page then checks all of them, where the registrar offers this. They stay on your device: see [Privacy](/privacy).
+In the PAN tab of IPO Darpan you can save the PANs of your family once. The Allotment page then checks all of them, where the registrar offers this. They stay on your device: see [Privacy](/privacy).
 If you want to know how much several applicants improve the odds, read [your real chance](/guide/your-real-allotment-chance).` },
 { slug: 'upi-mandate-problems', group: 'apply', checked: D, title: 'The UPI mandate does not arrive: what to do', lead: 'Without an approved mandate there is no application. Most problems can be solved in minutes, if you notice them in time.', text: `
 You have applied in your broker's app, and nothing happens in your UPI app. Go through this list from top to bottom.
@@ -374,7 +374,7 @@ Where many people hope for quick money, others are waiting for them. These trick
 - Check advisers and brokers in the list of registered intermediaries on SEBI's website.
 ## If it has happened
 Call the cybercrime helpline **1930** at once, or report it at [cybercrime.gov.in](https://cybercrime.gov.in/). In the first hours a payment can sometimes still be stopped. Inform your bank, and keep all messages.
-GMP Board never sends you messages about payments and never asks for money, passwords or codes.` },
+IPO Darpan never sends you messages about payments and never asks for money, passwords or codes.` },
 { slug: 'kostak-and-subject-to-sauda', group: 'start', checked: D, title: 'Kostak and "subject to sauda": why we do not show these rates', lead: 'Words from the grey market for deals on applications. What they mean, and what can go wrong.', text: `
 Besides the GMP, two more figures appear in chat groups before an IPO.
 ## Kostak
@@ -473,8 +473,8 @@ This list cannot protect you from losses. It only makes sure that you know what 
 | T+3 | Listing on the third working day after the close |
 ## Read more
 Start with [the timeline of an IPO](/guide/ipo-timeline), then [how to apply](/guide/how-to-apply-for-an-ipo) and [how allotment works](/guide/how-ipo-allotment-works).` },
-{ slug: 'how-to-use-gmp-board', group: 'start', checked: D, title: 'Using GMP Board: a short tour', lead: 'What is behind each tab, and three functions that many people overlook.', text: `
-GMP Board works without a login and costs nothing. This is what you find where.
+{ slug: 'how-to-use-ipo-darpan', group: 'start', checked: D, title: 'Using IPO Darpan: a short tour', lead: 'What is behind each tab, and three functions that many people overlook.', text: `
+IPO Darpan works without a login and costs nothing. This is what you find where.
 ## The tabs
 - **Upcoming:** IPOs that are planned. If there are no dates yet, the card shows what the company does and who handles the issue.
 - **Open/Closed:** IPOs that can be applied for now, and those waiting for the allotment. An IPO stays here until the result is really out, even if the planned day has passed.
@@ -486,7 +486,7 @@ GMP Board works without a login and costs nothing. This is what you find where.
 - **Calendar.** All openings, closings, allotments and listings of a month, with the market holidays. A single day can be saved to the calendar of your phone.
 - **Notifications.** Behind the bell you can turn on messages for openings, closings, allotments and listings. On an iPhone the app has to be on the Home Screen first.
 ## "Data not available"
-You will meet these words here more often than elsewhere. They mean that we could not confirm a figure, and that we would rather show nothing than something wrong. How we check is described in [how GMP Board checks its figures](/guide/how-gmp-board-checks-its-figures).
+You will meet these words here more often than elsewhere. They mean that we could not confirm a figure, and that we would rather show nothing than something wrong. How we check is described in [how IPO Darpan checks its figures](/guide/how-ipo-darpan-checks-its-figures).
 ## Install it
 In Chrome open the menu and choose "Install app", on an iPhone tap Share and "Add to Home Screen". It then opens like any other app and takes up hardly any space.
 Something missing or wrong? [Tell us](/contact).` },
@@ -505,6 +505,6 @@ Read it like this: of 1,20,000 people who asked for one lot, 8,000 received one.
 - Whether a category stayed empty and its shares moved elsewhere
 ## For the next IPO
 Compare the ratio with the retail subscription on the last day. After two or three IPOs you get a feeling for how the published multiple and the real chance belong together.
-## In GMP Board
+## In IPO Darpan
 Where the result has been published, the Subscription page of an IPO replaces our estimate with the final numbers of applicants and winners. The mathematics behind it is in [your real chance](/guide/your-real-allotment-chance).` },
 ];

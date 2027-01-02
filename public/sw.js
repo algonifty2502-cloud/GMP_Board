@@ -21,7 +21,7 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('push', (e) => {
   let m = {}; try { m = e.data.json(); } catch (x) { /* an empty message still has to be shown */ }
   e.waitUntil(Promise.all([
-    self.registration.showNotification(m.title || 'GMP Board', { body: m.body || '', icon: '/icon-192.png', tag: m.tag, data: { url: m.url || '/notifications' } }),
+    self.registration.showNotification(m.title || 'IPO Darpan', { body: m.body || '', icon: '/icon-192.png', tag: m.tag, data: { url: m.url || '/notifications' } }),
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((l) => l.forEach((c) => c.postMessage({ note: true }))),
   ]));
 });

@@ -4,13 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" id="about" content="Live IPO GMP, subscription status, allotment check and listing price for mainboard and SME IPOs in India. Every figure is compared with a second source.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GMP Board","url":"https://gmpboard.vercel.app/","description":"Live IPO GMP, subscription, allotment check and listing prices for IPOs in India","publisher":{"@type":"Organization","name":"GMP Board","logo":"https://gmpboard.vercel.app/icon-512.png"}}</script>
-<meta property="og:site_name" content="GMP Board"><meta property="og:type" content="website"><meta property="og:title" content="IPO GMP today, subscription and allotment status"><meta property="og:description" content="GMP, subscription, allotment check and listing price of every IPO in India, in one place."><meta property="og:image" content="https://gmpboard.vercel.app/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"IPO Darpan","url":"https://ipodarpan.in/","description":"Live IPO GMP, subscription, allotment check and listing prices for IPOs in India","publisher":{"@type":"Organization","name":"IPO Darpan","logo":"https://ipodarpan.in/icon-512.png"}}</script>
+<meta property="og:site_name" content="IPO Darpan"><meta property="og:type" content="website"><meta property="og:title" content="IPO GMP today, subscription and allotment status"><meta property="og:description" content="GMP, subscription, allotment check and listing price of every IPO in India, in one place."><meta property="og:image" content="https://ipodarpan.in/icon-512.png">
 <meta name="theme-color" content="#f1f2f6">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GMP Board">
-<title>IPO GMP today, subscription and allotment status · GMP Board</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IPO Darpan">
+<title>IPO GMP today, subscription and allotment status · IPO Darpan</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<script>
+// The app has moved from gmpboard.vercel.app to ipodarpan.in. What people have saved belongs to the old address in their browser,
+// so only those with nothing there, or who have moved already, are sent on by themselves, and only if the new address answers.
+window.HOMES = (function () {
+  var l = location, local = /^(localhost|127\.0\.0\.1)$/.test(l.hostname), old = local ? 'http://127.0.0.1:' + l.port : 'https://gmpboard.vercel.app', now = local ? 'http://localhost:' + l.port : 'https://ipodarpan.in', h = { old: old, now: now, onOld: l.origin === old, leaving: false, task: l.hash };
+  if (!h.onOld) return h;
+  try {
+    var has = function (k) { var v = localStorage.getItem(k); return !!v && !/^(null|false|\[\]|\{\}|"")$/.test(v); }, app = matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
+    h.moved = has('moved');
+    if (!app && l.hash !== '#give' && (h.moved || !(has('pans') || has('watch') || has('person') || has('mine') || has('push')))) { h.leaving = true; var i = new Image(); i.onload = function () { l.replace(now + l.pathname + l.search + l.hash); }; i.src = now + '/icon-192.png?' + Date.now(); }
+  } catch (e) { /* no storage: nothing to lose, nothing to do */ }
+  return h;
+})();
+</script>
 <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
 /* Tokens. Colour carries meaning only: green up, red down, blue = can be tapped. */
@@ -300,6 +314,7 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 .nrow .sign{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--b);color:var(--c)}.nrow .who b{font-size:15.5px;font-weight:650;line-height:1.3}.nrow .who small{margin-top:2px;line-height:1.4}.nrow time{flex:none;align-self:flex-start;padding-top:2px;font-size:12px;color:var(--mute)}.nrow.new{background:var(--tint-bg)}.bell h4{margin:18px 4px 8px;font-size:17px;font-weight:700}
 .pushcard b{display:block;color:var(--text);font-size:18px;letter-spacing:-.01em}.pushcard p{margin-top:5px;font-size:14px;line-height:1.5;color:var(--mute)}.pushcard .btn{width:100%;margin-top:14px;min-height:48px;flex-direction:row;gap:9px;color:#fff;background:linear-gradient(var(--btn1),var(--btn2));font-size:16px}.pushcard .bt{padding:12px 0 0}.pushcard.on{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--card)}
 .none2{display:grid;justify-items:center;gap:8px;padding:26px 20px;text-align:center}.none2 b{font-size:20px}.none2 p{color:var(--mute);font-size:14px;line-height:1.5}.none2 .btn{flex:none;min-width:150px;margin:8px 0 4px}
+#move{margin:6px 0 16px;border:1px solid var(--tint)}#move[hidden]{display:none}#move .bt,.bring .bt{width:100%;max-width:460px;padding:8px 0 4px}#move p b{font-size:inherit}.bring{margin-top:14px}
 /* Tablets and computers: the tabs use the whole width; pages that open on top keep their own size */
 @media(min-width:760px){:root{--gut:clamp(22px,3vw,76px)}.wrap{max-width:none}.top{padding-left:var(--gut);padding-right:calc(var(--gut) - 10px)}.filters,main,footer{padding-left:var(--gut);padding-right:var(--gut)}}
 @media(min-width:1500px){.list{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}}@media(min-width:1000px){.list:has(>:nth-child(3)){grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
@@ -323,7 +338,7 @@ main{padding-top:4px}#out>section:first-child>h2{margin-top:12px}}
 </head>
 <body>
 <header class="glass" id="bar"><div class="wrap">
-  <div class="top"><div class="ttl"><h1>GMP Board</h1><p class="stat wait" id="stat" role="status">Loading…</p></div>
+  <div class="top"><div class="ttl"><h1>IPO Darpan</h1><p class="stat wait" id="stat" role="status">Loading…</p></div>
     <button class="ic" id="theme" aria-label="Dark mode" aria-pressed="false"><span class="sw"></span></button>
     <button class="ic" id="dates" aria-label="Calendar and IPO events"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></button>
     <button class="ic" id="ring" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10zM10 19.5a2.2 2.2 0 0 0 4 0"/></svg><span class="cnt" id="ringCount" hidden></span></button>
@@ -338,7 +353,7 @@ main{padding-top:4px}#out>section:first-child>h2{margin-top:12px}}
   </div>
 </div></header>
 <nav class="glass" role="tablist" aria-label="IPO stage" id="tabs"></nav>
-<main class="wrap"><section id="sky" hidden aria-label="Chart: one bar for each IPO"><canvas aria-hidden="true"></canvas><div class="cap"></div><div class="names"></div></section><div id="out"><div class="wait"><span class="coin" aria-hidden="true"><i>₹</i><i></i><i></i><i></i><i></i><i></i><i>₹</i></span><span class="say">Getting live IPO data…</span></div><div class="sk s"></div><div class="sk"></div></div></main>
+<main class="wrap"><section id="move" class="pcard none2" hidden></section><section id="sky" hidden aria-label="Chart: one bar for each IPO"><canvas aria-hidden="true"></canvas><div class="cap"></div><div class="names"></div></section><div id="out"><div class="wait"><span class="coin" aria-hidden="true"><i>₹</i><i></i><i></i><i></i><i></i><i></i><i>₹</i></span><span class="say">Getting live IPO data…</span></div><div class="sk s"></div><div class="sk"></div></div></main>
 <footer class="glass"><p>All info for education purpose only. GMP is an unofficial grey-market quote. It can differ between sites and does not guarantee the listing price. GMP from ipowiz.in, the IPO list from <span id="src">ipoview.in</span>. Allotment, listing and subscription data from <a href="https://www.ipoji.com/">IPO Ji</a>, checked against NSE or a second site. Other figures that cannot be confirmed are not shown. Updates by itself every minute.<span id="credit"></span></p><p class="links"><a href="/guide">IPO guides</a><a href="/about">About</a><a href="/author">Author</a><a href="/editorial-policy">Editorial policy</a><a href="/disclaimer">Disclaimer</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></p></footer>
 <dialog id="info" class="page info" aria-label="More information"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>More information</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="infoBody"></div></dialog>
 <dialog id="subs" class="page subs" aria-label="Subscription details"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Subscription</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="subsBody"></div></dialog>
@@ -347,7 +362,7 @@ main{padding-top:4px}#out>section:first-child>h2{margin-top:12px}}
 <dialog id="bell" class="page bell" aria-label="Notifications"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Notifications</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="bellBody"></div></dialog>
 <dialog id="acct" class="page acct" aria-label="Account"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Account</b><span></span></div><div class="sbody" id="acctBody"></div></dialog>
 <dialog id="stats" class="page stats" aria-label="Visitors"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Visitors</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="statsBody"></div></dialog>
-<div id="inst" role="region" aria-label="Install the app" hidden><img src="/icon-192.png" alt="" width="46" height="46"><div><b>Install GMP Board</b><small id="instText"></small></div><button class="btn" id="instGo">Install</button><button class="ic" id="instNo" aria-label="Not now"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="inst" role="region" aria-label="Install the app" hidden><img src="/icon-192.png" alt="" width="46" height="46"><div><b>Install IPO Darpan</b><small id="instText"></small></div><button class="btn" id="instGo">Install</button><button class="ic" id="instNo" aria-label="Not now"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <button id="fab" data-a="addpan" aria-label="Add a PAN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <script src="/motion.js" defer></script>
 <dialog id="card" aria-labelledby="cardTitle"><form class="sh" id="cardForm" novalidate><div class="hd"><h3 id="cardTitle">Add a PAN</h3><button type="button" class="ic" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -355,7 +370,7 @@ main{padding-top:4px}#out>section:first-child>h2{margin-top:12px}}
 <label>Name <small>(for example Papa; if left empty the app looks for it)</small><input id="panName" maxlength="30" autocomplete="off" placeholder="Optional"></label>
 <button class="btn">Save</button><p class="note">Saved only on this device. It goes only to IPO registrars: when you open an Allotment page, and to find the name if you leave it empty.</p></form></dialog>
 <dialog id="notice" aria-labelledby="noticeTitle" aria-describedby="noticeText"><div class="nt"><span class="tri" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>!</b></span><h3 id="noticeTitle">Please note</h3><p id="noticeText"></p><button class="btn" data-a="close" autofocus>Close</button></div></dialog>
-<dialog id="hello" aria-labelledby="helloTitle"><form class="hi" id="helloForm" novalidate><img src="/icon-192.png" alt="" width="68" height="68"><h2 id="helloTitle">Welcome to GMP Board</h2><p class="sub">Your name is optional. If you enter it, we store it.</p>
+<dialog id="hello" aria-labelledby="helloTitle"><form class="hi" id="helloForm" novalidate><img src="/icon-192.png" alt="" width="68" height="68"><h2 id="helloTitle">Welcome to IPO Darpan</h2><p class="sub">Your name is optional. If you enter it, we store it.</p>
 <label>Name <small>(optional)</small><input id="helloFirst" maxlength="40" autocomplete="given-name" autocapitalize="words" spellcheck="false" aria-describedby="helloFirstErr"></label><p class="err" id="helloFirstErr" role="alert"></p>
 <label>Surname <small>(optional)</small><input id="helloLast" maxlength="40" autocomplete="family-name" autocapitalize="words" spellcheck="false" aria-describedby="helloLastErr"></label><p class="err" id="helloLastErr" role="alert"></p>
 <button class="google" id="helloGoogle" autofocus></button>
@@ -751,7 +766,7 @@ const unnamed = (p) => (seeking === p.id ? 'Looking for the name…' : 'Name not
 const whoHtml = (p, pan) => `<span class="who"><b${nameOf(p) ? '' : ' class="no"'}>${nameOf(p) ? esc(nameOf(p)) : pan}</b><small${nameOf(p) ? ' class="no"' : ''}>${nameOf(p) ? pan : unnamed(p)}</small></span>`;
 const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>', BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5"/></svg>';
 function pansHtml() {
-  if (!pans.length) return '<section><div class="pcard none2"><b>No PAN added yet</b><p>Add the PAN of each person who applies. On the Allotment page of an IPO you then see at once who got shares.</p><button class="btn" data-a="addpan">Add a PAN</button><p>Saved only on this device.</p></div></section>';
+  if (!pans.length) return '<section><div class="pcard none2"><b>No PAN added yet</b><p>Add the PAN of each person who applies. On the Allotment page of an IPO you then see at once who got shares.</p><button class="btn" data-a="addpan">Add a PAN</button><p>Saved only on this device.</p></div>' + bringHtml() + '</section>';
   return `<section><h2>My PAN cards <small>${pans.length}</small></h2><div class="list">${pans.map((p) => `<article class="pancard">${whoHtml(p, bare === p.id ? esc(p.pan) : hidden(p.pan))}${dropping === p.id
     ? `<span class="sure"><button class="btn" data-keep="1">Keep</button><button class="btn red" data-drop="${esc(p.id)}">Remove</button></span>`
     : `<button class="ic" data-eye="${esc(p.id)}" aria-pressed="${bare === p.id}" aria-label="Show the whole PAN of ${esc(nameOf(p) || 'this card')}">${EYE}</button><button class="ic" data-pen="${esc(p.id)}" aria-label="Change the name of ${esc(nameOf(p) || 'this card')}">${PEN}</button><button class="ic" data-bin="${esc(p.id)}" aria-label="Remove ${esc(nameOf(p) || 'this PAN')}">${BIN}</button>`}</article>`).join('')}</div><p class="note">Saved only on this device. A PAN goes to an IPO's registrar when you open the Allotment page of that IPO. For a PAN without a name, the app looks for the name at the registrars of recent IPOs. A person who has not applied for any of them cannot be found; the pencil lets you write the name yourself.</p></section>`;
@@ -858,10 +873,11 @@ async function checkAll(force) {
   else tell('ok', 'Allotment checked', `${i.name}: ${known ? got ? `${got} of ${known} got shares` : 'no shares this time' : 'no application found'}${lost ? `, ${lost} not checked` : ''}`, 'allot');
 }
 function openAllot(key, quiet) { allotKey = key; asking = null; allotRun++; busyOn($('allot'), false); $('allotBody').arrived = null; allotHtml(); show($('allot'), key, quiet); $('allot').scrollTop = 0; arrive('allot', key, true); checkAll(); }
-function copyPan(p) {
-  const done = () => tell('ok', 'PAN copied', 'Paste it on the page of the registrar.', 'copy'), old = () => { const t = document.createElement('textarea'); t.value = p.pan; $('allotBody').appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* not allowed */ } if (ok) done(); else tell('bad', 'PAN not copied', `Please type it: ${p.pan}`, 'copy', true); t.remove(); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.pan).then(done, old); else old();
+function copyText(text, done, bad) {
+  const old = () => { const t = document.createElement('textarea'); t.value = text; (layers[layers.length - 1] || document.body).appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* not allowed */ } t.remove(); if (ok) done(); else bad(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, old); else old();
 }
+const copyPan = (p) => copyText(p.pan, () => tell('ok', 'PAN copied', 'Paste it on the page of the registrar.', 'copy'), () => tell('bad', 'PAN not copied', `Please type it: ${p.pan}`, 'copy', true));
 $('allot').onclick = (e) => {
   if (e.target === $('allot')) return hide($('allot'));
   const c = e.target.closest('[data-copy]'); if (c) return copyPan(pans.find((p) => p.id === c.dataset.copy));
@@ -914,7 +930,7 @@ const eventText = (d) => { const e = byDay()[d] || {}; return `IPO events on ${l
 function saveIcs(d) { // one all-day entry for each event; the phone's own calendar opens the file
   const e = byDay()[d] || {}, flat = (x) => x.replace(/-/g, ''), safe = (t) => t.replace(/([,;\\])/g, '\\$1');
   const lines = STEPS.flatMap(([, c, , t]) => (e[c] || []).flatMap((i) => ['BEGIN:VEVENT', `UID:${flat(d)}-${c}-${i.name.replace(/\W/g, '')}@gmpboard`, `DTSTAMP:${flat(today())}T000000Z`, `DTSTART;VALUE=DATE:${flat(d)}`, `DTEND;VALUE=DATE:${flat(plus(d, 1))}`, `SUMMARY:${safe(`${i.name} IPO: ${t}`)}`, 'END:VEVENT']));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GMP Board//EN', ...lines, 'END:VCALENDAR', ''].join('\r\n')], { type: 'text/calendar' }));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IPO Darpan//EN', ...lines, 'END:VCALENDAR', ''].join('\r\n')], { type: 'text/calendar' }));
   a.download = `ipo-events-${d}.ics`; $('diaryBody').appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); tell('ok', 'Calendar file ready', 'Open it to add the dates to your calendar.', 'ics');
 }
 $('diary').onclick = (e) => {
@@ -949,7 +965,7 @@ function readName(a, b) {
 function keepName(n) { person = n.first || n.last ? n : null; const kept = store.set('person', person); store.set('nameNew', true); store.set('nameShare', true); count(true); return kept; }
 const greeting = () => $('hello').open;
 function hello() {
-  if (person || mine || store.get('greeted', false)) return; // only on the very first visit
+  if (HOMES.onOld || HOMES.task === '#take' || person || mine || store.get('greeted', false)) return; // only on the very first visit
   store.set('greeted', true);
   put($('helloGoogle'), `${GOOGLE}<span>Continue with Google</span>`); document.documentElement.classList.add('locked');
   try { sessionStorage.setItem('noticed', '1'); } catch (e) { /* no storage */ } // the notice for phones is part of this screen
@@ -975,7 +991,7 @@ function acctHtml() {
   <section class="pcard"><p>You stay logged in on this device. Your watchlist is the same wherever you log in with this Google account.</p></section>
   ${acctAsk ? '<section class="pcard none2"><b>Delete this account?</b><p>Your name, email address, photo and the watchlist on our server are removed at once. What is stored on this device stays here.</p><div class="bt"><button data-m="keep">Keep it</button><button class="red" data-m="delete">Delete</button></div></section>' : '<div class="bt"><button data-m="logout">Log out</button><button data-m="ask">Delete account</button></div>'}`
     : `${nameHtml()}<section class="pcard none2"><b>Log in once</b><p>With your Google account. After that you stay logged in on this device, and your watchlist is the same on your phone and computer.</p>${canLogin ? `<button class="google" data-m="login">${GOOGLE}<span>Continue with Google</span></button>` : '<p>Login is not available right now.</p>'}<p>The app works without a login, too.</p></section>`;
-  $('acctBody').innerHTML += `<section class="pcard flush more">${mine && mine.owner ? '<button data-m="stats">Visitors<small>How many people use the app. Only you see this.</small></button>' : ''}<a href="/guide">IPO guides<small>GMP, allotment and listing in plain words</small></a><a href="/about">About GMP Board</a><a href="/editorial-policy">Editorial policy</a><a href="/disclaimer">Disclaimer</a><a href="/terms">Terms of use</a><a href="/contact">Contact</a></section><p class="note">We get your name, email address and photo from Google, never your password. PANs are not part of the account: they stay on this device. <a href="/privacy">Privacy</a></p>`;
+  $('acctBody').innerHTML += `${bringHtml()}<section class="pcard flush more">${mine && mine.owner ? '<button data-m="stats">Visitors<small>How many people use the app. Only you see this.</small></button>' : ''}<a href="/guide">IPO guides<small>GMP, allotment and listing in plain words</small></a><a href="/about">About IPO Darpan</a><a href="/editorial-policy">Editorial policy</a><a href="/disclaimer">Disclaimer</a><a href="/terms">Terms of use</a><a href="/contact">Contact</a></section><p class="note">We get your name, email address and photo from Google, never your password. PANs are not part of the account: they stay on this device. <a href="/privacy">Privacy</a></p>`;
 }
 let meAt = store.get('meAt', 0);
 async function loadMe() {
@@ -1038,19 +1054,19 @@ try { newVisit = !sessionStorage.getItem('opened'); sessionStorage.setItem('open
 if (newVisit) store.set('opens', ++opens);
 /** Tells the server that the app is in use. The database hears of it once a day, and when a name or the installation is new. */
 function count(now) {
-  if (robot) return; const inst = installed(), last = store.get('counted', {}), body = { id: device };
+  if (robot || HOMES.leaving) return; const inst = installed(), last = store.get('counted', {}), body = { id: device };
   if (now || last.day !== today() || last.inst !== inst) { Object.assign(body, { open: true, opens, installed: inst }); if (store.get('nameShare', false)) Object.assign(body, { named: true, first: person ? person.first : '', last: person ? person.last : '' }); }
   api('/api/me?do=visit', body).then(() => { if (body.open) store.set('counted', { day: today(), inst }); }, () => {});
 }
 setTimeout(count, 2500); setInterval(() => { if (!document.hidden) count(); }, 12e4);
 let asking4 = null, offered = false; // asking4: the browser's own install question, kept until somebody taps Install
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); asking4 = e; });
-addEventListener('appinstalled', () => { store.set('installed', true); closeInstall(); count(true); tell('ok', 'App installed', 'Open GMP Board from your home screen or app list.', 'install'); });
+addEventListener('appinstalled', () => { store.set('installed', true); closeInstall(); count(true); tell('ok', 'App installed', 'Open IPO Darpan from your home screen or app list.', 'install'); });
 const phone = () => matchMedia('(pointer:coarse) and (max-width:900px)').matches;
 function closeInstall() { $('inst').classList.remove('on'); setTimeout(() => { $('inst').hidden = true; }, 350); }
 /** On phones: on the first visit, after a login, and on every tenth visit; never inside the installed app, and once a visit. */
 function offerInstall(login) {
-  if (offered || !phone() || installed() || store.get('installed', false) || !(login || (newVisit && (opens === 1 || opens % 10 === 0)))) return; offered = true;
+  if (offered || HOMES.onOld || !phone() || installed() || store.get('installed', false) || !(login || (newVisit && (opens === 1 || opens % 10 === 0)))) return; offered = true;
   let tries = 0; (function wait() { // until nothing else is on the screen
     if (greeting() || layers.length || document.hidden) { if (++tries < 200) setTimeout(wait, 700); return; }
     const own = !!asking4; $('instText').textContent = own ? 'Opens like an app, with alerts' : isApple ? 'Tap Share, then "Add to Home Screen"' : 'Browser menu ⋮, then "Install app"'; $('instGo').hidden = !own;
@@ -1112,7 +1128,7 @@ function pushState() {
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !window.Notification) return isApple && !installed() ? 'ios' : 'none';
   return Notification.permission === 'denied' ? 'denied' : store.get('push', false) && Notification.permission === 'granted' ? 'on' : 'off';
 }
-const PUSH = { on: ['Notifications are on', `You get a message when an IPO opens, closes, is allotted or lists, also while the app is closed.${canAlert() ? ' What you do here, such as saving a PAN, is confirmed the same way.' : ''}`], off: [`Get notifications on this ${handset ? 'phone' : 'computer'}`, `A message when an IPO opens, closes, is allotted or lists, also while the app is closed${canAlert() ? ', and when something you do here has worked or failed' : ''}.`], denied: ['Notifications are blocked', 'Tap the icon beside the address, open the permissions of this site and allow notifications. Then come back here.'], ios: ['First add the app to the Home Screen', 'On iPhone: tap Share, then Add to Home Screen, and open GMP Board from there. Then turn notifications on here.'], none: ['Not possible in this browser', 'Open the app in Chrome, Edge, Firefox or Safari to get messages on the phone. The list below works everywhere.'] };
+const PUSH = { on: ['Notifications are on', `You get a message when an IPO opens, closes, is allotted or lists, also while the app is closed.${canAlert() ? ' What you do here, such as saving a PAN, is confirmed the same way.' : ''}`], off: [`Get notifications on this ${handset ? 'phone' : 'computer'}`, `A message when an IPO opens, closes, is allotted or lists, also while the app is closed${canAlert() ? ', and when something you do here has worked or failed' : ''}.`], denied: ['Notifications are blocked', 'Tap the icon beside the address, open the permissions of this site and allow notifications. Then come back here.'], ios: ['First add the app to the Home Screen', 'On iPhone: tap Share, then Add to Home Screen, and open IPO Darpan from there. Then turn notifications on here.'], none: ['Not possible in this browser', 'Open the app in Chrome, Edge, Firefox or Safari to get messages on the phone. The list below works everywhere.'] };
 function bellHtml() {
   const s = pushState(), [head, text] = PUSH[s], groups = []; for (const n of bell.notes) { const d = new Date(Date.parse(n.at) + 198e5).toISOString().slice(0, 10), g = groups[groups.length - 1]; if (g && g.d === d) g.l.push(n); else groups.push({ d, l: [n] }); }
   $('bellBody').innerHTML = `<section class="pcard pushcard ${s}"><b>${head}</b><p>${esc(pushSay || text)}</p>${s === 'off' ? `<button class="btn main" data-push="on" ${pushBusy ? 'disabled' : ''}>${pushBusy ? `${spinner}Turning on…` : 'Turn on'}</button>${alertsOn() ? '<button class="btn" data-push="off">Turn off</button>' : ''}` : s === 'on' ? '<div class="bt"><button data-push="test">Send a test</button><button data-push="off">Turn off</button></div>' : ''}</section>
@@ -1131,7 +1147,9 @@ async function signUp() {
   const reg = await within(navigator.serviceWorker.ready, 10000), key = keyBytes(bell.key); let sub = await reg.pushManager.getSubscription();
   const old = sub && sub.options && sub.options.applicationServerKey; if (sub && old && String(new Uint8Array(old)) !== String(key)) { await sub.unsubscribe(); sub = null; }
   sub = sub || await within(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }), 45000);
-  await api('/api/notify', { action: 'on', sub: sub.toJSON() }); store.set('push', true); store.set('pushAt', { at: Date.now(), to: sub.endpoint }); return sub;
+  await api('/api/notify', { action: 'on', sub: sub.toJSON() }); store.set('push', true); store.set('pushAt', { at: Date.now(), to: sub.endpoint });
+  const before = store.get('pushOld', null); if (before) api('/api/notify', { action: 'off', endpoint: before }).then(() => store.set('pushOld', null), () => {}); // no message twice after the move
+  return sub;
 }
 async function pushAct(what) {
   if (pushBusy) return; pushBusy = true; pushSay = ''; bellHtml();
@@ -1154,7 +1172,7 @@ $('bell').onclick = (e) => {
 $('ring').onclick = () => openBell();
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (dig(e.data, 'note')) loadNotes(true); });
 countNotes(); setTimeout(async () => {
-  if (pushState() !== 'on') return;
+  if (pushState() !== 'on' || HOMES.moved) return;
   try { const sub = await (await within(navigator.serviceWorker.ready, 10000)).pushManager.getSubscription(), last = store.get('pushAt', {}); if (!sub || last.to !== sub.endpoint || Date.now() - last.at > 864e5) await signUp(); } catch (e) { /* next time */ }
 }, 6000);
 let infoBusy = null, infoKey = null, infoErr = '';
@@ -1294,11 +1312,11 @@ function mark(push) {
 }
 function entitle() {
   const d = topPage(), i = d && rowOf(d.at), kind = d && { sheet: ': GMP, price and dates', info: ': company details', subs: ' subscription status', allot: ' allotment status' }[d.id];
-  document.title = (d && PLAIN[d.id] ? { diary: 'IPO calendar', bell: 'Notifications', acct: 'Account', stats: 'Visitors' }[d.id] : i ? `${i.name} IPO${kind}` : { upcoming: 'Upcoming IPOs', open: 'IPO GMP today: open and closed IPOs', listed: 'IPO allotment status and listing price', watch: 'Watchlist', pan: 'My PAN cards' }[tab]) + ' · GMP Board';
+  document.title = (d && PLAIN[d.id] ? { diary: 'IPO calendar', bell: 'Notifications', acct: 'Account', stats: 'Visitors' }[d.id] : i ? `${i.name} IPO${kind}` : { upcoming: 'Upcoming IPOs', open: 'IPO GMP today: open and closed IPOs', listed: 'IPO allotment status and listing price', watch: 'Watchlist', pan: 'My PAN cards' }[tab]) + ' · IPO Darpan';
   // For search engines: what the page is about, its one address, and that personal pages are not to be listed.
   const own = d ? ['bell', 'acct', 'stats'].includes(d.id) : ['watch', 'pan'].includes(tab), tag = (sel, make) => { let e = document.head.querySelector(sel); if (!e) { e = document.createElement(make[0]); e.setAttribute(make[1], make[2]); document.head.appendChild(e); } return e; };
   tag('meta[name=robots]', ['meta', 'name', 'robots']).content = own ? 'noindex' : 'index,follow';
-  tag('link[rel=canonical]', ['link', 'rel', 'canonical']).href = 'https://gmpboard.vercel.app' + (location.pathname === '/open-closed' ? '/' : location.pathname);
+  tag('link[rel=canonical]', ['link', 'rel', 'canonical']).href = 'https://ipodarpan.in' + (location.pathname === '/open-closed' ? '/' : location.pathname);
   const about = $('about'); if (!about.dataset.site) about.dataset.site = about.content;
   about.content = !i ? about.dataset.site : `${i.name} IPO${i.price ? `, offer price ${i.priceMin && i.priceMin !== i.price ? `₹${i.priceMin}–${i.price}` : rs(i.price)}` : ''}${i.open && i.close ? `, open ${day(i.open)} to ${day(i.close)}` : ''}. GMP, subscription, allotment status and listing, compared with a second source.`;
 }
@@ -1411,6 +1429,80 @@ $('sheet').onclick = (e) => {
   else if (a === 'star') toggleWatch(shown); else return;
   sheet(); const b = $('sheetBody').querySelector(`[data-a="${a}"]`); if (b) b.focus();
 };
+/* ---------- the move from the old address (see HOMES at the top): from page to page inside the browser, never through the server and never in an address ---------- */
+const CARRY = ['pans', 'panResults', 'watch', 'hist2', 'person', 'filter', 'diaryTab', 'bellSeen', 'device', 'opens'], CODE = 'IPODARPAN1.';
+let partner = null, partnerTimer = 0, moveSay = HOMES.moved ? 'done' : ''; // partner: the page at the other address that was opened from here
+function pack(short) {
+  const d = { v: 1 }; for (const k of CARRY) { const v = store.get(k, null); if (v != null && !(short && ['panResults', 'hist2'].includes(k))) d[k] = v; }
+  try { d.theme = localStorage.getItem('theme'); } catch (e) { /* stays as the phone has it */ }
+  const p = store.get('push', false) && store.get('pushAt', null); if (p && p.to) d.pushOld = p.to; return d;
+}
+/** Joins what came with what is here; nothing that is here is replaced. Returns null when it is not ours, false when it cannot be saved. */
+function unpack(d) {
+  if (!d || d.v !== 1) return null; const list = (x) => (Array.isArray(x) ? x : []), obj = (x) => (x && typeof x === 'object' ? x : {}), ids = {}, next = pans.map((p) => ({ ...p })), cut = (s, n) => (typeof s === 'string' ? s.trim().slice(0, n) : '');
+  for (const p of list(d.pans)) {
+    if (!p || !PAN.test(p.pan || '')) continue; const have = next.find((x) => x.pan === p.pan), id = String(p.id).slice(0, 40);
+    if (have) { ids[p.id] = have.id; if (!have.name) have.name = cut(p.name, 30); if (!have.full) have.full = cut(p.full, 80); continue; }
+    const own = next.some((x) => x.id === id) ? id + 'b' : id; ids[p.id] = own; next.push({ id: own, name: cut(p.name, 30), full: cut(p.full, 80), pan: p.pan });
+  }
+  if (!store.set('pans', next)) return false; const more = next.length - pans.length; pans = next;
+  for (const slug of Object.keys(obj(d.panResults))) for (const id of Object.keys(obj(d.panResults[slug]))) {
+    const r = d.panResults[slug][id], n = (v) => (typeof v === 'number' ? v : null); if (!ids[id] || !r || !ANSWERS[r.status] || dig(found, slug, ids[id])) continue;
+    (found[slug] = found[slug] || {})[ids[id]] = r.status === 'allotted' ? { status: r.status, allotted: n(r.allotted) || 0, applied: n(r.applied), at: n(r.at) || 0 } : { status: r.status, applied: n(r.applied), at: n(r.at) || 0 };
+  }
+  const stars = list(d.watch).filter((k) => typeof k === 'string' && /^[a-z0-9]{1,100}$/.test(k) && !watch.includes(k)); watch = [...watch, ...stars]; store.set('watch', watch); if (mine && stars.length) store.set('watchNew', true);
+  for (const k of Object.keys(obj(d.hist2))) if (!hist[k] && Array.isArray(d.hist2[k]) && d.hist2[k].length && d.hist2[k].every((x) => Array.isArray(x) && x.length === 2 && x.every((v) => typeof v === 'number'))) hist[k] = d.hist2[k];
+  store.set('hist2', hist); store.set('panResults', found); const who = { first: namePart(cut(obj(d.person).first, 40)) || '', last: namePart(cut(obj(d.person).last, 40)) || '' }; if (!person && (who.first || who.last)) { person = who; store.set('person', person); }
+  for (const k of ['filter', 'diaryTab', 'bellSeen']) if (d[k] != null && localStorage.getItem(k) == null) store.set(k, d[k]);
+  if (/^(light|dark)$/.test(d.theme || '') && !localStorage.getItem('theme')) localStorage.setItem('theme', d.theme);
+  if (/^[a-f0-9]{32}$/.test(d.device || '') && opens < 4) { store.set('device', device = d.device); store.set('opens', opens = Math.max(opens, Number(d.opens) || 0)); } // still the same device, not a new visitor
+  if (/^https:\/\//.test(d.pushOld || '')) store.set('pushOld', d.pushOld);
+  store.set('greeted', true); store.set('brought', true); return { pans: more, stars: stars.length };
+}
+/** New address: saves what has come and starts the app again with it. */
+function take(d, done) {
+  const got4 = unpack(d); clearTimeout(partnerTimer);
+  if (!got4) return void tell('bad', 'Nothing was brought over', got4 === false ? NOSAVE : 'This is not a copy from GMP Board.', 'move');
+  note.put('arrived', got4); if (done) done(); setTimeout(() => { location.replace(pans.length ? '/pan' : '/open-closed'); }, 250);
+}
+addEventListener('message', (e) => { // both sides only listen to each other
+  const m = e.data, from = HOMES.onOld ? HOMES.now : HOMES.old; if (!m || typeof m.move !== 'string' || e.origin !== from || !e.source || (e.source !== partner && e.source !== window.opener)) return;
+  if (HOMES.onOld && m.move === 'ready') { clearTimeout(partnerTimer); e.source.postMessage({ move: 'data', data: pack() }, from); }
+  if (HOMES.onOld && m.move === 'saved') { store.set('moved', Date.now()); moveSay = 'done'; moveHtml(); if (HOMES.task === '#give') setTimeout(() => window.close(), 300); }
+  if (!HOMES.onOld && m.move === 'data') take(m.data, () => e.source.postMessage({ move: 'saved' }, from));
+});
+function moveHtml() {
+  const box = $('move'), n = pans.length, s = watch.length, what = [n && `${n} PAN${n === 1 ? '' : 's'}`, s && `${s} IPO${s === 1 ? '' : 's'} on your watchlist`, fullName() && 'your name'].filter(Boolean); box.hidden = !HOMES.onOld || HOMES.leaving; if (box.hidden) return;
+  put(box, moveSay === 'done' ? `<b>Everything has moved to IPO Darpan</b><p>Please use ipodarpan.in from now on. If this app is on your home screen, install it again from there.</p><div class="bt"><a class="main" href="${HOMES.now}/pan" target="_blank" rel="noopener">Open IPO Darpan</a></div>`
+    : `<b>GMP Board is now IPO Darpan</b><p>The new address is ipodarpan.in. ${what.length ? `${what.join(', ').replace(/, ([^,]*)$/, ' and $1')} can come along. They go straight from this page to the new one, not through our server.` : 'Please use it from now on.'}</p>${moveSay === 'copy' ? '<p><b>The new page did not answer.</b> Copy your data here, open ipodarpan.in, tap PAN and then "Paste a copy".</p>' : ''}<div class="bt"><button class="main" data-a="movenow">${what.length ? 'Move now' : 'Open IPO Darpan'}</button>${moveSay === 'copy' ? '<button data-a="movecopy">Copy my data</button>' : ''}</div>`);
+}
+const copyCode = () => CODE + btoa(unescape(encodeURIComponent(JSON.stringify(pack(true)))));
+$('move').onclick = (e) => {
+  const a = dig(e.target.closest('[data-a]'), 'dataset', 'a');
+  if (a === 'movenow') { partner = window.open(HOMES.now + '/#take'); clearTimeout(partnerTimer); partnerTimer = setTimeout(() => { if (moveSay !== 'done') { moveSay = 'copy'; moveHtml(); } }, partner ? 12000 : 300); }
+  if (a === 'movecopy') copyText(copyCode(), () => tell('ok', 'Your data is copied', 'Now open ipodarpan.in, tap PAN and then "Paste a copy".', 'move', true), () => tell('bad', 'Not copied', 'This browser did not allow it.', 'move', true));
+};
+/** New address: for people who have used the old one in this browser. */
+const bringHtml = () => (HOMES.onOld || store.get('brought', false) ? '' : '<section class="pcard none2 bring"><b>Used GMP Board before?</b><p>This is the same app with a new name. Bring your PANs, watchlist and name from the old address. They stay inside your browser.</p><div class="bt"><button data-a="bring">Bring my data</button><button data-a="paste">Paste a copy</button></div></section>');
+function bring() {
+  partner = window.open(HOMES.old + '/#give'); clearTimeout(partnerTimer);
+  partnerTimer = setTimeout(() => tell('info', 'Nothing has arrived yet', 'Open gmpboard.vercel.app where you used it before and tap Move now there.', 'move', true), partner ? 12000 : 300);
+}
+async function paste() {
+  let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) { /* not allowed: asked for below */ }
+  if (t.trim().indexOf(CODE) !== 0) t = window.prompt('Paste the copy from GMP Board here:') || ''; if (!t.trim()) return;
+  let d = null; try { d = JSON.parse(decodeURIComponent(escape(atob(t.trim().slice(CODE.length))))); } catch (e) { /* take() says so */ }
+  take(d, () => { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('').catch(() => {}); }); // the PANs do not stay in the clipboard
+}
+document.addEventListener('click', (e) => { const a = dig(e.target.closest('[data-a]'), 'dataset', 'a'); if (a === 'bring') bring(); else if (a === 'paste') paste(); });
+moveHtml();
+if (window.opener && HOMES.onOld && HOMES.task === '#give') window.opener.postMessage({ move: 'data', data: pack() }, HOMES.now);
+if (window.opener && !HOMES.onOld && HOMES.task === '#take') { let n = 0; const ask = () => { if (store.get('brought', false) && note.get('arrived')) return; window.opener.postMessage({ move: 'ready' }, HOMES.old); if (++n < 20) setTimeout(ask, 500); }; ask(); toast('Bringing your data…', true); }
+{
+  const a = note.get('arrived'); note.drop('arrived');
+  if (a) tell('ok', 'Welcome to IPO Darpan', `${[a.pans && `${a.pans} PAN${a.pans === 1 ? '' : 's'}`, a.stars && `${a.stars} starred IPO${a.stars === 1 ? '' : 's'}`].filter(Boolean).join(' and ') || 'Your settings'} came along. If you used login or notifications, turn them on here once more.`, 'move', true);
+}
+
 render(); hello(); land(false);
 const after = () => { land(!failed); keepFresh(); if (Date.now() - notesAt > 18e4) loadNotes(); if (store.get('evDay', '') !== today()) loadEv().then(() => { if (evAt) store.set('evDay', today()); }); }; // the market holidays, once a day
 refresh().then(after); calendar();
@@ -1443,8 +1535,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').cat
 </script>
 <script>
 // Plain old JavaScript: runs even where the script above could not.
-if (!window.appReady) document.getElementById('out').innerHTML = '<div class="wait"><b>This browser is too old for GMP Board.</b><span>Please update it, or open this page in a newer Chrome, Safari, Edge or Firefox.</span></div>';
+if (!window.appReady) document.getElementById('out').innerHTML = '<div class="wait"><b>This browser is too old for IPO Darpan.</b><span>Please update it, or open this page in a newer Chrome, Safari, Edge or Firefox.</span></div>';
 </script>
-<noscript><p style="padding:24px;text-align:center">GMP Board needs JavaScript. Please turn it on and reload.</p></noscript>
+<noscript><p style="padding:24px;text-align:center">IPO Darpan needs JavaScript. Please turn it on and reload.</p></noscript>
 </body>
 </html>

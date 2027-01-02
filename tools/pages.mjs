@@ -4,9 +4,9 @@ import { CHECKED, guides as first } from '../content/guides.mjs';
 import { more } from '../content/more-guides.mjs';
 import { site } from '../content/site.mjs';
 
-const out = new URL('../public/', import.meta.url), SITE = 'https://gmpboard.vercel.app';
+const out = new URL('../public/', import.meta.url), SITE = 'https://ipodarpan.in';
 /** The shelves of the guide page, in this order. Guides without a shelf of their own are listed here. */
-const SHELVES = [['start', 'Basics', 'What an IPO is and who takes part'], ['apply', 'Applying', 'From the first click to the approved mandate'], ['allot', 'Allotment', 'How the draw works and how to see the result'], ['read', 'Judging an IPO', 'What the papers and the numbers tell you'], ['data', 'Our own figures', 'Counted from the listings that GMP Board recorded'], ['money', 'Money and listing', 'Listing day, blocked money, tax'], ['safe', 'Stay safe', 'Tricks, risks and a checklist']];
+const SHELVES = [['start', 'Basics', 'What an IPO is and who takes part'], ['apply', 'Applying', 'From the first click to the approved mandate'], ['allot', 'Allotment', 'How the draw works and how to see the result'], ['read', 'Judging an IPO', 'What the papers and the numbers tell you'], ['data', 'Our own figures', 'Counted from the listings that IPO Darpan recorded'], ['money', 'Money and listing', 'Listing day, blocked money, tax'], ['safe', 'Stay safe', 'Tricks, risks and a checklist']];
 const ON = { 'how-to-apply-for-an-ipo': 'apply', 'price-band-lot-size-cut-off': 'apply', 'ipo-investor-categories': 'apply', 'how-ipo-allotment-works': 'allot', 'check-ipo-allotment-status': 'allot', 'ipo-refund-and-blocked-money': 'money', 'ipo-listing-day': 'money', 'how-to-read-a-prospectus': 'read', 'what-subscription-numbers-mean': 'read', 'was-the-gmp-right-december-2026': 'data', 'ipo-scams': 'safe', 'kostak-and-subject-to-sauda': 'safe', 'pre-ipo-unlisted-shares': 'safe', 'ipo-checklist': 'safe' };
 const guides = [...first, ...more].map((g) => ({ ...g, group: ON[g.slug] || g.group || 'start' }));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -37,15 +37,15 @@ const boxes = (t, icons) => { const [first, ...rest] = t.split(/\n(?=<h2>)/); re
 const doc = (text, next) => { const toc = []; const body = text.replace(/<h2>(.*?)<\/h2>/g, (_, h) => { toc.push(h); return `<h2 id="p${toc.length}">${h}</h2>`; }); return `<div class="doc"><nav class="toc" aria-label="On this page"><b>On this page</b>${toc.map((h, k) => `<a href="#p${k + 1}">${h.replace(/<[^>]+>/g, '')}</a>`).join('')}</nav>\n<article>${body}</article>\n<aside><h2>Read on</h2><div class="cards">${next}</div></aside></div>`; };
 /** What search engines read about a page. */
 const about = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
-const AUTHOR = { '@type': 'Person', name: site.author, url: `${SITE}/author` }, ORG = { '@type': 'Organization', name: 'GMP Board', url: SITE, logo: `${SITE}/icon-512.png` };
+const AUTHOR = { '@type': 'Person', name: site.author, url: `${SITE}/author` }, ORG = { '@type': 'Organization', name: 'IPO Darpan', url: SITE, logo: `${SITE}/icon-512.png` };
 const day = (s) => new Date(`${s} UTC`).toISOString().slice(0, 10);
 const page = ({ title, lead, path, body, script = '', data, hidden }) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)} · GMP Board</title><meta name="description" content="${esc(lead)}">${hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${path}">`}
-<meta property="og:site_name" content="GMP Board"><meta property="og:type" content="${path.startsWith('/guide/') ? 'article' : 'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(lead)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/icon-512.png">
+<title>${esc(title)} · IPO Darpan</title><meta name="description" content="${esc(lead)}">${hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${path}">`}
+<meta property="og:site_name" content="IPO Darpan"><meta property="og:type" content="${path.startsWith('/guide/') ? 'article' : 'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(lead)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/icon-512.png">
 <link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/page.css">${data ? `\n${about(data)}` : ''}
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head>
-<body><header class="top"><div>${BACK}<a class="name" href="/">GMP Board</a><a href="/guide">Guides</a></div></header>${GO}
+<body><header class="top"><div>${BACK}<a class="name" href="/">IPO Darpan</a><a href="/guide">Guides</a></div></header>${GO}
 <main>
 ${body}
 </main>

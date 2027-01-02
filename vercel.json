@@ -10,6 +10,10 @@
     }
   },
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/guide/how-gmp-board-checks-its-figures", "destination": "/guide/how-ipo-darpan-checks-its-figures", "permanent": true },
+    { "source": "/guide/how-to-use-gmp-board", "destination": "/guide/how-to-use-ipo-darpan", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/(privacy|about|contact|author|editorial-policy|disclaimer|terms)", "destination": "/$1.html" },

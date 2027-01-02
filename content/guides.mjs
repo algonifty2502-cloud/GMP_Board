@@ -16,7 +16,7 @@ On 16 December 2026 SEBI [told the exchanges, brokers and other regulated firms]
 ## A sensible way to use it
 Treat the GMP as mood, not as a forecast. A high and steady figure from several sources tells you that people are excited. It does not tell you what the company is worth, and it can be gone by listing day. Read the [prospectus](/guide/how-to-read-a-prospectus), look at [who is subscribing](/guide/what-subscription-numbers-mean), and only apply for a share that you would also be content to hold.` },
 { slug: 'was-the-gmp-right-december-2026', title: 'Was the GMP right? 29 IPOs in December 2026', lead: 'We compared the last GMP before listing with the real opening price. The answer depends very much on whether two sources agreed.', text: `
-GMP Board stores the last GMP before each listing and the confirmed listing price. Between 15 and 30 December 2026, 29 IPOs listed. This is a small sample, so read it as an observation and not as a law.
+IPO Darpan stores the last GMP before each listing and the confirmed listing price. Between 15 and 30 December 2026, 29 IPOs listed. This is a small sample, so read it as an observation and not as a law.
 ## When two sources agreed
 For 11 IPOs, two sites that do not belong together quoted nearly the same GMP. On average the listing was **4.2 percentage points** away from it, and 8 of the 11 were within 5 points.
 | IPO | GMP said | It listed at |
@@ -41,7 +41,7 @@ For 11 IPOs there was no quote at all. Three opened higher, three exactly at the
 - One lonely GMP figure for a small IPO is close to worthless.
 - High subscription is no protection. Meta Tech Ventures was subscribed 64 times and still opened 20% down.
 - Two weeks prove nothing about the next IPO. They only show how often the crowd was wrong, even in a calm month.` },
-{ slug: 'how-gmp-board-checks-its-figures', title: 'How GMP Board checks its figures', lead: 'Dates, prices and subscription need a second source. The GMP comes from the site that was closest to real listings.', text: `
+{ slug: 'how-ipo-darpan-checks-its-figures', title: 'How IPO Darpan checks its figures', lead: 'Dates, prices and subscription need a second source. The GMP comes from the site that was closest to real listings.', text: `
 Most IPO sites copy numbers from one another, and a mistake travels with them. We try to do it differently: a figure is only shown when a second source agrees that does not belong to the first. The GMP is the one exception.
 | Figure | It is checked against |
 | Dates and offer price | The issue lists of the National Stock Exchange |
@@ -78,7 +78,7 @@ The allotment is normally decided on the first working day after the IPO closes.
 - **The registrar's website.** Every IPO has one registrar, for example MUFG Intime, KFin Technologies or Bigshare. Choose the company and enter your PAN, your application number or your demat number.
 - **The stock exchange.** BSE and NSE have pages where you can look up a bid.
 - **Your demat account and bank.** If you got shares, they are credited before listing. If you did not, the blocked money is released.
-## In GMP Board
+## In IPO Darpan
 Open an IPO in the Allotted/Listed tab and tap Allotment. For the registrars that allow it, the app asks for all the PANs you have saved and shows who got shares. For the others it copies the PAN and opens the official page.
 Your PANs are stored on your device only. They pass through our server on their way to the registrar and are not kept there.
 ## If the page finds nothing

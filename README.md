@@ -1,4 +1,4 @@
-# GMP Board
+# IPO Darpan
 
 Personal IPO tracker with GMP, subscription and dates. Installable web app (PWA) with a small Vercel backend.
 
@@ -41,6 +41,12 @@ The app shows the error and tries again by itself.
 ## Addresses
 Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, `/pan`, `/calendar`, `/notifications`, `/account`, `/privacy`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`, `/allotment/<name>`. `/` leads to the tab used last (`/open-closed` on the first visit). The chosen board and sort order are remembered on the device. All of them are `public/index.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES`/`PLAIN` in `index.html`.
 
+## The two addresses
+The app was called GMP Board and lived at gmpboard.vercel.app until January 2027. Both addresses serve the same files; `HOMES` at the top of `public/index.html` tells them apart.
+- What people saved (PANs, results, watchlist, name) belongs to the old address in their browser. **Never redirect gmpboard.vercel.app on the server**: it would cut them off from it.
+- The old address sends on only those who have nothing saved there or have moved already, and only if the new one answers. Everybody else sees a card with "Move now": the two pages talk through `postMessage`, and each accepts only the other's address. Where that is not possible (installed on an iPhone), a copy can be pasted. Nothing is deleted at the old address.
+- To try it locally: http://127.0.0.1:3000 plays the old address, http://localhost:3000 the new one.
+
 ## Calendar and notifications
 - Calendar: current IPOs from the checked list, about a year of older ones and the market holidays from NSE (`/api/events`). NSE publishes no allotment dates, so older IPOs have none.
 - Events (`lib/notify.js`): dates announced, opens, closes, allotment out, lists today, listed at a price. Only confirmed facts. Each is written once to the table `gmp_note` (45 days) and shown behind the bell.
@@ -50,7 +56,7 @@ Every page has its own link, which can be shared, reloaded and used with Back an
 - A local run uses tables of its own, named `gmp_dev_…`: it never messages real phones and never writes into the live data.
 
 ## Login
-- Google only and optional. The client ID is in `lib/account.js` (it is public); `GOOGLE_CLIENT_ID` overrides it, and a local run shows the login only when that is set. In Google Cloud: Google Auth Platform → Clients → Web application, authorised redirect URI `https://gmpboard.vercel.app/api/auth` (for a local run also `http://localhost:3000/api/auth`), audience External and published. Only the client ID is needed, no secret.
+- Google only and optional. The client ID is in `lib/account.js` (it is public); `GOOGLE_CLIENT_ID` overrides it, and a local run shows the login only when that is set. In Google Cloud: Google Auth Platform → Clients → Web application, authorised redirect URIs `https://ipodarpan.in/api/auth` and `https://gmpboard.vercel.app/api/auth` (for a local run also `http://localhost:3000/api/auth`), audience External and published. Only the client ID is needed, no secret.
 - `lib/account.js` checks Google's signed token and sets a cookie for 400 days that every visit renews. Tables: `gmp_user` (name, email, photo, watchlist) and `gmp_session` (hashes only).
 - The first visit on a device shows a welcome screen once: login, and name and surname, all optional. A name stays in the browser; with a login they are also in `gmp_user` (`first`, `last`). Guides, About, Contact and Privacy do not show it.
 - An account keeps the watchlist the same on all devices. PANs are never part of it.

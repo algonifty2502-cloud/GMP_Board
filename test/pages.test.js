@@ -14,7 +14,7 @@ test('pages: what is in public/ is what the texts say, and every link inside lea
 });
 test('sitemap: every page once, and only the IPO pages that exist', () => {
   assert.deepEqual([...PAGES].sort(), Object.keys(all).map((f) => `/${f.replace(/(\/index)?\.html$/, '')}`).sort(), 'run npm run pages');
-  const a = addresses([{ slug: 'a-ipo', open: '2026-12-01', allotted: true }, { slug: 'b-ipo', open: null }, { slug: null }]); assert.equal(new Set(a).size, a.length); assert.deepEqual(a.filter((x) => x.includes('-ipo') && !x.startsWith('/guide')), ['/ipo/a-ipo', '/subscription/a-ipo', '/allotment/a-ipo', '/ipo/b-ipo']); assert.equal(a.some((x) => /pan$|account|watchlist/.test(x)), false);
+  const a = addresses([{ slug: 'a-ipo', open: '2026-12-01', allotted: true }, { slug: 'b-ipo', open: null }, { slug: null }]); assert.equal(new Set(a).size, a.length); assert.deepEqual(a.filter((x) => x.includes('-ipo') && !x.startsWith('/guide')), ['/ipo/a-ipo', '/subscription/a-ipo', '/allotment/a-ipo', '/ipo/b-ipo']); assert.equal(a.some((x) => /^\/(pan|account|watchlist)/.test(x)), false);
 });
 test('pages: marks and dangerous characters', () => { assert.equal(html('a <b> & **c** [d](/e)\n- x\n- y'), '<p>a &lt;b&gt; &amp; <b>c</b> <a href="/e">d</a></p>\n<ul><li>x</li><li>y</li></ul>'); assert.equal(html('[x](javascript:alert(1))').includes('href'), false); });
 test('contact: stored once, bad input and robots are not', async () => {

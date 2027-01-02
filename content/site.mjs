@@ -3,33 +3,33 @@ export const site = {
   author: 'Bhavya Butani', // the name under the guides; change it here and run npm run pages
   guides: 'Short, plain explanations of how IPOs work in India: applying, allotment, listing, and what the numbers on the way really mean.',
   pages: [
-    { slug: 'about', icon: 'chart', icons: ['search', 'person', 'info', 'pen'], title: 'About GMP Board', lead: 'A small, free tool that shows IPOs in India and admits what it does not know.', text: `
-GMP Board began with an annoyance: three websites, three different figures for the same IPO, and none of them said how sure it was. So this app compares sources before it shows a date, a price or a subscription figure, and writes "Data not available" where they cannot confirm it. How that works is described in [how we check our figures](/guide/how-gmp-board-checks-its-figures).
+    { slug: 'about', icon: 'chart', icons: ['search', 'person', 'info', 'pen'], title: 'About IPO Darpan', lead: 'A small, free tool that shows IPOs in India and admits what it does not know.', text: `
+IPO Darpan began under the name GMP Board, and with an annoyance: three websites, three different figures for the same IPO, and none of them said how sure it was. So this app compares sources before it shows a date, a price or a subscription figure, and writes "Data not available" where they cannot confirm it. How that works is described in [how we check our figures](/guide/how-ipo-darpan-checks-its-figures).
 ## What you find here
 - Open, closed, allotted, listed and upcoming IPOs, mainboard and SME, with dates, price and subscription
 - An allotment check for several PANs at once
 - A calendar with IPO dates and market holidays, and notifications for your phone
 - [Guides](/guide) that we write ourselves
 ## Who is behind it
-GMP Board is built and run by [Bhavya Butani](/author) as an independent personal project. It does not belong to a broker, a registrar, an exchange or a company that sells shares, and it is not registered with SEBI. Nobody pays to appear in it.
+IPO Darpan is built and run by [Bhavya Butani](/author) as an independent personal project. It does not belong to a broker, a registrar, an exchange or a company that sells shares, and it is not registered with SEBI. Nobody pays to appear in it.
 ## What it is not
 It is not investment advice, and we recommend no IPO. The grey market premium in particular is an unofficial figure without any guarantee; please read [what GMP is](/guide/what-is-gmp) before you give it any weight.
 ## Mistakes
 They happen. If a figure or an explanation is wrong, [tell us](/contact), best with a link to the right one. How we work is written down in our [editorial policy](/editorial-policy).` },
-    { slug: 'author', icon: 'person', icons: ['chart', 'book', 'info', 'mail'], title: 'Bhavya Butani', lead: 'Builds and runs GMP Board, and is responsible for the guides on this site.', text: `
-Every guide on GMP Board carries this name, so that you know who stands behind it and whom to ask.
+    { slug: 'author', icon: 'person', icons: ['chart', 'book', 'info', 'mail'], title: 'Bhavya Butani', lead: 'Builds and runs IPO Darpan, and is responsible for the guides on this site.', text: `
+Every guide on IPO Darpan carries this name, so that you know who stands behind it and whom to ask.
 ## The project
-GMP Board shows the dates, the GMP and the allotment of an IPO in one place, and says so when a figure cannot be confirmed. It is developed and paid for privately.
+IPO Darpan shows the dates, the GMP and the allotment of an IPO in one place, and says so when a figure cannot be confirmed. It is developed and paid for privately.
 ## How the guides are made
 - Rules are looked up in texts of SEBI, the exchanges and the tax law, or in reports about them, before they are written down. Each guide shows the day of the last check.
 - Drafts and code are written with the help of AI software. The responsibility for what is published stays with a person.
-- Figures under "Our own figures" are counted from listings that GMP Board has recorded itself.
+- Figures under "Our own figures" are counted from listings that IPO Darpan has recorded itself.
 ## What this is not
 Not the work of a SEBI-registered adviser or research analyst. You will find no tips to buy or sell here, only explanations. More in the [disclaimer](/disclaimer).
 ## Questions and mistakes
 Please use the [contact page](/contact). A hint with a link to the right source helps most.` },
     { slug: 'editorial-policy', icon: 'book', icons: ['search', 'chart', 'info', 'pen', 'server', 'shield'], title: 'Editorial policy', lead: 'Where our figures come from, how we check them, and what we do when something is wrong.', text: `
-GMP Board shows facts about IPOs and explains them. We recommend nothing, and nobody can pay to be shown, hidden or described better.
+IPO Darpan shows facts about IPOs and explains them. We recommend nothing, and nobody can pay to be shown, hidden or described better.
 ## Where the figures come from
 - **IPO lists and dates:** ipoview.in and IPO Ji, compared with the lists of NSE where the issue is known there
 - **GMP:** ipowiz.in. In our comparison with real listings it was the closest of the sites we tried.
@@ -37,7 +37,7 @@ GMP Board shows facts about IPOs and explains them. We recommend nothing, and no
 - **Listing prices:** the daily file of NSE or a second website
 - **Allotment:** the registrar of the IPO
 ## How we check
-Dates, prices, subscription and listing prices need a second source. If two sources differ, or one is missing, we write "Data not available" instead of choosing the nicer number. The method is described in [how GMP Board checks its figures](/guide/how-gmp-board-checks-its-figures).
+Dates, prices, subscription and listing prices need a second source. If two sources differ, or one is missing, we write "Data not available" instead of choosing the nicer number. The method is described in [how IPO Darpan checks its figures](/guide/how-ipo-darpan-checks-its-figures).
 ## The GMP is different
 The grey market premium is unofficial, and no authority confirms it. We show one figure with its time, call it what it is, and publish [how far it was off](/guide/was-the-gmp-right-december-2026).
 ## Guides
@@ -45,11 +45,11 @@ We write them ourselves, with the help of AI software, and check the rules again
 ## Corrections
 Report a mistake on the [contact page](/contact). We check it, correct it, and in the case of an important error say so on the page. Figures in the app update by themselves, usually every minute.
 ## Independence
-GMP Board belongs to no broker, registrar or company that sells shares. If advertising is added one day, it will be recognisable as such and will have no influence on figures or texts.` },
-    { slug: 'disclaimer', icon: 'info', icons: ['info', 'chart', 'search', 'person', 'server', 'shield'], title: 'Disclaimer', lead: 'What you can expect from GMP Board, and what you cannot.', text: `
-Please read this page before you use anything from GMP Board for a decision about money.
+IPO Darpan belongs to no broker, registrar or company that sells shares. If advertising is added one day, it will be recognisable as such and will have no influence on figures or texts.` },
+    { slug: 'disclaimer', icon: 'info', icons: ['info', 'chart', 'search', 'person', 'server', 'shield'], title: 'Disclaimer', lead: 'What you can expect from IPO Darpan, and what you cannot.', text: `
+Please read this page before you use anything from IPO Darpan for a decision about money.
 ## No investment advice
-GMP Board is not registered with SEBI as an investment adviser, research analyst or broker. Nothing here is a recommendation to apply for, buy, hold or sell a share. We do not know your situation. Ask a registered adviser if you are unsure.
+IPO Darpan is not registered with SEBI as an investment adviser, research analyst or broker. Nothing here is a recommendation to apply for, buy, hold or sell a share. We do not know your situation. Ask a registered adviser if you are unsure.
 ## The GMP is unofficial
 The grey market premium comes from private deals outside the exchanges. It can be wrong, out of date or made up, and it does not guarantee a listing price. SEBI has warned against relying on it. "Est. listing" is only the offer price plus the GMP.
 ## Figures can be wrong
@@ -60,8 +60,8 @@ An IPO can open and stay below its price. Past results, also those in our tables
 We link to pages of registrars, exchanges and news sites. We are not responsible for what they show or do. Names and logos of companies belong to their owners and are only used to say which IPO is meant.
 ## Tax and law
 Explanations about tax and rules are simplified and can be out of date. They do not replace a chartered accountant or a lawyer.` },
-    { slug: 'terms', icon: 'pen', icons: ['info', 'person', 'card', 'shield', 'server', 'key', 'pen'], title: 'Terms of use', lead: 'The few rules for using GMP Board, in plain language.', text: `
-By using GMP Board you agree to these terms. If you do not agree, please do not use it. "We" means the person who runs GMP Board, named on the [author page](/author).
+    { slug: 'terms', icon: 'pen', icons: ['info', 'person', 'card', 'shield', 'server', 'key', 'pen'], title: 'Terms of use', lead: 'The few rules for using IPO Darpan, in plain language.', text: `
+By using IPO Darpan you agree to these terms. If you do not agree, please do not use it. "We" means the person who runs IPO Darpan, named on the [author page](/author).
 ## What we offer
 A free website with information about IPOs in India. You need no account. We may change, interrupt or end it at any time, and we do not promise that it is always available.
 ## What we ask of you
@@ -77,7 +77,7 @@ The service is free. As far as the law allows, we are not liable for losses that
 ## Texts and figures
 You may share links and quote short passages with the source. Copying whole guides or tables needs our permission. The rights in figures and names from other sources belong to those sources.
 ## Changes and law
-We may change these terms; the current version is always on this page. The law of India applies. Last changed on 31 December 2026.` },
+We may change these terms; the current version is always on this page. The law of India applies. Last changed on 2 January 2027.` },
     { slug: 'contact', icon: 'mail', title: 'Contact', lead: 'A wrong figure, an idea, a question about the app? Write to us.', text: `
 Please do not send PANs, passwords, bank details or application numbers. We cannot see or change an allotment: for that, the registrar of the IPO is the right address. It is listed under More Info.
 ## What helps us
@@ -113,7 +113,7 @@ Please do not send PANs, passwords, bank details or application numbers. We cann
 })();
 </script>` },
     { slug: 'privacy', icon: 'shield', icons: ['person', 'chart', 'key', 'card', 'bell', 'mail', 'server'], facts: [['PAN', 'Stored only on your device'], ['Password', 'We never see it'], ['Advertising', 'None in the app'], ['Your account', 'Delete it at any time']], title: 'Privacy', lead: 'What is stored, where, and how you get rid of it.', text: `
-GMP Board shows public information about IPOs in India. It works without an account, has no advertising, and passes nothing about you to others for advertising.
+IPO Darpan shows public information about IPOs in India. It works without an account, has no advertising, and passes nothing about you to others for advertising.
 ## Your name
 - The first time you open the app, you can enter your name and surname, or skip this. A name that you enter is stored on your device and in our database, also without a login. You can change or remove it under Account; removing it there removes it from our database, too.
 ## Counting visits
@@ -125,6 +125,7 @@ GMP Board shows public information about IPOs in India. It works without an acco
 - Account, then Delete account, removes all of this from our database at once.
 ## PAN
 - A PAN that you add is stored only on your device. It is not part of the account and is not in our database.
+- Until January 2027 this app was called GMP Board and had another address. If you move your data from there, it goes from one page to the other inside your browser, not through our server. The copy at the old address stays in your browser until you clear the data of that site.
 - To check an allotment, or to find the name for a PAN saved without one, the PAN is passed through our server to the registrar of the IPO. Our server does not store or record it.
 ## Notifications
 - If you turn them on, we store the address that your browser gives us for messages, without your name. Turning them off removes it.
