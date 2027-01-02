@@ -1,8 +1,5 @@
 // About, Contact and Privacy. The marks are explained in guides.mjs.
-import { ads } from './ads.mjs';
-
-/** The privacy page says what is true: with ad.show it describes the ads, without it there are none. */
-export const siteFor = (ad) => ({
+export const site = {
   author: 'Bhavya Butani', // the name under the guides; change it here and run npm run pages
   guides: 'Short, plain explanations of how IPOs work in India: applying, allotment, listing, and what the numbers on the way really mean.',
   pages: [
@@ -48,7 +45,7 @@ We write them ourselves, with the help of AI software, and check the rules again
 ## Corrections
 Report a mistake on the [contact page](/contact). We check it, correct it, and in the case of an important error say so on the page. Figures in the app update by themselves, usually every minute.
 ## Independence
-IPO Darpan belongs to no broker, registrar or company that sells shares. ${ad.show ? 'Advertising is marked as such and has' : 'If advertising is added one day, it will be recognisable as such and will have'} no influence on figures or texts.` },
+IPO Darpan belongs to no broker, registrar or company that sells shares. If advertising is added one day, it will be recognisable as such and will have no influence on figures or texts.` },
     { slug: 'disclaimer', icon: 'info', icons: ['info', 'chart', 'search', 'person', 'server', 'shield'], title: 'Disclaimer', lead: 'What you can expect from IPO Darpan, and what you cannot.', text: `
 Please read this page before you use anything from IPO Darpan for a decision about money.
 ## No investment advice
@@ -115,8 +112,8 @@ Please do not send PANs, passwords, bank details or application numbers. We cann
   };
 })();
 </script>` },
-    { slug: 'privacy', icon: 'shield', icons: ['person', 'chart', 'key', 'card', 'bell', ...(ad.show ? ['info'] : []), 'mail', 'server'], facts: [['PAN', 'Stored only on your device'], ['Password', 'We never see it'], ['Advertising', ad.show ? 'Only in the guides' : 'None'], ['Your account', 'Delete it at any time']], title: 'Privacy', lead: 'What is stored, where, and how you get rid of it.', text: `
-IPO Darpan shows public information about IPOs in India. It works without an account. ${ad.show ? 'The guides carry advertising from Google; the app itself does not.' : 'It has no advertising, and passes nothing about you to others for advertising.'}
+    { slug: 'privacy', icon: 'shield', icons: ['person', 'chart', 'key', 'card', 'bell', 'mail', 'server'], facts: [['PAN', 'Stored only on your device'], ['Password', 'We never see it'], ['Advertising', 'None in the app'], ['Your account', 'Delete it at any time']], title: 'Privacy', lead: 'What is stored, where, and how you get rid of it.', text: `
+IPO Darpan shows public information about IPOs in India. It works without an account, has no advertising, and passes nothing about you to others for advertising.
 ## Your name
 - The first time you open the app, you can enter your name and surname, or skip this. A name that you enter is stored on your device and in our database, also without a login. You can change or remove it under Account; removing it there removes it from our database, too.
 ## Counting visits
@@ -133,15 +130,9 @@ IPO Darpan shows public information about IPOs in India. It works without an acc
 ## Notifications
 - If you turn them on, we store the address that your browser gives us for messages, without your name. Turning them off removes it.
 - Messages about what you do in the app, such as saving a PAN, are made on your device. They are not sent to us, and they never contain a PAN.
-${ad.show ? `## Advertising
-- Our guides show advertising from Google. Third party vendors, including Google, use cookies to serve ads based on your earlier visits to this or other websites.
-- Google's advertising cookies enable it and its partners to serve ads to you based on your visit to this site and other sites on the internet.
-- You can switch off personalised advertising in [Google's ad settings](https://adssettings.google.com/), and that of other vendors at [aboutads.info](https://www.aboutads.info/).
-- There is no advertising in the app: not beside your PANs, the allotment, your account or your watchlist. We give advertisers no PAN, no name and no watchlist.
-` : ''}## Messages to us
+## Messages to us
 - What you write on the [contact page](/contact), and your email address if you give one, is stored so that we can read and answer it. It is deleted after a year.
 ## Where it is stored
 The app runs on Vercel and its database at Neon. Vercel keeps technical records of visits, such as the IP address, for a short time.` },
   ],
-});
-export const site = siteFor(ads);
+};

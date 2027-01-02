@@ -61,13 +61,8 @@ The app was called GMP Board and lived at gmpboard.vercel.app until January 2027
 - The first visit on a device shows a welcome screen once: login, and name and surname, all optional. A name stays in the browser; with a login they are also in `gmp_user` (`first`, `last`). Guides, About, Contact and Privacy do not show it.
 - An account keeps the watchlist the same on all devices. PANs are never part of it.
 
-## Advertising (off)
-- There is none. The switch is `npm run ads -- ca-pub-…` (proves to AdSense that the site is ours), then `npm run ads -- on <slot> <slot>`, and `npm run ads -- off`. It changes `content/ads.mjs`, `public/ads.txt`, the privacy page, the security header of `/guide/` and the guides together. Commit the result.
-- Ads are only meant for the guides. The app holds PANs in the browser, so it must never load a script of an advertiser.
-- Before switching on: written permission of the data sources, and a hosting plan that allows commercial use.
-
 ## Guides and plain pages
-- Texts are in `content/` (`extra.mjs` holds the second part of each guide), the page frame in `tools/pages.mjs`, the style in `public/page.css`. After a change run `npm run pages` and commit the result: Vercel runs no build step.
+- Texts are in `content/`, the page frame in `tools/pages.mjs`, the style in `public/page.css`. After a change run `npm run pages` and commit the result: Vercel runs no build step.
 - Rules in the guides were checked on the date in `content/guides.mjs`. Open point: SEBI has approved lowering the smallest SME application to ₹1 lakh; once it is in force, change `mainboard-vs-sme-ipo`, `ipo-investor-categories`, `how-ipo-allotment-works` and the "2 lots" on SME cards.
 - Messages from `/contact` are in the Neon table `gmp_message` (one year).
 

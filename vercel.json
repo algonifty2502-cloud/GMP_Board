@@ -12,106 +12,32 @@
   },
   "trailingSlash": false,
   "redirects": [
-    {
-      "source": "/guide/how-gmp-board-checks-its-figures",
-      "destination": "/guide/how-ipo-darpan-checks-its-figures",
-      "permanent": true
-    },
-    {
-      "source": "/guide/how-to-use-gmp-board",
-      "destination": "/guide/how-to-use-ipo-darpan",
-      "permanent": true
-    }
+    { "source": "/guide/how-gmp-board-checks-its-figures", "destination": "/guide/how-ipo-darpan-checks-its-figures", "permanent": true },
+    { "source": "/guide/how-to-use-gmp-board", "destination": "/guide/how-to-use-ipo-darpan", "permanent": true }
   ],
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/api/sitemap?at=/"
-    },
-    {
-      "source": "/sitemap.xml",
-      "destination": "/api/sitemap"
-    },
-    {
-      "source": "/(privacy|about|contact|author|editorial-policy|disclaimer|terms)",
-      "destination": "/$1.html"
-    },
-    {
-      "source": "/guide",
-      "destination": "/guide/index.html"
-    },
-    {
-      "source": "/guide/:slug([a-z0-9-]+)",
-      "destination": "/guide/:slug.html"
-    },
-    {
-      "source": "/:tab(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|stats)",
-      "destination": "/api/sitemap?at=/:tab"
-    },
-    {
-      "source": "/:kind(ipo|more-info|subscription|allotment)/:name",
-      "destination": "/api/sitemap?at=/:kind/:name"
-    }
+    { "source": "/", "destination": "/api/sitemap?at=/" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/(privacy|about|contact|author|editorial-policy|disclaimer|terms)", "destination": "/$1.html" },
+    { "source": "/guide", "destination": "/guide/index.html" },
+    { "source": "/guide/:slug([a-z0-9-]+)", "destination": "/guide/:slug.html" },
+    { "source": "/:tab(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|stats)", "destination": "/api/sitemap?at=/:tab" },
+    { "source": "/:kind(ipo|more-info|subscription|allotment)/:name", "destination": "/api/sitemap?at=/:kind/:name" }
   ],
   "headers": [
     {
-      "source": "/((?!guide/).*)",
+      "source": "/(.*)",
       "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=()"
-        }
-      ]
-    },
-    {
-      "source": "/guide/(.*)",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=()"
-        }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
       ]
     },
     {
       "source": "/app.html",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
       "source": "/api/(.*)",
@@ -124,125 +50,35 @@
     }
   ],
   "crons": [
-    {
-      "path": "/api/tick",
-      "schedule": "0 3 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 3 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 4 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 4 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 5 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 5 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 6 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 6 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 7 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 7 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 8 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 8 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 9 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 9 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 10 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 10 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 11 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 11 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 12 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 12 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 13 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 13 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 14 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 14 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 15 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 15 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 16 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 16 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "0 17 * * *"
-    },
-    {
-      "path": "/api/tick",
-      "schedule": "30 17 * * *"
-    }
+    { "path": "/api/tick", "schedule": "0 3 * * *" },
+    { "path": "/api/tick", "schedule": "30 3 * * *" },
+    { "path": "/api/tick", "schedule": "0 4 * * *" },
+    { "path": "/api/tick", "schedule": "30 4 * * *" },
+    { "path": "/api/tick", "schedule": "0 5 * * *" },
+    { "path": "/api/tick", "schedule": "30 5 * * *" },
+    { "path": "/api/tick", "schedule": "0 6 * * *" },
+    { "path": "/api/tick", "schedule": "30 6 * * *" },
+    { "path": "/api/tick", "schedule": "0 7 * * *" },
+    { "path": "/api/tick", "schedule": "30 7 * * *" },
+    { "path": "/api/tick", "schedule": "0 8 * * *" },
+    { "path": "/api/tick", "schedule": "30 8 * * *" },
+    { "path": "/api/tick", "schedule": "0 9 * * *" },
+    { "path": "/api/tick", "schedule": "30 9 * * *" },
+    { "path": "/api/tick", "schedule": "0 10 * * *" },
+    { "path": "/api/tick", "schedule": "30 10 * * *" },
+    { "path": "/api/tick", "schedule": "0 11 * * *" },
+    { "path": "/api/tick", "schedule": "30 11 * * *" },
+    { "path": "/api/tick", "schedule": "0 12 * * *" },
+    { "path": "/api/tick", "schedule": "30 12 * * *" },
+    { "path": "/api/tick", "schedule": "0 13 * * *" },
+    { "path": "/api/tick", "schedule": "30 13 * * *" },
+    { "path": "/api/tick", "schedule": "0 14 * * *" },
+    { "path": "/api/tick", "schedule": "30 14 * * *" },
+    { "path": "/api/tick", "schedule": "0 15 * * *" },
+    { "path": "/api/tick", "schedule": "30 15 * * *" },
+    { "path": "/api/tick", "schedule": "0 16 * * *" },
+    { "path": "/api/tick", "schedule": "30 16 * * *" },
+    { "path": "/api/tick", "schedule": "0 17 * * *" },
+    { "path": "/api/tick", "schedule": "30 17 * * *" }
   ]
 }
