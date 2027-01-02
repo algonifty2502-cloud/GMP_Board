@@ -93,7 +93,7 @@ Please do not send PANs, passwords, bank details or application numbers. We cann
 <script>
 (function () {
   var f = document.getElementById('f'), b = document.getElementById('b'), said = document.getElementById('said'), v = function (i) { return document.getElementById(i).value.trim(); };
-  // The answer stands on the page; where notifications are on, it comes as one, too (same rules as tell() in index.html).
+  // The answer stands on the page; where notifications are on, it comes as one, too (same rules as tell() in app.html).
   function tell(mark, text) {
     said.textContent = text;
     try {

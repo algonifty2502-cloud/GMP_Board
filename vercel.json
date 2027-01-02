@@ -7,7 +7,7 @@
   "functions": {
     "api/*.js": {
       "maxDuration": 60,
-      "includeFiles": "public/index.html"
+      "includeFiles": "public/app.html"
     }
   },
   "trailingSlash": false,
@@ -16,6 +16,7 @@
     { "source": "/guide/how-to-use-gmp-board", "destination": "/guide/how-to-use-ipo-darpan", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/", "destination": "/api/sitemap?at=/" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/(privacy|about|contact|author|editorial-policy|disclaimer|terms)", "destination": "/$1.html" },
     { "source": "/guide", "destination": "/guide/index.html" },
@@ -33,6 +34,10 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
       ]
+    },
+    {
+      "source": "/app.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
       "source": "/api/(.*)",

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { shell, stageOf, view } from '../lib/shell.js';
 
-const html = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'), NOW = Date.parse('2027-01-02T12:00:00+05:30');
+const html = fs.readFileSync(new URL('../public/app.html', import.meta.url), 'utf8'), NOW = Date.parse('2027-01-02T12:00:00+05:30');
 const ipo = (o) => ({ key: 'ab', slug: 'ab-ipo', name: 'Ab', sme: false, price: 100, priceMin: 95, lot: 150, gmp: 12, open: '2026-12-28', close: '2026-12-30', allotment: '2026-12-31', listing: '2027-01-04', allotted: true, listingPrice: null, issueSize: '₹40 Cr', subs: { total: 12.5 }, registrar: 'KFin', why: {}, ...o });
 const data = { asOf: '2027-01-02T06:30:00.000Z', ipos: [ipo({}), ipo({ key: 'cd', slug: 'cd-ipo', name: 'Cd </script><b>', allotted: false }), ipo({ key: 'ef', slug: 'ef-ipo', name: 'Ef', listing: '2026-12-30', listingPrice: 90 }), ipo({ key: 'gh', slug: 'gh-ipo', name: 'Gh', open: null, close: null, price: null, gmp: null, allotted: false, subs: null })] };
 const get = (path, d = data) => { const r = shell(html, path, d, NOW), one = (re) => re.exec(r.html)?.[1]; return { ...r, title: one(/<title>([^<]*)/), canonical: one(/rel="canonical" href="([^"]*)/), robots: one(/name="robots" content="([^"]*)/), about: one(/id="about" content="([^"]*)/) }; };

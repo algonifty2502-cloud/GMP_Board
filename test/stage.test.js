@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const html = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('../public/app.html', import.meta.url), 'utf8');
 const stage = /^function stage\(i\) \{[\s\S]*?^\}/m.exec(html)[0], tabs = /^const WAITING = .*$/m.exec(html)[0];
 const run = new Function('now', `const Date = { now: () => now }, at = (d, hm) => globalThis.Date.parse(d + 'T' + hm + ':00+05:30'), today = () => new globalThis.Date(now + 5.5 * 36e5).toISOString().slice(0, 10);
 ${stage}\n${tabs}\nreturn (i) => { const s = stage(i); return [s, WAITING.includes(s) ? 'open' : DONE.includes(s) ? 'listed' : 'upcoming']; };`);

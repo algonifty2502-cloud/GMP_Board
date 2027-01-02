@@ -1,8 +1,8 @@
 // Everything that moves: the 3D GMP scene, tab, card and page animation, tilting, sliding toggles.
-// The app works without this file: index.html calls it through fx(), which does nothing if it is missing or fails.
+// The app works without this file: app.html calls it through fx(), which does nothing if it is missing or fails.
 // Kept smooth by three rules: only transform and opacity move, nothing is drawn while nothing changes,
 // and a phone that cannot keep up is switched to the light version (class "lite").
-// Same browser rule as index.html: no ?. ?? or .at() here.
+// Same browser rule as app.html: no ?. ?? or .at() here.
 window.motion = (() => {
   const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion:reduce)'), fine = matchMedia('(hover:hover) and (pointer:fine)');
   const el = (id) => document.getElementById(id), EASE = 'cubic-bezier(.2,.8,.2,1)', SPRING = 'cubic-bezier(.3,1.5,.5,1)';

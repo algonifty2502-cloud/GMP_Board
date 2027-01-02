@@ -22,7 +22,7 @@ async function lately(host) {
   return Date.now() - kept.at < 15 * 60_000 ? kept.data : null;
 }
 async function page(req, res, path) {
-  file ||= await readFile(new URL('../public/index.html', import.meta.url), 'utf8'); let out = { status: 200, html: file }, data = null;
+  file ||= await readFile(new URL('../public/app.html', import.meta.url), 'utf8'); let out = { status: 200, html: file }, data = null;
   try { data = await lately(/^(ipodarpan\.in|gmpboard\.vercel\.app)$/.test(req.headers?.host || '') ? req.headers.host : 'ipodarpan.in'); out = shell(file, path, data); } catch (e) { console.error('page:', String(e.message).slice(0, 120)); }
   const tag = `"${crypto.createHash('sha1').update(out.html).digest('base64url')}"`;
   res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('ETag', tag); res.setHeader('Cache-Control', data ? 'public, max-age=0, s-maxage=60, stale-while-revalidate=86400' : 'public, max-age=0, s-maxage=5');
@@ -32,7 +32,7 @@ async function page(req, res, path) {
 
 // Reached as /sitemap.xml, and with ?at=… as every address of the app
 export default async function handler(req, res) {
-  const u = new URL(req.url || '/', 'http://x'), path = u.searchParams.get('at') || (/^\/(sitemap\.xml|api\/sitemap)?$/.test(u.pathname) ? null : u.pathname); // after a rewrite Vercel may leave the first address in req.url
+  const u = new URL(req.url || '/', 'http://x'), path = u.searchParams.get('at') || (/^\/(sitemap\.xml|api\/sitemap)$/.test(u.pathname) ? null : u.pathname); // after a rewrite Vercel may leave the first address in req.url
   if (path) return page(req, res, path.slice(0, 200));
   let ipos = []; try { ipos = (await answer()).ipos; } catch { /* the fixed pages are better than nothing */ }
   res.setHeader('Content-Type', 'application/xml; charset=utf-8'); res.setHeader('Cache-Control', ipos.length ? 'public, max-age=0, s-maxage=3600' : 'no-store'); res.statusCode = 200;

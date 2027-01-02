@@ -39,10 +39,10 @@ The app shows the error and tries again by itself.
 - `store:` in the Vercel logs: the database did not answer; the app goes on without it.
 
 ## Addresses
-Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, `/pan`, `/calendar`, `/notifications`, `/account`, `/privacy`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`, `/allotment/<name>`. `/` leads to the tab used last (`/open-closed` on the first visit). The chosen board and sort order are remembered on the device. All of them are `public/index.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES`/`PLAIN` in `index.html`.
+Every page has its own link, which can be shared, reloaded and used with Back and Forward: `/upcoming`, `/open-closed`, `/allotted-listed`, `/watchlist`, `/pan`, `/calendar`, `/notifications`, `/account`, `/privacy`, and for one IPO `/ipo/<name>`, `/more-info/<name>`, `/subscription/<name>`, `/allotment/<name>`. `/` leads to the tab used last (`/open-closed` on the first visit). The chosen board and sort order are remembered on the device. All of them are `public/app.html`; a new address has to be added in `vercel.json`, `server.js`, `public/sw.js` and `PATHS`/`PAGES`/`PLAIN` in `app.html`.
 
 ## The two addresses
-The app was called GMP Board and lived at gmpboard.vercel.app until January 2027. Both addresses serve the same files; `HOMES` at the top of `public/index.html` tells them apart.
+The app was called GMP Board and lived at gmpboard.vercel.app until January 2027. Both addresses serve the same files; `HOMES` at the top of `public/app.html` tells them apart.
 - What people saved (PANs, results, watchlist, name) belongs to the old address in their browser. **Never redirect gmpboard.vercel.app on the server**: it would cut them off from it.
 - The old address sends on only those who have nothing saved there or have moved already, and only if the new one answers. Everybody else sees a card with "Move now": the two pages talk through `postMessage`, and each accepts only the other's address. Where that is not possible (installed on an iPhone), a copy can be pasted. Nothing is deleted at the old address.
 - To try it locally: http://127.0.0.1:3000 plays the old address, http://localhost:3000 the new one.
@@ -51,7 +51,7 @@ The app was called GMP Board and lived at gmpboard.vercel.app until January 2027
 - Calendar: current IPOs from the checked list, about a year of older ones and the market holidays from NSE (`/api/events`). NSE publishes no allotment dates, so older IPOs have none.
 - Events (`lib/notify.js`): dates announced, opens, closes, allotment out, lists today, listed at a price. Only confirmed facts. Each is written once to the table `gmp_note` (45 days) and shown behind the bell.
 - Messages to phones use Web Push. The key pair is made on the first start and kept in `gmp_secret`; addresses of phones are in `gmp_push` (no name, no PAN). Several IPOs of one kind make one message.
-- What the user does is answered by `tell()` in `public/index.html` (worked, failed, or a note): on a phone with the app installed as a notification of the phone, on a phone without it as a card in the app, on a computer as a card and a notification of the system. Without permission, or if the system refuses, the card is shown. The device makes these itself; no PAN may be put into them. Small hints (`toast()`) stay in the app.
+- What the user does is answered by `tell()` in `public/app.html` (worked, failed, or a note): on a phone with the app installed as a notification of the phone, on a phone without it as a card in the app, on a computer as a card and a notification of the system. Without permission, or if the system refuses, the card is shown. The device makes these itself; no PAN may be put into them. Small hints (`toast()`) stay in the app.
 - Vercel's timer calls `/api/tick` twice an hour from 8:30 am to 11:30 pm IST (30 daily jobs, because the free plan allows each job once a day, at any minute of its hour). Every opening of the app does the same check.
 - A local run uses tables of its own, named `gmp_dev_…`: it never messages real phones and never writes into the live data.
 
@@ -78,7 +78,7 @@ The app was called GMP Board and lived at gmpboard.vercel.app until January 2027
 - Phones are offered to install the app on the first visit, after a login and on every tenth visit, never inside the installed app.
 
 ## Look and movement
-- `public/index.html` is the whole app. `public/motion.js` holds the 3D chart (plain WebGL, no library) and all animation. The app works without it, and on slow phones or with "reduce motion" switched on it uses a light version by itself.
+- `public/app.html` is the whole app. `public/motion.js` holds the 3D chart (plain WebGL, no library) and all animation. The app works without it, and on slow phones or with "reduce motion" switched on it uses a light version by itself.
 - Wide screens show the disclaimer in the footer. Phones show the same text once per visit as a notice (remembered in `sessionStorage`, so a refresh does not repeat it).
 - Both files avoid JavaScript newer than ES2018, so that phones from 2018 on can open the page.
 - `design-backup/` keeps the earlier designs and is not published.
