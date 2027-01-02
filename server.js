@@ -18,7 +18,7 @@ import tick from './api/tick.js';
 
 try { process.loadEnvFile(path.join(import.meta.dirname, '.env')); } catch { /* no .env: runs without the database */ }
 const root = path.join(import.meta.dirname, 'public');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.ico': 'image/x-icon' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon' };
 // The same protection as on Vercel, so that anything it blocks is noticed here first.
 const rules = JSON.parse(readFileSync(path.join(import.meta.dirname, 'vercel.json'), 'utf8')).headers, guards = (p) => rules.find((h) => h.source === (p.startsWith('/guide/') ? '/guide/(.*)' : '/((?!guide/).*)')).headers.map((h) => ({ ...h, value: h.value.replace("img-src 'self'", "img-src 'self' http://localhost:*") })); // the move between two addresses is tried out between 127.0.0.1 and localhost
 http.createServer(async (req, res) => {
