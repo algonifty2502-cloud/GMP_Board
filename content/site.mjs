@@ -34,10 +34,11 @@ Please use the [contact page](/contact). A hint with a link to the right source 
     { slug: 'editorial-policy', icon: 'book', icons: ['search', 'chart', 'info', 'pen', 'server', 'shield'], title: 'Editorial policy', lead: 'Where our figures come from, how we check them, and what we do when something is wrong.', text: `
 IPO Darpan shows facts about IPOs and explains them. We recommend nothing, and nobody can pay to be shown, hidden or described better.
 ## Where the figures come from
-- **IPO lists and dates:** ipoview.in and IPO Ji, compared with the lists of NSE where the issue is known there
-- **GMP:** ipowiz.in. In our comparison with real listings it was the closest of the sites we tried.
-- **Subscription and details:** IPO Ji, compared with NSE, ipoview.in or Chittorgarh
-- **Listing prices:** the daily file of NSE or a second website
+We do not collect these figures at the source ourselves. They come from websites that publish IPO data, and from the stock exchange. We do not list the single websites; what matters for you is how we check them.
+- **Lists and dates:** compared with the issue lists of the exchange where the issue is known there
+- **GMP:** one website. In our comparison with real listings it was the closest of those we tried.
+- **Subscription and details:** compared with the exchange or a second website
+- **Listing prices:** the daily file of the exchange or a second website
 - **Allotment:** the registrar of the IPO
 ## How we check
 Dates, prices, subscription and listing prices need a second source. If two sources differ, or one is missing, we write "Data not available" instead of choosing the nicer number. The method is described in [how IPO Darpan checks its figures](/guide/how-ipo-darpan-checks-its-figures).

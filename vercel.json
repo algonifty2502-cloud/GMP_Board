@@ -33,6 +33,10 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/logo/:slug",
+      "destination": "/api/sitemap?logo=:slug"
+    },
+    {
       "source": "/(privacy|about|contact|author|editorial-policy|disclaimer|terms)",
       "destination": "/$1.html"
     },

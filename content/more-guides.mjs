@@ -40,7 +40,7 @@ Between 15 and 30 December 2026, IPO Darpan recorded 30 IPOs with a confirmed li
 - The average is +3.4%, but the middle value is only +0.9%. A few big winners pull the average up.
 - Without the five best, the other 25 IPOs opened **below** their offer price on average.
 ## How we count
-The listing price is the first price on the exchange, confirmed by NSE's daily file or a second source. A 31st IPO, Sobo Films Holdings, is missing because its price could not be confirmed. What the share did afterwards is not part of this table. Read on: [did high subscription help?](/guide/does-high-subscription-mean-listing-gain)` },
+The listing price is the first price on the exchange, confirmed by the exchange's daily file or a second source. A 31st IPO, Sobo Films Holdings, is missing because its price could not be confirmed. What the share did afterwards is not part of this table. Read on: [did high subscription help?](/guide/does-high-subscription-mean-listing-gain)` },
 { slug: 'does-high-subscription-mean-listing-gain', group: 'data', checked: D, title: 'Does high subscription mean a listing gain?', lead: 'In December 2026 it helped, but only from about 50 times upwards, and one IPO shows that it is no promise.', text: `
 Every IPO season the same sentence makes the round: "It is subscribed 60 times, so it will list high." We checked it with 29 IPOs that listed between 15 and 30 December 2026 and whose subscription we could confirm.
 | Total subscription | IPOs | Opened higher | Opened lower | Middle result |

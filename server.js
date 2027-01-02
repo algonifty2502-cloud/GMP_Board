@@ -36,7 +36,7 @@ http.createServer(async (req, res) => {
   if (p === '/api/auth') return auth(req, res);
   if (p === '/api/me') return me(req, res);
   if (p === '/api/contact') return contact(req, res);
-  if (p === '/sitemap.xml') return sitemap(req, res);
+  if (p === '/sitemap.xml' || p.startsWith('/logo/')) return sitemap(req, res);
   if (p === '/api/tick') return tick(req, res);
   const page = p === '/' || /^\/(upcoming|open-closed|allotted-listed|watchlist|pan|calendar|notifications|account|stats|(ipo|more-info|subscription|allotment)\/[^/]+)$/.test(p); // as in vercel.json
   if (page) { req.url = `/api/sitemap?at=${encodeURIComponent(p)}`; return sitemap(req, res); }

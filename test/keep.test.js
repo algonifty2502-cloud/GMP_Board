@@ -30,7 +30,7 @@ test('subscription: final figures that were confirmed stay when the sites do not
 test('subscription: a second site that is silent is not a contradiction', async () => {
   resetVerify(); const rows = [{ key: 'retail', offered: 100, bids: 200, times: 2 }, { key: 'total', offered: 100, bids: 200, times: 2 }];
   const ask = (second) => verifySubscription(rows, { symbol: 'AB', price: null, final: true, second: async () => second }, async () => JSON.stringify({ dataList: [{ category: 'Retail Individual Investors(RIIs)', noOfSharesBid: '500' }] }), NOW);
-  assert.match((await ask(null)).why, /just now/); assert.match((await ask([])).why, /differ from NSE/);
+  assert.match((await ask(null)).why, /just now/); assert.match((await ask([])).why, /differ from the exchange/);
 });
 test('NSE answers with something that is not a list: the app goes on', async () => {
   resetVerify(); assert.equal(await officialIssues(async () => '{"message":"busy"}', NOW), null);

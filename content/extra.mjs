@@ -32,14 +32,14 @@ Most people remember the IPO that rose by 50% and forget the five that did nothi
 In the app you see the comparison on every listed IPO: the bar shows the real opening, the small ring what the last GMP had said.`,
 'how-ipo-darpan-checks-its-figures': `
 ## What happens when two sources differ
-We do not take the average, and we do not choose the nicer one. The figure disappears and a short reason stands in its place, for example "Two sources give different listing prices" or "The price differs from NSE". Where NSE has the figure, NSE wins.
+We do not take the average, and we do not choose the nicer one. The figure disappears and a short reason stands in its place, for example "Two sources give different listing prices" or "The price differs from the exchange". Where the exchange has the figure, the exchange wins.
 This has a price: some boxes stay empty although other sites print a number there. We think an empty box is more honest than a guess.
 ## How fresh the figures are
 | Figure | How often it is read |
 | GMP | The source is asked every few minutes; it updates its list several times a day |
 | Subscription while an IPO is open | About every minute |
 | Dates and prices | Several times an hour |
-| Listing price | On the listing day, then once more against NSE's file in the evening |
+| Listing price | On the listing day, then once more against the exchange's file in the evening |
 If a live figure has not been confirmed for 15 minutes, the app removes it instead of showing an old one.
 ## Mistakes we have made and corrected
 - Until the end of December 2026 the app moved an IPO to "Allotted" on the planned day. Results often come hours later, so an IPO now moves only when its allotment is really out.

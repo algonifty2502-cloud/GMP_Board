@@ -354,7 +354,7 @@ main{padding-top:4px}#out>section:first-child>h2{margin-top:12px}}
 </div></header>
 <nav class="glass" role="tablist" aria-label="IPO stage" id="tabs"></nav>
 <main class="wrap"><section id="move" class="pcard none2" hidden></section><section id="sky" hidden aria-label="Chart: one bar for each IPO"><canvas aria-hidden="true"></canvas><div class="cap"></div><div class="names"></div></section><div id="out"><!--out--><div class="wait"><span class="coin" aria-hidden="true"><i>₹</i><i></i><i></i><i></i><i></i><i></i><i>₹</i></span><span class="say">Getting live IPO data…</span></div><div class="sk s"></div><div class="sk"></div><!--/out--></div><p class="feet"><a href="/guide">IPO guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a><a href="/terms">Terms</a><a href="/editorial-policy">Editorial policy</a></p></main>
-<footer class="glass"><p>All info for education purpose only. GMP is an unofficial grey-market quote. It can differ between sites and does not guarantee the listing price. GMP from ipowiz.in, the IPO list from <span id="src">ipoview.in</span>. Allotment, listing and subscription data from <a href="https://www.ipoji.com/">IPO Ji</a>, checked against NSE or a second site. Other figures that cannot be confirmed are not shown. Updates by itself every minute.<span id="credit"></span></p><p class="links"><a href="/guide">IPO guides</a><a href="/about">About</a><a href="/author">Author</a><a href="/editorial-policy">Editorial policy</a><a href="/disclaimer">Disclaimer</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></p><!--ipos--></footer>
+<footer class="glass"><p>All info for education purpose only. GMP is an unofficial grey-market quote. It can differ between sites and does not guarantee the listing price. The figures come from public sources. Dates, prices and subscription are compared with a second source, and what cannot be confirmed is not shown. Updates by itself every minute.<span id="credit"></span></p><p class="links"><a href="/guide">IPO guides</a><a href="/about">About</a><a href="/author">Author</a><a href="/editorial-policy">Editorial policy</a><a href="/disclaimer">Disclaimer</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></p><!--ipos--></footer>
 <dialog id="info" class="page info" aria-label="More information"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>More information</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="infoBody"></div></dialog>
 <dialog id="subs" class="page subs" aria-label="Subscription details"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Subscription</b><button class="ic" data-a="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="subsBody"></div></dialog>
 <dialog id="allot" class="page allot" aria-label="Allotment"><div class="sbar glass"><button class="ic" data-a="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b>Allotment</b><button class="ic" data-a="refresh" aria-label="Check again"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></div><div class="sbody" id="allotBody"></div></dialog>
@@ -573,7 +573,6 @@ function render(quick) {
   const st = $('stat'); st.className = 'stat' + (failed ? ' bad' : data ? '' : ' wait');
   const same = data && new Date(data.asOf).toDateString() === new Date().toDateString(), t = data && new Date(data.asOf).toLocaleString('en-IN', Object.assign(same ? {} : { day: 'numeric', month: 'short' }, { hour: 'numeric', minute: '2-digit' }));
   st.textContent = failed ? (data ? `Could not refresh. Last update ${t}` : 'No connection to the data') : data ? `Updated ${t}${data.listingsOk === false ? ' · listing data not refreshed' : ''}` : 'Loading…';
-  if (data && data.source) $('src').textContent = data.source;
   if (quick && parts.some((p, k) => rows[k].length < p.l.length)) {
     const lists = $('out').querySelectorAll('.list'), job = later = () => {
       if (later !== job) return; // the page was drawn again meanwhile, completely
@@ -586,7 +585,7 @@ function render(quick) {
   }
   scene(q ? [] : all); fx('toggles'); if (tab === 'pan') findNames();
   if (!greeted && data && window.motion) { greeted = true; fx('first'); }
-  $('credit').innerHTML = cal.enabled ? ' Calendar data by <a href="https://www.ipoguru.in/">IPO Guru</a>.' : '';
+  $('credit').innerHTML = cal.credit ? ` ${esc(cal.credit.text)} <a href="${esc(cal.credit.url)}">${esc(cal.credit.name)}</a>.` : '';
 }
 /** What the server has worked out from our own list (lib/insight.js). */
 const notesHtml = (i) => (i.notes && i.notes.length ? `<h4>Worked out by IPO Darpan</h4><div class="pcard"><ul class="own">${i.notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '');
@@ -731,7 +730,7 @@ function subsHtml() {
   <div class="seg"><button data-m="times" aria-pressed="${subsMode === 'times'}">By times</button><button data-m="bids" aria-pressed="${subsMode === 'bids'}">By bids</button></div>
   <div class="bh"><h4>Category breakdown</h4><span class="cap">${d.rows.length} categories</span></div>
   ${d.rows.map(catHtml).join('')}
-  <p class="note">${d.final ? 'Allotment result from the basis of allotment, via Chittorgarh.' : 'The allotment chance is an estimate from the number of applications. The registrar decides by lottery. The final result replaces it after allotment.'} Subscription figures from IPO Ji${d.checkedBy ? `, checked against ${d.checkedBy === 'NSE' ? 'NSE' : 'IPOView'}` : ''}.</p>` : ''}`;
+  <p class="note">${d.final ? 'Allotment result from the published basis of allotment.' : 'The allotment chance is an estimate from the number of applications. The registrar decides by lottery. The final result replaces it after allotment.'}${d.checked ? ' The subscription was compared with a second source.' : ''}</p>` : ''}`;
   fx('toggles'); arrive('subs', subsKey, usable);
 }
 async function loadSubs() {
@@ -754,7 +753,7 @@ async function loadSubs() {
 }
 /** The published allotment result comes from a slower site: the page opens with the estimate and this replaces it. */
 async function loadFinal(key, ipo) {
-  const alt = dig(/([a-z0-9-]+-ipo)$/.exec(ipo.url || ''), 1);
+  const alt = ipo.alt;
   try {
     const j = await api(`/api/subscription?slug=${encodeURIComponent(ipo.slug)}&allotted=1${alt && alt !== ipo.slug ? `&alt=${alt}` : ''}`);
     if (!j.final) return;
@@ -897,7 +896,7 @@ let ev = store.get('ev', { ipos: [], holidays: [] }), evAt = 0, diaryTab = store
 const STEPS = [['open', 'k-open', 'Open', 'Opening'], ['close', 'k-close', 'Close', 'Closing'], ['allotment', 'k-allot', 'Allot.', 'Allotment'], ['listing', 'k-list', 'List', 'Listing']]; // field, class, column, label
 const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), weekday = (d) => new Date(d).getUTCDay();
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], monthName = (m) => new Date(m + '-15').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** Every IPO with dates: the current ones as the list has them, older ones from the last weeks and from NSE's list. */
+/** Every IPO with dates: the current ones as the list has them, older ones from the last weeks and from the exchange's list. */
 function dated() {
   const live = merged().filter((i) => i.open && i.close && !dig(i, 'why', 'dates')), have = new Set(live.map((i) => i.slug));
   return [...live, ...(ev.ipos || []).filter((i) => !i.slug || !have.has(i.slug))];
@@ -930,7 +929,7 @@ function diaryHtml() {
     <div class="dnav small"><h3>${longDay(picked)}</h3>${rows.length ? '<button class="ic" data-ics="1" aria-label="Save to the phone calendar"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14"/></svg></button><button class="ic" data-share="1" aria-label="Share"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="m8.7 10.9 6.1-3.6M8.7 13.1l6.1 3.6"/></svg></button>' : ''}</div>
     ${rows.length ? `<section class="pcard flush">${rows.join('')}</section>` : `<section class="pcard none2"><b>${off ? `Holiday — ${esc(off)}` : 'No IPO events'}</b><p>${off ? 'The stock market is closed on this day.' : 'Nothing opens, closes, is allotted or lists on this day.'}</p></section>`}`;
   }
-  $('diaryBody').innerHTML = `<div class="dtop">${tabs}${top}</div>${html}<p class="note">Current IPOs come from the same checked list as the rest of the app, older ones and holidays from NSE. For older IPOs NSE publishes no allotment date. New dates appear by themselves.</p>`; fx('toggles');
+  $('diaryBody').innerHTML = `<div class="dtop">${tabs}${top}</div>${html}<p class="note">Current IPOs come from the same checked list as the rest of the app, older ones and the holidays from the exchange. For older IPOs no allotment date is published. New dates appear by themselves.</p>`; fx('toggles');
 }
 const toToday = () => { const r = $('diaryBody').querySelector('.drow.now'); $('diary').scrollTop = r ? Math.max(0, r.offsetTop - $('diary').clientHeight * .5) : 0; };
 async function loadEv() { if (Date.now() - evAt < 18e5) return; try { const j = await api('/api/events'); if (Array.isArray(j.ipos)) { ev = j; evAt = Date.now(); store.set('ev', j); if ($('diary').open) { const y = $('diary').scrollTop; diaryHtml(); $('diary').scrollTop = y; } } } catch (e) { /* the stored dates stay */ } }
@@ -1241,13 +1240,13 @@ function infoHtml() {
   ${infoErr ? (d ? '<p class="note" role="alert">Could not load the details again. Showing the last ones.</p>' : failedHtml(infoErr)) : d ? '' : waiting('Getting the company details…')}
   ${sec.length ? `<div class="chips" role="navigation" aria-label="In this page">${sec.map(([t], n) => `<a href="#sec${n}" data-n="${n}">${esc(t)}</a>`).join('')}</div>` : ''}
   ${sec.map(([t, h], n) => `<h4 id="sec${n}">${esc(t)}</h4>${h}`).join('')}
-  ${d ? '<p class="note">From IPO Ji and Chittorgarh. A figure on which the two differ is not shown. Check the prospectus before you invest.</p>' : ''}`;
+  ${d ? '<p class="note">A company figure on which two sources differ is not shown. Check the prospectus before you invest.</p>' : ''}`;
   $('infoBody').querySelectorAll('summary').forEach((e) => { if (opened.has(e.textContent)) e.parentElement.open = true; });
   fx('toggles'); arrive('info', infoKey, d);
 }
 async function loadInfo() {
   const key = infoKey, ipo = merged().find((x) => x.key === key); if (!dig(ipo, 'slug') || infoBusy === key) return;
-  const alt = dig(/([a-z0-9-]+-ipo)$/.exec(ipo.url || ''), 1), base = `/api/details?slug=${encodeURIComponent(ipo.slug)}`;
+  const alt = ipo.alt, base = `/api/details?slug=${encodeURIComponent(ipo.slug)}`;
   const spin = $('info').querySelector('[data-a=refresh]'), draw = () => { if (infoKey === key && $('info').open) infoHtml(); };
   infoBusy = key; busyOn($('info'), true); if (!infoData[key] && infoErr) { infoErr = ''; draw(); } spin.classList.add('spin');
   try {

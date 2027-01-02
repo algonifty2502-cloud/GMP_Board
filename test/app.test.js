@@ -102,7 +102,7 @@ test('subscription page: shares, amounts and applications joined by category', (
 test('subscription endpoint: good, unknown and unsafe names', async () => {
   const call = async (slug) => { const out = {}; const res = { setHeader() {}, status: (c) => { out.code = c; return res; }, json: (b) => { out.body = b; } }; await subscription({ url: `/api/subscription?slug=${encodeURIComponent(slug)}` }, res); return out; };
   fresh(); const m = mockFetch(); globalThis.fetch = m.f; const good = await call('supreet-chemicals-ipo');
-  assert.deepEqual([good.code, good.body.ok, good.body.checkedBy, good.body.rows.length], [200, true, 'NSE', 6]); assert.equal((await call('nothing-here-ipo')).code, 502);
+  assert.deepEqual([good.code, good.body.ok, good.body.checked, good.body.rows.length], [200, true, true, 6]); assert.equal((await call('nothing-here-ipo')).code, 502);
   const before = m.calls.length; for (const bad of ['', '../profile', 'x-ipo?y=1', 'http://evil.test/a-ipo']) assert.equal((await call(bad)).code, 400);
   assert.equal(m.calls.length, before, 'bad names never reach a source');
 });

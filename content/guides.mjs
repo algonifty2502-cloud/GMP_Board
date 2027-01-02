@@ -44,9 +44,9 @@ For 11 IPOs there was no quote at all. Three opened higher, three exactly at the
 { slug: 'how-ipo-darpan-checks-its-figures', title: 'How IPO Darpan checks its figures', lead: 'Dates, prices and subscription need a second source. The GMP comes from the site that was closest to real listings.', text: `
 Most IPO sites copy numbers from one another, and a mistake travels with them. We try to do it differently: a figure is only shown when a second source agrees that does not belong to the first. The GMP is the one exception.
 | Figure | It is checked against |
-| Dates and offer price | The issue lists of the National Stock Exchange |
-| Listing price | NSE's daily price file; on the day itself, and for issues on BSE only, a second website |
-| Subscription | Its own arithmetic, then the bids at NSE or a second website |
+| Dates and offer price | The issue lists of the stock exchange |
+| Listing price | The daily price file of the exchange; on the day itself, and for some SME issues, a second website |
+| Subscription | Its own arithmetic, then the bids at the exchange or a second website |
 | GMP | Cannot be confirmed by anyone. We take it from one site, see below |
 | Company figures | Two websites that publish them separately |
 ## What the labels mean
@@ -55,7 +55,7 @@ Most IPO sites copy numbers from one another, and a mistake travels with them. W
 - **₹0:** the source lists the IPO without a premium. This often means that nobody trades it, so it is not a forecast.
 - **The time beside the GMP:** when the source last updated its list.
 ## Where the GMP comes from
-There is no official GMP, so we tested the sites that publish one. For 27 IPOs that listed in December 2026 we compared the last figure with the real opening price. [ipowiz.in](https://www.ipowiz.in/) came closest, with an average miss of 5.3% of the offer price. We show its figure only, and do not mix it with others. It is still a guess: some IPOs opened 20% away from it.
+There is no official GMP, so we tested the sites that publish one. For 27 IPOs that listed in December 2026 we compared the last figure with the real opening price. The closest one missed by 5.3% of the offer price on average. We show its figure only, and do not mix it with others. It is still a guess: some IPOs opened 20% away from it.
 ## A real example
 For some SME IPOs, a widely read site counted the shares reserved for the market maker as if wealthy investors had asked for them. That made the subscription look higher than it was. For Apar Advertisers it said 10.16 times, while the bids add up to 10.08 times. Our check noticed that the difference was exactly the market maker's 1,26,400 shares, and shows the corrected figure.
 ## What we cannot check
