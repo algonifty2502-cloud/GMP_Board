@@ -14,13 +14,15 @@ IPO Darpan began under the name GMP Board, and with an annoyance: three websites
 - A calendar with IPO dates and market holidays, and notifications for your phone
 - [Guides](/guide) that we write ourselves
 ## Who is behind it
-IPO Darpan is built and run by [Bhavya Butani](/author) as an independent personal project. It does not belong to a broker, a registrar, an exchange or a company that sells shares, and it is not registered with SEBI. Nobody pays to appear in it.
+IPO Darpan is developed by [Bhavya Butani and Miren Savani](/author) as an independent personal project. It does not belong to a broker, a registrar, an exchange or a company that sells shares, and it is not registered with SEBI. Nobody pays to appear in it.
 ## What it is not
 It is not investment advice, and we recommend no IPO. The grey market premium in particular is an unofficial figure without any guarantee; please read [what GMP is](/guide/what-is-gmp) before you give it any weight.
 ## Mistakes
 They happen. If a figure or an explanation is wrong, [tell us](/contact), best with a link to the right one. How we work is written down in our [editorial policy](/editorial-policy).` },
-    { slug: 'author', icon: 'person', icons: ['chart', 'book', 'info', 'mail'], title: 'Bhavya Butani', lead: 'Builds and runs IPO Darpan, and is responsible for the guides on this site.', text: `
-Every guide on IPO Darpan carries this name, so that you know who stands behind it and whom to ask.
+    { slug: 'author', icon: 'person', icons: ['chart', 'book', 'info', 'mail'], title: 'Bhavya Butani and Miren Savani', lead: 'The two people who develop IPO Darpan.', text: `
+**Bhavya Butani** develops and runs IPO Darpan and is responsible for the guides. Every guide carries this name, so that you know who stands behind it and whom to ask.
+
+**Miren Savani** develops IPO Darpan together with Bhavya.
 ## The project
 IPO Darpan shows the dates, the GMP and the allotment of an IPO in one place, and says so when a figure cannot be confirmed. It is developed and paid for privately.
 ## How the guides are made
