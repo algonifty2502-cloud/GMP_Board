@@ -50,3 +50,10 @@ test('many questions about an IPO that does not exist read the sources once', as
   fresh(); let n = 0; const f = mockFetch().f; globalThis.fetch = (u, o) => { if (String(u) === 'https://ipoview.in/') n++; return f(u, o); };
   await Promise.all(['a', 'b', 'c'].map((x) => assert.rejects(loadSubscription(`${x}-ipo`, NOW)))); await assert.rejects(loadSubscription('d-ipo', NOW)); assert.equal(n, 1);
 });
+test('main list down: the other site only knows when an IPO closes, the day on which it opens is not lost', async () => {
+  const at0 = at('2026-12-27T12:00'), only = '<table><tr><th>Company</th><th>Type</th><th>Issue Price</th><th>GMP</th><th>Close</th></tr><tr><td><a href="/x">Conceptia Technologies</a></td><td>SME</td><td>₹81</td><td>—</td><td>30 Dec 2026</td></tr></table>';
+  for (const warm of [true, false]) { // with a memory of the main list, and on a server that has just started
+    fresh(); if (warm) await settled(at0); const f = mockFetch().f; globalThis.fetch = async (u, o) => (/^https:\/\/ipoview\.in/.test(String(u)) ? new Response('', { status: 503 }) : /^https:\/\/mainboardgmp\.com/.test(String(u)) ? new Response(only) : f(u, o));
+    const r = (await loadIpos(at0 + 5 * 60_000)).ipos.filter((i) => i.slug === 'conceptia-technologies-ipo'); assert.deepEqual(r.map((i) => [i.open, i.close]), [['2026-12-28', '2026-12-30']], warm ? 'warm' : 'fresh');
+  }
+});

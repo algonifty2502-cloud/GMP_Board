@@ -23,6 +23,6 @@ test('names cannot break out of the page, and the figures inside can be read bac
 });
 test('the stage is the one the app shows, and so are the titles', () => {
   const src = /^function stage\(i\) \{[\s\S]*?^\}/m.exec(html)[0], app = new Function('now', `const Date = { now: () => now }, at = (d, hm) => globalThis.Date.parse(d + 'T' + hm + ':00+05:30'), today = () => new globalThis.Date(now + 5.5 * 36e5).toISOString().slice(0, 10);\n${src}\nreturn stage;`);
-  for (let t = Date.parse('2026-12-27T00:30:00+05:30'); t < Date.parse('2027-01-10T00:00:00+05:30'); t += 3.5 * 36e5) for (const o of [{}, { allotted: false }, { allotted: false, listing: null }, { allotment: null, allotted: false }, { listingPrice: 90 }, { open: null, close: null }]) assert.equal(stageOf(ipo(o), t), app(t)(ipo(o)), `${new Date(t).toISOString()} ${JSON.stringify(o)}`);
+  for (let t = Date.parse('2026-12-27T00:30:00+05:30'); t < Date.parse('2027-01-10T00:00:00+05:30'); t += 3.5 * 36e5) for (const o of [{}, { allotted: false }, { allotted: false, listing: null }, { allotment: null, allotted: false }, { listingPrice: 90 }, { open: null, close: null }, { open: null }]) assert.equal(stageOf(ipo(o), t), app(t)(ipo(o)), `${new Date(t).toISOString()} ${JSON.stringify(o)}`);
   for (const p of ['ipo', 'more-info', 'subscription', 'allotment']) assert.ok(html.includes(`'${view(`/${p}/ab-ipo`, data.ipos, NOW).title.replace('Ab IPO', '')}'`), p);
 });

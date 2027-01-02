@@ -428,7 +428,7 @@ function current(i) {
 function stage(i) {
   const now = Date.now(), out = i.allotted || i.listingPrice != null;
   if (i.open && now < at(i.open, '10:00')) return 'Upcoming';
-  if (i.close && now < at(i.close, '17:00')) return 'Open';
+  if (i.close && now < at(i.close, '17:00')) return i.open ? 'Open' : 'Upcoming'; // without a known opening day nothing is called open
   if (!i.close) return 'Upcoming';
   // Rows of long ago may come from a list that does not say anything about the allotment.
   if (i.listing && now >= at(i.listing, '10:00') && (out || now > at(i.listing, '10:00') + 3 * 864e5)) return i.listing === today() ? 'Listed today' : 'Listed';
