@@ -39,9 +39,9 @@ const doc = (text, next) => { const toc = []; const body = text.replace(/<h2>(.*
 const about = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
 const AUTHOR = { '@type': 'Person', name: site.author, url: `${SITE}/author` }, ORG = { '@type': 'Organization', name: 'GMP Board', url: SITE, logo: `${SITE}/icon-512.png` };
 const day = (s) => new Date(`${s} UTC`).toISOString().slice(0, 10);
-const page = ({ title, lead, path, body, script = '', data }) => `<!doctype html>
+const page = ({ title, lead, path, body, script = '', data, hidden }) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)} · GMP Board</title><meta name="description" content="${esc(lead)}"><link rel="canonical" href="https://gmpboard.vercel.app${path}">
+<title>${esc(title)} · GMP Board</title><meta name="description" content="${esc(lead)}">${hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${path}">`}
 <meta property="og:site_name" content="GMP Board"><meta property="og:type" content="${path.startsWith('/guide/') ? 'article' : 'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(lead)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/icon-512.png">
 <link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/page.css">${data ? `\n${about(data)}` : ''}
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head>
@@ -61,11 +61,14 @@ export function pages() {
   for (const p of site.pages) all[`${p.slug}.html`] = page({ ...p, path: `/${p.slug}`, data: p.slug === 'author' ? { '@type': 'ProfilePage', mainEntity: AUTHOR } : null, body: `${head(p)}\n${p.extra ? `<div class="ask"><section>${html(p.text)}</section>${p.extra}</div>` : boxes(html(p.text), p.icons)}`, script: p.script });
   return all;
 }
+/** What Vercel answers for an address that does not exist. Not one of the pages in the sitemap. */
+export const lost = () => page({ title: 'This page does not exist', lead: 'The address may have a typing mistake, or the page has moved.', path: '/404', hidden: true, body: `${head({ title: 'This page does not exist', lead: 'The address may have a typing mistake, or the page has moved.', icon: 'search' })}<div class="cards"><a href="/"><b>Live IPOs</b><span>GMP, subscription, allotment and listing</span></a><a href="/calendar"><b>IPO calendar</b><span>What opens, closes and lists on which day</span></a><a href="/guide"><b>IPO guides</b><span>Applying, allotment and listing in plain words</span></a><a href="/contact"><b>Contact</b><span>Tell us about a broken link</span></a></div>` });
 export const list = (all) => `// Written by tools/pages.mjs\nexport const PAGES = ${JSON.stringify(Object.keys(all).map((f) => `/${f.replace(/(\/index)?\.html$/, '')}`), null, 2)};\n`;
 if (process.argv[1]?.endsWith('pages.mjs')) {
   const all = pages(); await mkdir(new URL('guide/', out), { recursive: true });
   for (const f of await readdir(new URL('guide/', out))) if (!all[`guide/${f}`]) await rm(new URL(`guide/${f}`, out)); // a guide that no longer exists
   for (const [f, t] of Object.entries(all)) await writeFile(new URL(f, out), t);
+  await writeFile(new URL('404.html', out), lost());
   await writeFile(new URL('../lib/pages.js', import.meta.url), list(all)); // for the sitemap
   console.log(`${Object.keys(all).length} pages, ${(await readFile(new URL('page.css', out))).length} bytes of style`);
 }

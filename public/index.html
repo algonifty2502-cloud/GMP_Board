@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" id="about" content="Live IPO GMP, subscription status, allotment check and listing price for mainboard and SME IPOs in India. Every figure is compared with a second source.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GMP Board","url":"https://gmpboard.vercel.app/","description":"Live IPO GMP, subscription, allotment check and listing prices for IPOs in India","publisher":{"@type":"Organization","name":"GMP Board","logo":"https://gmpboard.vercel.app/icon-512.png"}}</script>
-<meta property="og:site_name" content="GMP Board"><meta property="og:type" content="website"><meta property="og:image" content="https://gmpboard.vercel.app/icon-512.png">
+<meta property="og:site_name" content="GMP Board"><meta property="og:type" content="website"><meta property="og:title" content="IPO GMP today, subscription and allotment status"><meta property="og:description" content="GMP, subscription, allotment check and listing price of every IPO in India, in one place."><meta property="og:image" content="https://gmpboard.vercel.app/icon-512.png">
 <meta name="theme-color" content="#f1f2f6">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GMP Board">
 <title>IPO GMP today, subscription and allotment status · GMP Board</title>
@@ -276,7 +276,7 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 .pancard{display:flex;align-items:center;gap:4px;min-height:96px;padding:16px 10px 16px 18px;border-radius:22px;background:linear-gradient(135deg,var(--tint-bg),transparent 70%),var(--card);box-shadow:var(--deep)}.who{flex:1;min-width:0;display:block}.who b,.who small{display:block;overflow:hidden;text-overflow:ellipsis}.who small{color:var(--mute);font-size:13px}.pancard .who b{font-size:18px;font-weight:700;letter-spacing:-.01em}.pancard .who small{font-size:15px;margin-top:4px}.who .no{letter-spacing:.06em;font-variant-numeric:tabular-nums}.pancard .who small:not(.no),.arow .who small:not(.no){font-size:13px}.pancard .ic{width:40px}#cardForm input:disabled{opacity:.6}.sum p{margin-top:6px;font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
 .sure{display:flex;gap:8px;padding-right:8px}.sure .btn{padding:0 13px}.btn.red{background:var(--down-bg);color:var(--down)}
 .arow{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:68px}.arow+.arow{border-top:1px solid var(--line)}.arow .who b{font-size:16px;font-weight:600}.arow .btn{flex:none;padding:0 14px}.ans{flex:none;max-width:58%;text-align:right;color:var(--mute)}.ans b{display:inline-block;padding:5px 11px;border-radius:10px;background:var(--fill);font-size:14px;font-weight:650}.ans small{display:block;margin-top:4px;font-size:12.5px}.ans.u b{background:var(--up-bg);color:var(--up)}.ans.d b{background:var(--down-bg);color:var(--down)}
-.sum{text-align:center}.sum b{font-size:22px;letter-spacing:-.02em}.sum.yes{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--card);color:var(--up)}@media(prefers-reduced-motion:no-preference){.sum{animation:pop .45s var(--ease)}@keyframes pop{from{opacity:0;transform:scale(.86)}}}
+.sum{text-align:center}.sum b{font-size:22px;letter-spacing:-.02em}.sum.yes{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--card);color:var(--up)}@media(prefers-reduced-motion:no-preference){.sum{animation:popin .45s var(--ease)}@keyframes popin{from{opacity:0;transform:scale(.86)}}}
 #cardForm label{display:block;margin:14px 2px 0;font-size:14px;font-weight:600}#cardForm label small{font-weight:400;color:var(--mute)}#cardForm input{display:block;width:100%;height:50px;margin-top:6px;border:0;border-radius:14px;padding:0 14px;font-size:17px;font-weight:500;background:var(--fill);box-shadow:var(--groove)}#cardForm input:focus{outline:0;box-shadow:var(--groove),0 0 0 3px var(--tint)}#panNo{letter-spacing:.08em}#panErr{min-height:19px;margin:5px 4px 0;font-size:13px;color:var(--down)}#cardForm .btn{width:100%;min-height:50px;margin-top:20px;color:#fff;background:linear-gradient(var(--btn1),var(--btn2));font-size:16px}.btn.wide{width:100%}
 #ring{position:relative}#ringCount{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#d92d20;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}#ringCount[hidden]{display:none}
 .links a{display:inline-block;margin:8px 20px 0 0}.more a{display:block;padding:15px 16px;color:var(--text);text-decoration:none;font-weight:600}.more a+a{border-top:1px solid var(--line)}.more small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--mute)}.more a:active{background:var(--fill)}
@@ -292,8 +292,8 @@ footer p{font-size:13px;line-height:1.55;color:var(--mute);text-align:center}
 .diary .sbody,.bell .sbody{display:block}.dtop{position:sticky;top:57px;top:calc(57px + env(safe-area-inset-top));z-index:2;margin:-16px -16px 0;padding:16px 16px 4px;background:var(--bg)}.dtop .seg{margin-bottom:10px}.dtop .dnav{margin:0;min-height:46px}.dtop+.week{margin-top:6px}@media(max-height:480px){.dtop,.dhead{position:static!important}}.dnav{display:flex;align-items:center;gap:4px;margin:4px 0 8px}.dnav h3{flex:1;font-size:21px;font-weight:700;letter-spacing:-.02em}.dnav .btn{flex:none;min-height:36px;padding:0 13px;margin-right:4px;font-size:14px}.dnav.small{margin:16px 2px 8px}.dnav.small h3{font-size:17px}
 .k-open{--c:var(--up);--b:var(--up-bg)}.k-close{--c:var(--down);--b:var(--down-bg)}.k-allot,.k-soon{--c:var(--tint);--b:var(--tint-bg)}.k-list{--c:var(--amber);--b:#f0b4292b}
 .dtable{border-radius:18px;background:var(--card);box-shadow:var(--deep);padding:0 6px 6px}.drow{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:3px;padding:3px 0;border-top:1px solid var(--line);min-height:58px}.dhead{position:sticky;top:179px;top:calc(179px + env(safe-area-inset-top));z-index:1;min-height:0;padding:6px 0 4px;border:0;background:var(--card);border-radius:18px 18px 0 0}.dhead span[class]{padding:8px 2px 6px;border-radius:9px 9px 3px 3px;text-align:center;font-size:13px;font-weight:650;color:var(--c);background:var(--b);border-bottom:2px solid var(--c)}
-.dd{display:grid;align-content:center;justify-items:center;border-radius:9px}.dd b{font-size:18px;font-weight:700;line-height:1.2}.dd small{font-size:11.5px;color:var(--mute)}.drow.now .dd{background:var(--solid);color:#fff}.drow.now .dd small{color:#ffffffd9}.drow.after{opacity:.62}.off{grid-column:2/-1;align-self:center;text-align:center;font-size:14px;color:var(--mute)}
-.dc{display:grid;align-content:center;gap:1px;border-radius:7px;background:var(--b);min-width:0}.dc button{padding:4px 1px;font-size:11.5px;font-weight:700;line-height:1.15;text-transform:uppercase;color:var(--text);overflow-wrap:anywhere;hyphens:auto}.dc button:active{opacity:.6}@media(min-width:480px){.dc button{font-size:13px}.drow{grid-template-columns:60px repeat(4,minmax(0,1fr))}}@media(max-width:359px){.dc button{font-size:9.5px}.drow{grid-template-columns:36px repeat(4,minmax(0,1fr));gap:2px}.dtable{padding:0 3px 4px}}
+.dd{display:grid;align-content:center;justify-items:center;border-radius:9px}.dd b{font-size:18px;font-weight:700;line-height:1.2}.dd small{font-size:11.5px;color:var(--mute)}.drow.now .dd{background:var(--solid);color:#fff}.drow.now .dd small{color:#fff}.drow.after{opacity:.62}.off{grid-column:2/-1;align-self:center;text-align:center;font-size:14px;color:var(--mute)}
+.dc{display:grid;align-content:center;gap:1px;border-radius:7px;background:var(--b);min-width:0}.dc button{min-height:26px;padding:4px 1px;font-size:11.5px;font-weight:700;line-height:1.15;text-transform:uppercase;color:var(--text);overflow-wrap:anywhere;hyphens:auto}.dc button:active{opacity:.6}@media(min-width:480px){.dc button{font-size:13px}.drow{grid-template-columns:60px repeat(4,minmax(0,1fr))}}@media(max-width:359px){.dc button{font-size:9.5px}.drow{grid-template-columns:36px repeat(4,minmax(0,1fr));gap:2px}.dtable{padding:0 3px 4px}}
 .week .dnav{margin:-6px 0 6px}.wdays{display:grid;grid-template-columns:repeat(7,1fr)}.wdays button{display:grid;justify-items:center;gap:5px;padding:6px 0 2px;min-height:78px;align-content:start}.wdays small{font-size:12px;color:var(--mute)}.wdays b{width:38px;height:38px;line-height:38px;border-radius:50%;font-size:17px;font-weight:600;transition:background .2s}.wdays .free b{color:var(--mute)}.wdays .now b{color:var(--tint);box-shadow:inset 0 0 0 1.5px var(--tint)}.wdays [aria-pressed=true] b{background:var(--solid);color:#fff;box-shadow:none}@media(max-width:339px){.wdays b{width:31px;height:31px;line-height:31px;font-size:15px}}
 .wdays .dots{display:flex;gap:3px;height:6px}.wdays .dots i{width:6px;height:6px;margin:0;border-radius:50%;background:var(--c)}
 .erow,.nrow{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;text-align:left}.erow+.erow,.nrow+.nrow{border-top:1px solid var(--line)}.erow:active,.nrow:active{background:var(--fill)}.erow .lg{flex:none;width:46px;height:46px}.erow .who b{font-size:16px;font-weight:650}.erow .who small{margin-top:2px}.tag{flex:none;padding:6px 9px;border-radius:9px;background:var(--b);color:var(--c);font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
@@ -437,12 +437,12 @@ const actions = (i) => (i.slug ? `<div class="bt">${infoButton(i)}${subsButton(i
 const WAITING = ['Open', 'Allotment due', 'Closed'], DONE = ['Listed today', 'Allotment out', 'Listed']; // the stages of the Open/Closed tab and of the Allotted/Listed tab
 const askable = (i) => i.stage === 'Allotment due' || DONE.includes(i.stage); // a registrar can be faster than the list
 const canAllot = (i) => askable(i) && i.slug && i.allotmentUrl;
-/** The one weekday between allotment and listing. With a holiday in between there are two candidates: then only a published date is shown. */
+/** The one working day between allotment and listing. If there are two, only a published date is shown. */
 function refundDay(i) {
   const known = dig(infoData, i.key, 'extra', 'refund');
   if (known || !i.allotment || !i.listing) return known || null;
   const days = [];
-  for (let t = Date.parse(i.allotment) + 864e5; t < Date.parse(i.listing); t += 864e5) if (new Date(t).getUTCDay() % 6) days.push(new Date(t).toISOString().slice(0, 10));
+  for (let d = plus(i.allotment, 1); d < i.listing; d = plus(d, 1)) if (!closedDay(d)) days.push(d);
   return days.length === 1 ? days[0] : null;
 }
 const tone = (n) => (n > 0 ? 'u' : n < 0 ? 'd' : '');
@@ -582,7 +582,7 @@ function sheet() {
   ${i.issueSize ? `<h4>Issue</h4><dl>${r('Issue size', esc(i.issueSize))}</dl>` : ''}
   <h4>Dates</h4><dl>${i.open ? '' : r('Open', 'Not announced')}${r('Open', day(i.open))}${r('Close', day(i.close))}${r('Allotment', day(i.allotment))}${r('Listing', day(i.listing))}${r('Registrar', i.registrar ? esc(i.registrar) : null)}</dl>
   ${due && canAllot(i) ? `<button class="btn wide" data-r="${esc(i.key)}">Check allotment</button>` : ''}
-  ${h.length > 1 ? `<h4>GMP changes seen on this phone</h4><dl>${h.map(([t, g]) => r(new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }), signed(g))).join('')}</dl>` : ''}`;
+  ${h.length > 1 ? `<h4>GMP changes seen on this device</h4><dl>${h.map(([t, g]) => r(new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }), signed(g))).join('')}</dl>` : ''}`;
 }
 /* Waiting. Every request shows a moving line at the top of its page; an empty page also says what it is waiting for. */
 { // flex gap came to iPhones with iOS 14.5
@@ -700,7 +700,7 @@ function subsHtml() {
   const i = merged().find((x) => x.key === subsKey), d = subsData[subsKey]; if (!i) return;
   const live = i.stage === 'Open', tot = d && d.rows.find((r) => r.key === 'total'), usable = d && d.ok !== false && (!live || Date.now() - d.got < FRESH);
   const clock = d && new Date(d.asOf).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
-  $('subsBody').innerHTML = `<section class="hero"><div class="cap dot ${live ? '' : 'off'}">${live ? 'Live subscription' : 'Final subscription'}</div><h3>${esc(i.name)}</h3><div class="cap">${clock ? `Updated ${clock}` : 'Updating…'}</div></section>
+  $('subsBody').innerHTML = `<section class="hero"><div class="cap dot ${live ? '' : 'off'}">${live ? 'Live subscription' : 'Final subscription'}</div><h3>${esc(i.name)}</h3><div class="cap">${!live && i.close ? `Bidding ended on ${day(i.close)}` : clock ? `Updated ${clock}` : 'Updating…'}</div></section>
   ${subsErr ? (d ? '<p class="note" role="alert">Could not refresh. Showing the last figures.</p>' : failedHtml(subsErr)) : d ? '' : waiting('Getting the subscription figures…')}
   ${d && !usable ? `<section class="pcard none2"><b>Data not available</b><p>${esc(d.ok === false ? d.why || 'The figures could not be confirmed.' : 'The last update is too old.')}</p><p>Only figures confirmed by a second source are shown. This page checks again by itself every minute.</p><button class="btn" data-a="refresh">Check now</button></section>` : ''}
   ${usable ? `<section class="pcard"><div class="tot"><div><div class="cap">Total subscription</div><div class="big">${dig(tot, 'times') == null ? '–' : `${n2(tot.times)}<i>x</i>`}</div></div><div><div class="cap">Total bids</div><div class="big">${dig(tot, 'amount') == null ? '–' : `₹${cr(tot.amount)}<i>Cr</i>`}</div></div></div>${oddsHtml(d, i.sme)}</section>
@@ -1352,7 +1352,7 @@ function goTab(t, quiet) {
   const order = TABS.map((x) => x[0]), from = order.indexOf(tab);
   tab = t; $('out').shown = null; scrollTo(0, 0); render(true); fx('tab', from, order.indexOf(t)); if (moved && !quiet) { mark(true); store.set('tab', t); }
 }
-$('out').addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG' && e.target.closest('.lg,.face')) e.target.remove(); }, true); // the first letter below it shows
 $('tabs').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) goTab(b.dataset.t); };
 const dark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark';
 const paintBar = () => { document.querySelector('meta[name=theme-color]').content = dark() ? '#000000' : '#f1f2f6'; $('theme').setAttribute('aria-pressed', dark()); };
@@ -1412,7 +1412,7 @@ $('sheet').onclick = (e) => {
   sheet(); const b = $('sheetBody').querySelector(`[data-a="${a}"]`); if (b) b.focus();
 };
 render(); hello(); land(false);
-const after = () => { land(!failed); keepFresh(); if (Date.now() - notesAt > 18e4) loadNotes(); };
+const after = () => { land(!failed); keepFresh(); if (Date.now() - notesAt > 18e4) loadNotes(); if (store.get('evDay', '') !== today()) loadEv().then(() => { if (evAt) store.set('evDay', today()); }); }; // the market holidays, once a day
 refresh().then(after); calendar();
 // Nobody has to press anything: every minute, 15 s after a failure or while checks are still running, and whenever the app comes back to the front.
 let again = 0;
